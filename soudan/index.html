@@ -5,8 +5,12 @@
 <title>社長の相談室｜補助金・保険・集客・店舗運営の実務ガイド</title>
 <meta name="description" content="補助金・保険・集客・店舗運営。社長が経営で迷ったときに、公的機関の情報を出典に、今日できる行動までやさしく整理する相談室です。">
 <link rel="canonical" href="https://cdm-lifesupport.com/soudan/">
-<link rel="icon" type="image/png" sizes="500x500" href="/favicon.png?v=cdm">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/soudan/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/soudan/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/soudan/apple-touch-icon.png">
+<meta name="theme-color" content="#151613">
+<meta property="og:image" content="https://cdm-lifesupport.com/soudan/img/cashless-fees.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cdm-lifesupport.com/soudan/">
 <meta property="og:description" content="補助金・保険・集客・店舗運営。社長が経営で迷ったときの実務ガイド。運営：合同会社CDM">
@@ -164,7 +168,7 @@ h1 em{color:var(--acid);font-style:normal}
 .play:hover{border-color:var(--acid)}
 
 /* サムネのタブ（進捗バー付き） */
-.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#43453b;border-top:1px solid #43453b;margin-top:clamp(30px,3vw,44px)}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#43453b;border-top:1px solid #43453b;margin-top:clamp(30px,3vw,44px)}
 .rail button{position:relative;background:var(--ink);border:0;text-align:left;padding:16px 16px 18px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;transition:background .3s}
 .rail button:hover{background:#1e201a}
 .rail img{width:72px;aspect-ratio:1200/630;object-fit:cover;border-radius:2px;filter:grayscale(1) brightness(.7);transition:filter .5s}
@@ -301,7 +305,7 @@ footer{padding-block:70px 32px}
   .nav.open .search input{width:100%}
   .intro,.cta-block .wrap,.faq{grid-template-columns:1fr}
   .slide{grid-template-columns:1fr}
-  .rail{grid-template-columns:repeat(5,1fr)}
+  .rail{grid-template-columns:repeat(6,1fr)}
   .rail button{grid-template-columns:1fr;padding:12px}
   .rail img{width:100%}
   .rail span{display:none}
@@ -382,7 +386,7 @@ footer{padding-block:70px 32px}
     <section class="slider" id="slider" aria-roledescription="カルーセル" aria-label="注目の相談" tabindex="0">
       <div class="slider-viewport"><ul class="slides" id="slides" aria-live="off"></ul></div>
       <div class="slider-ui">
-        <p class="counter" aria-live="polite"><b id="cur">01</b> / <span id="tot">05</span></p>
+        <p class="counter" aria-live="polite"><b id="cur">01</b> / <span id="tot">06</span></p>
         <div class="arrows">
           <button class="play" id="play" aria-label="自動再生を止める">❚❚</button>
           <button id="prev" aria-label="前の相談">←</button>
@@ -500,7 +504,8 @@ const POSTS=[
  {id:"store-insurance-types",cat:"insurance",q:"お店に必要な損害保険って、どんな種類がある？",t:"店舗に関わる損害保険の種類を知る　火災・賠償・休業・食品の事故",ex:"飲食店・美容室・小売店のオーナー向けに、店舗の財産、来店客のけが、休業による損失、食中毒などに備える損害保険の種類と仕組みを、日本損害保険協会の解説をもとに整理します。"},
  {id:"tenant-insurance",cat:"insurance",q:"テナント契約で保険に入れと言われた。",t:"テナント契約で求められる保険と、契約前に確かめること",ex:"店舗を借りるオーナー向けに、借家人賠償の考え方、原状回復と保険の関係、建物の保険は誰が掛けるのか、契約書で見ておく箇所を、日本損害保険協会と国土交通省などの公式情報をもとに整理します。"}
 ];
-const url=p=>`${SITE}articles/${p.id}/`, img=p=>`${SITE}img/${p.id}.png`;
+const url=p=>p.href||`${SITE}articles/${p.id}/`, img=p=>`/soudan/img/${p.id}.jpg`;
+const catJP=p=>p.catJP||CATS[p.cat][0], catEN=p=>p.catEN||CATS[p.cat][1];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const DATE='<time datetime="2026-12-04">2026.12.04</time>';
@@ -508,16 +513,18 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ===== スライダー ===== */
 const FEAT=POSTS.filter(p=>p.f).sort((a,b)=>a.f-b.f);
+// 注目の相談に、CDM BASEを2枚目として混ぜる
+FEAT.splice(1,0,{id:"cdm-base",href:"/base/",catJP:"顧客管理",catEN:"Tools",q:"紹介のお客さん、誰の紹介か管理しきれていますか？",t:"紹介で仕事が回る会社の顧客管理。「誰の紹介で、次に何をするか」を1画面に",ex:"紹介元・顧客・案件・次の対応をつなぐ顧客管理システム「CDM BASE」。お礼や報告の漏れ、「また連絡します」の放置を防ぎます。無料・約30分の画面見学で、今の管理と比べられます。"});
 const slider=document.getElementById("slider"),slidesEl=document.getElementById("slides"),rail=document.getElementById("rail");
 slidesEl.innerHTML=FEAT.map((p,i)=>`
 <li class="slide" aria-roledescription="スライド" aria-label="${i+1} / ${FEAT.length}">
   <a class="slide-img" href="${url(p)}" tabindex="-1" aria-hidden="true" draggable="false"><img src="${img(p)}" alt="" width="1200" height="630" ${i?'loading="lazy"':""} draggable="false"></a>
   <div class="slide-text">
-    <p class="slide-k">${CATS[p.cat][1].toUpperCase()} / ${pad(i+1)}</p>
+    <p class="slide-k">${catEN(p).toUpperCase()} / ${pad(i+1)}</p>
     <p class="q"><b>Q</b>${esc(p.q)}</p>
     <h2><a href="${url(p)}">${esc(p.t)}</a></h2>
     <p class="slide-d">${esc(p.ex)}</p>
-    <p><span class="meta"><span class="tag">${CATS[p.cat][0]}</span>${DATE}</span><br><a class="button" href="${url(p)}">回答を読む <span class="arr" aria-hidden="true">→</span></a></p>
+    <p><span class="meta"><span class="tag">${catJP(p)}</span>${DATE}</span><br><a class="button" href="${url(p)}">回答を読む <span class="arr" aria-hidden="true">→</span></a></p>
   </div>
 </li>`).join("");
 rail.innerHTML=FEAT.map((p,i)=>`<button role="tab" aria-label="${i+1}枚目：${esc(p.t)}"><i></i><img src="${img(p)}" alt="" loading="lazy"><span>${esc(p.q)}</span></button>`).join("");

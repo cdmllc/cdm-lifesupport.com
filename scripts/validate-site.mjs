@@ -50,7 +50,8 @@ const queue=['index.html'];
 while(queue.length){const f=queue.shift();if(reached.has(f))continue;reached.add(f);queue.push(...destinations.get(f));}
 for(const file of files) if(file!=='404.html') assert(reached.has(file),`${file}: reachable from TOP`);
 const sitemap=await readFile(resolve(root,'sitemap.xml'),'utf8');
-assert.equal((sitemap.match(/<loc>/g)||[]).length,files.length-1,'all public pages in sitemap');
+assert.equal((sitemap.match(/<loc>https:\/\/cdm-lifesupport\.com\/(?!base\/|soudan\/)[^<]*<\/loc>/g)||[]).length,files.length-1,'all public pages in sitemap');
+for(const d of ['soudan/',...(await readdir(resolve(root,'soudan/articles'),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>`soudan/articles/${x.name}/`)]) assert(sitemap.includes(`https://cdm-lifesupport.com/${d}</loc>`),`${d} in sitemap`);
 assert(!sitemap.includes('404.html'),'404 excluded from sitemap');
 assert(documents.get('404.html').includes('<base href="/">'),'404 links and assets resolve from root, even for an unknown nested URL');
 assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses supplied logo, not generated hero');

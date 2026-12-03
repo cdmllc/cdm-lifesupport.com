@@ -60,10 +60,10 @@
       <div class="grid">
         <div class="f"><label for="name">お名前<span class="req">必須</span></label>
           <input type="text" id="name" name="name" required autocomplete="name" placeholder="例）山田 太郎"><p class="err">お名前を入力してください</p></div>
-        <div class="f"><label for="tel">携帯電話番号<span class="req">必須</span></label>
-          <input type="tel" id="tel" name="tel" required autocomplete="tel" placeholder="例）090-1234-5678"><p class="err">電話番号を正しく入力してください</p></div>
-        <div class="f"><label for="email">メールアドレス<span class="req">必須</span></label>
-          <input type="email" id="email" name="email" required autocomplete="email"><p class="err">メールアドレスを正しく入力してください</p></div>
+        <div class="f"><label for="tel">携帯電話番号<span class="opt">任意</span></label>
+          <input type="tel" id="tel" name="tel" autocomplete="tel" placeholder="例）090-1234-5678"><p class="err">電話番号を正しく入力してください</p></div>
+        <div class="f"><label for="email">メールアドレス<span class="opt">任意</span></label>
+          <input type="email" id="email" name="email" autocomplete="email"><p class="err">メールアドレスを正しく入力してください</p></div>
         <div class="f"><span class="lbl">ご連絡の方法<span class="opt">任意</span></span>
           <div class="choices sm"><label><input type="radio" name="contactBy" value="LINE">LINE</label><label><input type="radio" name="contactBy" value="電話">電話</label><label><input type="radio" name="contactBy" value="メール">メール</label></div></div>
         <div class="f full"><label for="referrer">ご紹介者<span class="opt">任意</span></label>
@@ -74,16 +74,16 @@
     <section class="card">
       <h2><span class="no">2</span>ご希望の条件</h2>
       <div class="grid">
-        <div class="f"><label for="budget">家賃の上限（管理費・共益費込み）<span class="req">必須</span></label>
-          <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="budget" name="budget" required min="1" max="200" step="0.5" inputmode="decimal" placeholder="例）9"><span>万円まで</span></div>
+        <div class="f"><label for="budget">家賃の上限（管理費・共益費込み）<span class="opt">任意</span></label>
+          <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="budget" name="budget" min="1" max="200" step="0.5" inputmode="decimal" placeholder="例）9"><span>万円まで</span></div>
           <p class="err">上限を入力してください</p></div>
-        <div class="f"><label for="moveIn">入居したい時期<span class="req">必須</span></label>
-          <select id="moveIn" name="moveIn" required><option value="">選んでください</option><option>すぐにでも</option><option>1ヶ月以内</option><option>2〜3ヶ月以内</option><option>時期を指定（下に記入）</option><option>良い部屋があれば</option></select>
+        <div class="f"><label for="moveIn">入居したい時期<span class="opt">任意</span></label>
+          <select id="moveIn" name="moveIn"><option value="">未定・選ばない</option><option>すぐにでも</option><option>1ヶ月以内</option><option>2〜3ヶ月以内</option><option>時期を指定（下に記入）</option><option>良い部屋があれば</option></select>
           <p class="err">選んでください</p></div>
         <div class="f full" data-when hidden><label for="moveInDate">入居希望日</label>
           <input type="text" id="moveInDate" name="moveInDate" placeholder="例）2027年2月中旬まで"></div>
-        <div class="f full"><label for="area">希望エリア・沿線・駅<span class="req">必須</span></label>
-          <input type="text" id="area" name="area" required placeholder="例）新宿・中野あたり、JR中央線沿い"><p class="err">エリアを入力してください</p></div>
+        <div class="f full"><label for="area">希望エリア・沿線・駅<span class="opt">任意</span></label>
+          <input type="text" id="area" name="area" placeholder="例）新宿・中野あたり、JR中央線沿い"><p class="err">エリアを入力してください</p></div>
         <div class="f full"><label for="commute">通勤・通学先と、かけてよい時間<span class="opt">任意</span></label>
           <input type="text" id="commute" name="commute" placeholder="例）新宿駅まで電車30分以内"></div>
         <div class="f full"><span class="lbl">間取り<span class="opt">任意・複数可</span></span>
@@ -94,7 +94,10 @@
           <select id="walk" name="walk"><option value="">こだわらない</option><option>5分以内</option><option>10分以内</option><option>15分以内</option></select></div>
         <div class="f"><label for="age">築年数<span class="opt">任意</span></label>
           <select id="age" name="age"><option value="">こだわらない</option><option>新築・築5年以内</option><option>築10年以内</option><option>築20年以内</option></select></div>
-        <div class="f"><label for="initialCost">初期費用<span class="opt">任意</span></label>
+        <div class="f"><label for="costMax">初期費用の上限（総額）<span class="opt">任意</span></label>
+          <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="costMax" name="costMax" min="1" max="1000" step="1" inputmode="decimal" placeholder="例）30"><span>万円まで</span></div>
+          <p class="hint" style="margin:6px 0 0">敷金・礼金・仲介手数料・前家賃などの合計</p></div>
+        <div class="f"><label for="initialCost">初期費用の希望<span class="opt">任意</span></label>
           <select id="initialCost" name="initialCost"><option value="">こだわらない</option><option>できるだけ抑えたい</option><option>敷金・礼金なしが希望</option><option>フリーレント付きが希望</option></select></div>
         <div class="f full"><span class="lbl">設備・条件<span class="opt">任意</span></span>
           <p class="hint" style="margin:0 0 8px">「必須」は無い物件をはずします。「あれば」は優先してお探しします。</p>
@@ -105,10 +108,10 @@
     <section class="card">
       <h2><span class="no">3</span>入居される方</h2>
       <div class="grid">
-        <div class="f"><label for="people">入居人数<span class="req">必須</span></label>
-          <select id="people" name="people" required><option value="">選んでください</option><option>1人</option><option>2人</option><option>3人</option><option>4人以上</option></select><p class="err">選んでください</p></div>
-        <div class="f"><label for="job">ご職業<span class="req">必須</span></label>
-          <select id="job" name="job" required><option value="">選んでください</option><option>会社員（正社員）</option><option>会社員（契約・派遣）</option><option>公務員</option><option>自営業・フリーランス</option><option>会社役員</option><option>アルバイト・パート</option><option>学生</option><option>年金・その他</option></select><p class="err">選んでください</p></div>
+        <div class="f"><label for="people">入居人数<span class="opt">任意</span></label>
+          <select id="people" name="people"><option value="">選ばない</option><option>1人</option><option>2人</option><option>3人</option><option>4人以上</option></select><p class="err">選んでください</p></div>
+        <div class="f"><label for="job">ご職業<span class="opt">任意</span></label>
+          <select id="job" name="job"><option value="">選ばない</option><option>会社員（正社員）</option><option>会社員（契約・派遣）</option><option>公務員</option><option>自営業・フリーランス</option><option>会社役員</option><option>アルバイト・パート</option><option>学生</option><option>年金・その他</option></select><p class="err">選んでください</p></div>
         <div class="f"><span class="lbl">性別<span class="opt">任意</span></span>
           <div class="choices sm"><label><input type="radio" name="gender" value="男性">男性</label><label><input type="radio" name="gender" value="女性">女性</label><label><input type="radio" name="gender" value="回答しない">回答しない</label></div></div>
         <div class="f"><label for="nationality">国籍<span class="opt">任意</span></label>
@@ -151,7 +154,7 @@
 
 <script>
 // 送り先：CDM BASE（自社CRM）の問い合わせ受付。会社サイト（cdm-lifesupport.com）からの送信は合言葉なしで受け付ける。
-// 受け付けると、CRMに「お客様」と「賃貸仲介の案件（物件提案の段階）」と「初回連絡」のタスクができる。
+// 受け付けると、CRMに「お客様」と「賃貸仲介の案件（新規）」と「初回連絡」のタスクができる。
 const CONFIG = {
   ENDPOINT: "https://crm.cdm-lifesupport.com/api/inquiries",
   SERVICE: "賃貸仲介",            // CRMの商材名に合わせる（不動産の案件として登録される）
@@ -179,7 +182,7 @@ function validate(){
   let first=null;
   form.querySelectorAll('.f').forEach(f=>f.classList.remove('invalid'));
   const bad = (el) => { const f=el.closest('.f'); f.classList.add('invalid'); first=first||el; };
-  ['name','tel','email','budget','moveIn','area','people','job'].forEach(n=>{ const el=form.elements[n]; if(!el.value.trim()) bad(el); });
+  ['name'].forEach(n=>{ const el=form.elements[n]; if(!el.value.trim()) bad(el); });
   if (val('tel') && !/^[0-9０-９+＋()（）\-－ー‐\s]{10,20}$/.test(val('tel'))) bad(form.elements.tel);
   if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) bad(form.elements.email);
   if (!$('#consent').checked) bad($('#consent'));
@@ -196,12 +199,13 @@ function summary(){
   return [
     '【お部屋探しの希望条件】',
     line('顧客名', val('name') + '様'),
-    line('予算（管理費込みの上限）', val('budget') + '万円以下'),
+    line('予算（管理費込みの上限）', val('budget') && val('budget') + '万円以下'),
     line('エリア・通勤先', [val('area'), val('commute')].filter(Boolean).join(' ／ ')),
     line('入居時期', val('moveIn').startsWith('時期を指定') ? (val('moveInDate') || '時期を指定（未記入）') : val('moveIn')),
+    line('初期費用の上限（総額）', val('costMax') && val('costMax') + '万円以下'),
     line('間取り', checked('layout').join('・')),
     line('広さ', val('size')), line('駅徒歩', val('walk')), line('築年数', val('age')),
-    line('初期費用', val('initialCost')),
+    line('初期費用の希望', val('initialCost')),
     line('必須の設備・条件', need.join('・')),
     line('あれば嬉しい', nice.join('・')),
     '',
@@ -211,10 +215,13 @@ function summary(){
     '',
     '【その他】',
     line('内見できる日時', val('viewing')), line('連絡方法', checked('contactBy')[0]), line('紹介者', val('referrer')),
-    line('電話', val('tel')),
+    line('電話', val('tel')), line('メール', val('email')),
     line('そのほか', val('note')),
-  ].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n');
+  ].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n').replace(/\n\n【[^】]+】(?=\n\n|$)/g,'').replace(/\n\n【[^】]+】$/,'');
 }
+
+// メールを書かなかった人も CDM BASE に入れるための仮のアドレス（受付がメール必須のため）。1件ずつ別のアドレスにして、別の人が同じ顧客にまとめられないようにする。.invalid は実在しないドメイン。
+const noEmail = () => `no-email.${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}@mail-mikinyu.invalid`;
 
 function showAlert(msg){ const a=$('#alert'); a.textContent=msg; a.hidden=!msg; if(msg) a.scrollIntoView({behavior:'smooth',block:'center'}); }
 
@@ -222,7 +229,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault(); showAlert('');
   if (!validate()) return;
   const btn=$('#send'); btn.disabled=true; btn.textContent='送信しています…';
-  const body = { category:'不動産', service:CONFIG.SERVICE, name:val('name'), email:val('email'), phone:val('tel'), message:summary().slice(0,3000), consent:true, source:'お部屋探しフォーム', website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
+  const body = { category:'不動産', service:CONFIG.SERVICE, name:val('name'), email:val('email') || noEmail(), phone:val('tel'), message:summary().slice(0,3000), consent:true, source:'お部屋探しフォーム', website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
   try{
     const r = await fetch(CONFIG.ENDPOINT, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
     const j = await r.json().catch(()=>({}));

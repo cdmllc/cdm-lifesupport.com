@@ -23,6 +23,9 @@
 .choices.sm label{padding:7px 12px;font-size:13.5px}
 .kind{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700}
 .switch{margin-top:10px;font-size:13px}
+.booking{margin:16px 0 8px;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:#fff}
+.booking iframe{display:block;width:100%;height:680px;border:0}
+.done .hint{font-size:13px}
 </style>
 </head>
 <body data-kind="shinsotsu">
@@ -68,7 +71,9 @@
   <div class="card done" id="done" hidden>
     <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div>
     <h2>ご回答ありがとうございました</h2>
-    <p>ご希望に合う求人を探して、担当者からご連絡します。<br>お急ぎの場合は、紹介者または担当者へ直接ご連絡ください。</p>
+    <p><b>続けて、面談（オンライン30分）の日時を選んでください。</b><br>下の空いている日時から選ぶと予約が完了し、確認のメールが届きます。</p>
+    <div class="booking"><iframe id="booking-frame" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ37TB8RHTqmt2CUYF2OyKI7GbeVfeK6LOQavePNkC_7EHk4y3t7g8H8cEiM6FDZC185T2nFx2ZP?gv=true" title="面談の日時を選ぶ（Googleカレンダーの予約画面）"></iframe></div>
+    <p class="hint">表示されない場合は <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ37TB8RHTqmt2CUYF2OyKI7GbeVfeK6LOQavePNkC_7EHk4y3t7g8H8cEiM6FDZC185T2nFx2ZP" target="_blank" rel="noopener noreferrer">こちらから予約</a>。ご都合の合う日時がなければ、担当者からご連絡します。</p>
   </div>
 </main>
 

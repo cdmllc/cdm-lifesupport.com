@@ -57,8 +57,7 @@ const FORMS = {
         { type:'textarea', name:'gakuchika', label:'学生時代に力を入れたこと', full:true, ph:'例）飲食店のアルバイトでリーダーを2年。新人教育を担当' },
         { type:'textarea', name:'worry', label:'就職活動で困っていること・相談したいこと', full:true },
       ]},
-      { title: '面談・その他', fields: [
-        { type:'text', name:'meeting', label:'面談できる日時', full:true, ph:'例）平日18時以降、土日ならいつでも' },
+      { title: 'その他', fields: [
         { type:'text', name:'referrer', label:'ご紹介者', full:true, ph:'ご紹介でお越しの方は、紹介者のお名前' },
         { type:'textarea', name:'note', label:'そのほか', full:true },
       ]},
@@ -104,8 +103,7 @@ const FORMS = {
         { type:'textarea', name:'reason', label:'転職を考えた理由', full:true, ph:'例）評価が年功序列で、成果が年収に反映されないため' },
         { type:'textarea', name:'ng', label:'これだけは避けたいこと', full:true, ph:'例）飛び込み営業、夜勤' },
       ]},
-      { title: '面談・その他', fields: [
-        { type:'text', name:'meeting', label:'面談できる日時', full:true, ph:'例）平日19時以降、土日ならいつでも' },
+      { title: 'その他', fields: [
         { type:'text', name:'referrer', label:'ご紹介者', full:true, ph:'ご紹介でお越しの方は、紹介者のお名前' },
         { type:'textarea', name:'note', label:'そのほか', full:true },
       ]},
@@ -205,7 +203,7 @@ form.addEventListener('submit', async e => {
     const j = await r.json().catch(()=>({}));
     if (!r.ok) throw new Error(j.error || '送信できませんでした');
     try{ localStorage.removeItem(DRAFT_KEY); }catch{}
-    form.hidden=true; $('#done').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+    form.hidden=true; $('#done').hidden=false; const bf=$('#booking-frame'); if(bf && !bf.src) bf.src=bf.dataset.src; window.scrollTo({top:0,behavior:'smooth'});
   }catch(err){
     btn.disabled=false; btn.textContent='この内容で送る';
     const mail = `mailto:${CONFIG.FALLBACK_MAIL}?subject=${encodeURIComponent(`【求職者アンケート（${F.title}）】${val('name')}様`)}&body=${encodeURIComponent(summary())}`;

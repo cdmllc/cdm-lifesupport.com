@@ -1,11 +1,14 @@
 import {arrow, btn, link, list, page, paras, related, rows, section} from './ui.mjs';
+import {readFileSync} from 'node:fs';
+// bodyFile がある商品は、本番で手直しした本文を scripts/body/ の部品から読む（下の scope などは使わない）
+const fragment = file => readFileSync(new URL(`./body/${file}`, import.meta.url), 'utf8');
 
 const consult = service => `contact.html?type=${encodeURIComponent('事業のご相談')}&service=${encodeURIComponent(service)}`;
 
 // Official-site prices are before tax. All product leads stay on this site.
 export const products = [
   {
-    key:'crm', number:'01', label:'CUSTOMER MANAGEMENT', name:'CDM BASE（紹介営業）', url:'systems.html',
+    key:'crm', number:'01', label:'CUSTOMER MANAGEMENT', name:'CDM&nbsp;BASE（紹介営業）', url:'systems.html',
     summary:'一件の紹介を、次の紹介につなげる。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、月1回の相談で紹介が続く仕組みをつくります。',
     price:'月10,000円（1名分込み）', tax:'税別。2人目から1名につき月1,000円。月払いは最低3か月。'
   },
@@ -34,22 +37,10 @@ export const products = [
     caution:'効果・実績・比較表現は確認できる資料に基づいて掲載します。売上・成約率などの成果を保証するものではありません。'
   },
   {
-    key:'excel', number:'04', label:'EXCEL WORKFLOW', name:'Excel管理表作成', url:'excel.html',
-    summary:'顧客・案件・タスクなど、今の業務に合わせた入力表と集計表を作成します。',
-    price:'10,000円', tax:'税別／税込11,000円',
-    lead:'顧客・案件・タスクなどを見える化。入力する人と確認する人の双方が使いやすいExcel管理表を作成します。',
-    intro:'既存のテンプレートが業務に合わない、担当者ごとに入力方法が違う、件数や金額を集計しづらい。そんな日々の管理を、一つのファイルに整理します。',
-    scope:['1業務を対象としたExcelファイル1点','入力表・集計表・使い方など、合計3シートまで','管理項目15項目まで','選択リスト・入力ルール・条件付き書式と基本集計','グラフ2点まで、架空データでの入力・集計確認','合意した要件内の修正2回'],
-    deliverables:['編集可能なxlsxファイル','ファイル内の簡易操作説明','合意した計算例での動作確認'],
-    exclusions:['VBA・マクロ、外部APIや複数ファイルとの連携','大量データの手作業移行、自動メール送信、継続的な入力代行','会計・税務判断、リアルタイムの複数人同時編集'],
-    prep:['管理したい業務と入力項目','確認したい件数・金額などの集計','利用するExcelのバージョンとOS','個人情報を除いたサンプルの有無と希望時期'],
-    caution:'実在顧客の個人情報は初回相談に不要です。Googleスプレッドシートや古いExcelでは動作差があるため、利用環境を確認してから仕様を決めます。'
-  },
-  {
     key:'manual', number:'05', label:'OPERATIONS GUIDE', name:'業務マニュアル作成', url:'manual.html',
     summary:'メモや既存資料を、引き継ぎや新人説明に使える手順書へ整理します。',
-    price:'10,000円', tax:'税別／税込11,000円',
-    lead:'散らばった業務メモや既存資料を、担当者が順番に読んで使える業務マニュアルへ整理します。',
+    price:'30,000円〜', tax:'分析30,000円＋成果物10,000円〜（税別）', bodyFile:'manual.html',
+    lead:'業務の再現性を一緒に見つけ、誰にでもできるところまで一緒に落とし込みます。',
     intro:'「説明が担当者任せになっている」「同じ質問が繰り返される」。そんな業務を、目的・準備物・手順・確認事項が分かる形にまとめます。',
     scope:['1業務を対象としたA4換算10ページまでの手順書','元資料は合計5,000字または10ページ程度まで','目次、目的、担当、準備物、手順、確認事項の整理','ご提供画像10点までの配置とチェックリスト1点','合意した内容の修正2回'],
     deliverables:['編集可能なWordファイル（docx）','確認・配布用のPDF','本文に含むチェックリスト'],
@@ -63,7 +54,7 @@ export const productRail = () => `<div class="product-rail">${products.map(item 
 
 export const productList = () => `<div class="product-list">${products.map(item => `<article class="product-row"><div class="product-row-id"><span>${item.number}</span><span>${item.label}</span></div><div class="product-row-main"><h3><a href="${item.url}">${item.name}</a></h3><p>${item.summary}</p></div><div class="product-row-price"><strong>${item.price}</strong><span>${item.tax}</span>${link(item.url,'詳しく見る')}</div></article>`).join('')}</div>`;
 
-const detailPage = item => page(item.name,item.lead,
+const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile) :
   section('このサービスで整えること',`<div class="prose">${paras([item.intro])}</div>`)+
   section('料金と基本範囲',`<div class="product-plan"><div class="product-plan-price"><span class="small-label">基本料金</span><strong>${item.price}</strong><span>${item.tax}</span></div><div><h3>基本プランに含む内容</h3>${list(item.scope)}</div></div><p class="note">作業範囲・素材・公開環境などを購入前に確認し、正式な費用と納期をご案内します。範囲外の作業は着手前に別途お見積もりします。</p>`,{tone:'soft'})+
   section('納品物と対象外',`<div class="product-detail-grid"><div><h3>納品物</h3>${list(item.deliverables)}</div><div><h3>基本料金に含まない内容</h3>${list(item.exclusions)}</div></div><p class="note">${item.caution}</p>`)+

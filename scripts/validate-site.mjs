@@ -9,7 +9,7 @@ const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
 assert(!/#07573c|#1766da|#0b4fab/i.test(stylesheet),'legacy green and vivid blue are not mixed into the new palette');
 const files=(await readdir(root)).filter(f=>f.endsWith('.html'));
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
-assert.equal(files.length,37,'36 content pages and 404');
+assert.equal(files.length,36,'35 content pages and 404');
 const ids=new Map();
 const titles=new Set();
 const destinations=new Map();
@@ -57,15 +57,17 @@ assert(documents.get('404.html').includes('<base href="/">'),'404 links and asse
 assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses supplied logo, not generated hero');
 assert.equal((documents.get('index.html').match(/class="service-number"/g)||[]).length,3,'all business numbers use the same structure');
 assert(documents.get('index.html').includes('href="products.html"'),'product catalog is reachable from TOP');
-assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,5,'all five offers appear in the catalog');
-assert.equal(products.length,5,'five confirmed products');
+assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,4,'all four offers appear in the catalog');
+assert.equal(products.length,4,'four confirmed products');
 for(const product of products){
   const detail=documents.get(product.url);
   assert(detail?.includes(product.name),`${product.key}: detail page`);
   assert(documents.get('products.html').includes(`href="${product.url}"`),`${product.key}: catalog detail link`);
-  assert(detail.includes(`service=${encodeURIComponent(product.name)}`),`${product.key}: preselected on-site consultation`);
+  assert(detail.includes(`service=${encodeURIComponent(product.name.replace(/&nbsp;/g,' '))}`),`${product.key}: preselected on-site consultation`);
   if(product.key!=='crm'){
-    assert(detail.includes(product.price) && detail.includes(product.tax),`${product.key}: official ex-tax and tax-inclusive prices`);
+    // 本文を部品で持つ商品（業務マニュアル）は詳細ページの料金を「3万円＋1万円〜」の形で見せるので、一覧の表記で確かめる
+    const where=product.bodyFile?documents.get('products.html'):detail;
+    assert(where.includes(product.price) && where.includes(product.tax),`${product.key}: official ex-tax and tax-inclusive prices`);
   }
 }
 for(const [file,html] of documents) assert(!/coconala\.com|lancers\.jp|ココナラ|ランサーズ/.test(html),`${file}: no marketplace referral`);

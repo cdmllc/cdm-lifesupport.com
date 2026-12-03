@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>入居申込フォーム｜合同会社CDM 不動産事業部</title>
+<meta name="description" content="賃貸物件の入居申込フォームです。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://cdm-lifesupport.com/apply/">
+<link rel="icon" type="image/png" href="/favicon.png?v=cdm">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="合同会社CDM">
+<meta property="og:title" content="入居申込フォーム｜合同会社CDM 不動産事業部">
+<meta property="og:description" content="オンラインで入居のお申し込みができます。入力内容は自動で保存されます。">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="apply.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="in">
+    <a class="brand" href="/" aria-label="合同会社CDM トップへ">
+      <svg class="logo" viewBox="0 0 4367 1452" role="img" aria-label="合同会社CDM"><use href="/assets/brand/cdm-yoko.svg#logo"/></svg>
+      <span>不動産事業部</span>
+    </a>
+    <div class="secure" title="この通信はSSL/TLSで暗号化されています">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      暗号化通信で送信
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="title">
+    <h1>入居申込フォーム</h1>
+    <p>所要時間の目安は10分ほどです。入力内容はこの端末に自動で保存されるため、途中でページを閉じても続きから再開できます。</p>
+  </div>
+
+  <div class="notice" id="resumeNotice" hidden>
+    <span id="resumeText">前回の入力内容を復元しました。</span>
+    <button type="button" class="linkbtn" id="clearDraft">入力内容を消して最初からやり直す</button>
+  </div>
+
+  <ol class="steps" id="steps">
+    <li>物件</li><li>申込者</li><li>勤務先・収入</li><li>連絡先・入居者</li><li>書類・同意</li><li>確認</li>
+  </ol>
+
+  <div class="alert" id="alert" role="alert" hidden></div>
+
+  <form id="form" novalidate autocomplete="on">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- 1 物件 -->
+    <section class="panel" data-step="0">
+      <div class="card">
+        <h2><span class="no">STEP 1</span>お申し込みの物件</h2>
+        <p class="desc">担当者からご案内した物件名・部屋番号をご入力ください。</p>
+        <div class="grid">
+          <div class="f full"><label for="property">物件名<span class="req">必須</span></label>
+            <input type="text" id="property" name="property" required placeholder="例）〇〇マンション"><p class="err">物件名を入力してください</p></div>
+          <div class="f"><label for="room">部屋番号<span class="req">必須</span></label>
+            <input type="text" id="room" name="room" required placeholder="例）101"><p class="err">部屋番号を入力してください</p></div>
+          <div class="f"><label for="moveIn">入居希望日<span class="req">必須</span></label>
+            <input type="date" id="moveIn" name="moveIn" required><p class="err">入居希望日を選んでください</p></div>
+          <div class="f full"><span class="lbl">申込区分<span class="req">必須</span></span>
+            <div class="choices">
+              <label><input type="radio" name="applicantType" value="個人" required>個人契約</label>
+              <label><input type="radio" name="applicantType" value="法人">法人契約（社宅など）</label>
+            </div><p class="err">どちらかを選んでください</p></div>
+          <div class="f"><label for="agent">担当者名<span class="opt">任意</span></label>
+            <input type="text" id="agent" name="agent" placeholder="分かれば"></div>
+          <div class="f"><label for="parking">駐車場・駐輪場<span class="opt">任意</span></label>
+            <select id="parking" name="parking"><option value="">希望なし</option><option>駐車場を希望</option><option>駐輪場を希望</option><option>バイク置場を希望</option><option>駐車場と駐輪場を希望</option></select></div>
+          <div class="f full" data-car hidden><label for="carInfo">車両（車種・ナンバー）<span class="req">必須</span></label>
+            <input type="text" id="carInfo" name="carInfo" required placeholder="例）トヨタ プリウス 湘南 300 あ 12-34／バイクは排気量も"><p class="hint">納車前などで未定の場合は「未定」とご入力ください</p><p class="err">車両情報を入力してください</p></div>
+        </div>
+      </div>
+
+      <div class="card" id="corpCard" hidden>
+        <h2>法人情報</h2>
+        <p class="desc">法人契約の場合のみご入力ください。次のステップは「入居される方」についてご入力いただきます。</p>
+        <div class="grid">
+          <div class="f full"><label for="corpName">法人名<span class="req">必須</span></label>
+            <input type="text" id="corpName" name="corpName" data-corp required><p class="err">法人名を入力してください</p></div>
+          <div class="f full"><label for="corpKana">法人名（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="corpKana" name="corpKana" data-corp required><p class="err">フリガナを入力してください</p></div>
+          <div class="f"><label for="corpZip">本店所在地 郵便番号<span class="req">必須</span></label>
+            <div class="zip"><input type="text" id="corpZip" name="corpZip" inputmode="numeric" data-corp required placeholder="1234567"><button type="button" class="btn-sm" data-zip="corpZip" data-to="corpAddr">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f full"><label for="corpAddr">本店所在地<span class="req">必須</span></label>
+            <input type="text" id="corpAddr" name="corpAddr" data-corp required><p class="err">所在地を入力してください</p></div>
+          <div class="f"><label for="corpTel">代表電話番号<span class="req">必須</span></label>
+            <input type="tel" id="corpTel" name="corpTel" data-corp required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f"><label for="corpRep">代表者名<span class="req">必須</span></label>
+            <input type="text" id="corpRep" name="corpRep" data-corp required><p class="err">代表者名を入力してください</p></div>
+          <div class="f"><label for="corpIndustry">業種<span class="req">必須</span></label>
+            <input type="text" id="corpIndustry" name="corpIndustry" data-corp required><p class="err">業種を入力してください</p></div>
+          <div class="f"><label for="corpFounded">設立年<span class="opt">任意</span></label>
+            <input type="text" id="corpFounded" name="corpFounded" placeholder="例）2015年"></div>
+          <div class="f"><label for="corpCapital">資本金<span class="opt">任意</span></label>
+            <input type="text" id="corpCapital" name="corpCapital" placeholder="例）1,000万円"></div>
+          <div class="f"><label for="corpEmployees">従業員数<span class="opt">任意</span></label>
+            <input type="text" id="corpEmployees" name="corpEmployees" placeholder="例）50名"></div>
+          <div class="f"><label for="corpContact">ご担当者名・部署<span class="req">必須</span></label>
+            <input type="text" id="corpContact" name="corpContact" data-corp required placeholder="例）総務部 山田"><p class="err">ご担当者を入力してください</p></div>
+          <div class="f"><label for="corpContactTel">ご担当者 連絡先<span class="req">必須</span></label>
+            <input type="tel" id="corpContactTel" name="corpContactTel" data-corp required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 申込者 -->
+    <section class="panel" data-step="1">
+      <div class="card">
+        <h2><span class="no">STEP 2</span><span id="personHeading">申込者（ご本人）</span></h2>
+        <p class="desc">本人確認書類と同じ内容でご入力ください。</p>
+        <div class="grid">
+          <div class="f"><label for="name">氏名<span class="req">必須</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" placeholder="例）山田 太郎"><p class="err">氏名を入力してください</p></div>
+          <div class="f"><label for="kana">フリガナ<span class="req">必須</span></label>
+            <input type="text" id="kana" name="kana" required data-type="kana" placeholder="例）ヤマダ タロウ"><p class="err">カタカナで入力してください</p></div>
+          <div class="f"><label for="birth">生年月日<span class="req">必須</span></label>
+            <input type="date" id="birth" name="birth" required autocomplete="bday" max="2100-12-31"><p class="err">生年月日を入力してください</p></div>
+          <div class="f"><span class="lbl">性別<span class="req">必須</span></span>
+            <div class="choices"><label><input type="radio" name="gender" value="男性" required>男性</label><label><input type="radio" name="gender" value="女性">女性</label><label><input type="radio" name="gender" value="回答しない">回答しない</label></div>
+            <p class="err">選んでください</p></div>
+          <div class="f"><label for="nationality">国籍<span class="req">必須</span></label>
+            <select id="nationality" name="nationality" required><option value="">選んでください</option><option>日本</option><option>日本以外</option></select><p class="err">選んでください</p></div>
+          <div class="f" data-foreign hidden><label for="country">国籍（国名）<span class="req">必須</span></label>
+            <input type="text" id="country" name="country" required><p class="err">国名を入力してください</p></div>
+          <div class="f" data-foreign hidden><label for="visa">在留資格<span class="req">必須</span></label>
+            <input type="text" id="visa" name="visa" required placeholder="例）技術・人文知識・国際業務、永住者"><p class="err">在留資格を入力してください</p></div>
+          <div class="f" data-foreign hidden><label for="visaExpiry">在留期限<span class="req">必須</span></label>
+            <input type="date" id="visaExpiry" name="visaExpiry" required><p class="hint">永住者の方は空欄にせず、カードの有効期限を</p><p class="err">在留期限を入力してください</p></div>
+          <div class="f" data-foreign hidden><label for="japanese">日本語での会話<span class="req">必須</span></label>
+            <select id="japanese" name="japanese" required><option value="">選んでください</option><option>問題なく話せる</option><option>日常会話程度</option><option>難しい（通訳あり）</option></select><p class="err">選んでください</p></div>
+          <div class="f"><label for="tel">携帯電話番号<span class="req">必須</span></label>
+            <input type="tel" id="tel" name="tel" required data-type="tel" autocomplete="tel" placeholder="例）090-1234-5678"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f"><label for="email">メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="email" name="email" required data-type="email" autocomplete="email"><p class="hint">受付完了のお知らせをお送りします</p><p class="err">メールアドレスを正しく入力してください</p></div>
+          <div class="f"><label for="homeTel">固定電話番号<span class="opt">任意</span></label>
+            <input type="tel" id="homeTel" name="homeTel" data-type="tel-opt"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f"><label for="householdSize">現在の世帯人数<span class="opt">任意</span></label>
+            <input type="number" id="householdSize" name="householdSize" min="1" inputmode="numeric" placeholder="例）2"></div>
+          <div class="f"><label for="zip">現住所 郵便番号<span class="req">必須</span></label>
+            <div class="zip"><input type="text" id="zip" name="zip" required inputmode="numeric" autocomplete="postal-code" placeholder="1234567"><button type="button" class="btn-sm" data-zip="zip" data-to="address">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f full"><label for="address">現住所<span class="req">必須</span></label>
+            <input type="text" id="address" name="address" required autocomplete="street-address" placeholder="都道府県から建物名・部屋番号まで"><p class="err">現住所を入力してください</p></div>
+          <div class="f"><label for="residence">現在のお住まい<span class="req">必須</span></label>
+            <select id="residence" name="residence" required><option value="">選んでください</option><option>賃貸</option><option>持ち家（本人所有）</option><option>家族所有</option><option>社宅・寮</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f"><label for="years">居住年数<span class="req">必須</span></label>
+            <select id="years" name="years" required><option value="">選んでください</option><option>1年未満</option><option>1〜3年</option><option>3〜5年</option><option>5〜10年</option><option>10年以上</option></select><p class="err">選んでください</p></div>
+          <div class="f" data-rent hidden><label for="currentRent">現在の家賃（管理費込み）<span class="req">必須</span></label>
+            <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="currentRent" name="currentRent" required min="0" inputmode="numeric" placeholder="例）75000"><span style="font-size:14px">円</span></div><p class="err">現在の家賃を入力してください</p></div>
+          <div class="f full"><label for="reason">お引越しの理由<span class="opt">任意</span></label>
+            <input type="text" id="reason" name="reason" placeholder="例）転勤のため、通勤に便利なため"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 勤務先 -->
+    <section class="panel" data-step="2">
+      <div class="card">
+        <h2><span class="no">STEP 3</span>ご職業・収入</h2>
+        <p class="desc">入居審査（保証会社の審査を含む）に使用します。</p>
+        <div class="grid">
+          <div class="f full"><label for="job">ご職業<span class="req">必須</span></label>
+            <select id="job" name="job" required><option value="">選んでください</option><option>会社員（正社員）</option><option>会社員（契約・派遣）</option><option>公務員</option><option>会社役員</option><option>自営業・個人事業主</option><option>パート・アルバイト</option><option>学生</option><option>年金受給</option><option>無職</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f" data-work><label for="company">勤務先・屋号<span class="req">必須</span></label>
+            <input type="text" id="company" name="company" required><p class="err">勤務先を入力してください</p></div>
+          <div class="f" data-work><label for="companyKana">勤務先（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="companyKana" name="companyKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+          <div class="f full" data-work><label for="companyAddr">勤務先 所在地<span class="req">必須</span></label>
+            <input type="text" id="companyAddr" name="companyAddr" required><p class="err">所在地を入力してください</p></div>
+          <div class="f" data-work><label for="companyTel">勤務先 電話番号<span class="req">必須</span></label>
+            <input type="tel" id="companyTel" name="companyTel" required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f" data-work><label for="industry">業種<span class="opt">任意</span></label>
+            <input type="text" id="industry" name="industry" placeholder="例）製造業"></div>
+          <div class="f" data-work><label for="dept">部署・役職<span class="opt">任意</span></label>
+            <input type="text" id="dept" name="dept"></div>
+          <div class="f" data-work><label for="joined">入社年月（開業年月）<span class="req">必須</span></label>
+            <input type="month" id="joined" name="joined" required placeholder="例）2018-04"><p class="err">入社年月を入力してください</p></div>
+          <div class="f" data-work><label for="employees">勤務先の従業員数<span class="opt">任意</span></label>
+            <input type="text" id="employees" name="employees" placeholder="例）約120名"></div>
+          <div class="f" data-work><label for="insurance">健康保険の種類<span class="req">必須</span></label>
+            <select id="insurance" name="insurance" required><option value="">選んでください</option><option>社会保険（勤務先の健康保険）</option><option>国民健康保険</option><option>共済組合</option><option>家族の扶養</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f full" data-school hidden><label for="school">学校名・学年<span class="req">必須</span></label>
+            <input type="text" id="school" name="school" required placeholder="例）〇〇大学 2年"><p class="err">学校名を入力してください</p></div>
+          <div class="f"><label for="income">年収（税込）<span class="req">必須</span></label>
+            <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="income" name="income" required min="0" step="1" inputmode="numeric" placeholder="例）400"><span style="font-size:14px">万円</span></div>
+            <p class="hint">学生・無職の方は 0 で構いません</p><p class="err">年収を入力してください</p></div>
+          <div class="f"><label for="otherIncome">その他の収入・仕送り<span class="opt">任意</span></label>
+            <input type="text" id="otherIncome" name="otherIncome" placeholder="例）仕送り 月8万円、年金 年120万円"></div>
+          <div class="f"><label for="savings">預貯金額<span class="opt">任意</span></label>
+            <select id="savings" name="savings"><option value="">回答しない</option><option>100万円未満</option><option>100〜300万円</option><option>300〜500万円</option><option>500万円以上</option></select><p class="hint">無職・学生・年金の方は審査で聞かれることがあります</p></div>
+          <div class="f"><label for="payer">家賃のお支払い者<span class="req">必須</span></label>
+            <select id="payer" name="payer" required><option value="">選んでください</option><option>本人</option><option>家族</option><option>勤務先（法人）</option><option>その他</option></select><p class="err">選んでください</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 連絡先・入居者 -->
+    <section class="panel" data-step="3">
+      <div class="card">
+        <h2><span class="no">STEP 4</span>緊急連絡先</h2>
+        <p class="desc">原則として2親等以内のご親族の方をご入力ください（同居される方以外）。</p>
+        <div class="grid">
+          <div class="f"><label for="ecName">氏名<span class="req">必須</span></label>
+            <input type="text" id="ecName" name="ecName" required><p class="err">氏名を入力してください</p></div>
+          <div class="f"><label for="ecKana">フリガナ<span class="req">必須</span></label>
+            <input type="text" id="ecKana" name="ecKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+          <div class="f"><label for="ecRelation">続柄<span class="req">必須</span></label>
+            <select id="ecRelation" name="ecRelation" required><option value="">選んでください</option><option>父</option><option>母</option><option>兄弟姉妹</option><option>祖父母</option><option>子</option><option>配偶者</option><option>その他親族</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f"><label for="ecBirth">生年月日<span class="opt">任意</span></label>
+            <input type="date" id="ecBirth" name="ecBirth"></div>
+          <div class="f"><label for="ecTel">電話番号<span class="req">必須</span></label>
+            <input type="tel" id="ecTel" name="ecTel" required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f"><label for="ecZip">郵便番号<span class="req">必須</span></label>
+            <div class="zip"><input type="text" id="ecZip" name="ecZip" required inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="ecZip" data-to="ecAddress">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f full"><label for="ecAddress">住所<span class="req">必須</span></label>
+            <input type="text" id="ecAddress" name="ecAddress" required><p class="err">住所を入力してください</p></div>
+          <div class="f"><label for="ecWork">勤務先<span class="opt">任意</span></label>
+            <input type="text" id="ecWork" name="ecWork"></div>
+          <div class="f"><label for="ecWorkTel">勤務先 電話番号<span class="opt">任意</span></label>
+            <input type="tel" id="ecWorkTel" name="ecWorkTel" data-type="tel-opt"><p class="err">電話番号を正しく入力してください</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>連帯保証人</h2>
+        <p class="desc">多くの物件は保証会社の利用のみで、連帯保証人は不要です。物件の条件で必要と案内された場合のみご入力ください。</p>
+        <div class="grid">
+          <div class="f full"><span class="lbl">連帯保証人<span class="req">必須</span></span>
+            <div class="choices"><label><input type="radio" name="guarantor" value="不要" required>不要・分からない</label><label><input type="radio" name="guarantor" value="あり">連帯保証人を立てる</label></div><p class="err">選んでください</p></div>
+          <div class="f" data-guar hidden><label for="gName">氏名<span class="req">必須</span></label><input type="text" id="gName" name="gName" required><p class="err">氏名を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gKana">フリガナ<span class="req">必須</span></label><input type="text" id="gKana" name="gKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gRelation">続柄<span class="req">必須</span></label><input type="text" id="gRelation" name="gRelation" required placeholder="例）父"><p class="err">続柄を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gBirth">生年月日<span class="req">必須</span></label><input type="date" id="gBirth" name="gBirth" required><p class="err">生年月日を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gTel">電話番号<span class="req">必須</span></label><input type="tel" id="gTel" name="gTel" required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gZip">郵便番号<span class="req">必須</span></label>
+            <div class="zip"><input type="text" id="gZip" name="gZip" required inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="gZip" data-to="gAddress">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f full" data-guar hidden><label for="gAddress">住所<span class="req">必須</span></label><input type="text" id="gAddress" name="gAddress" required><p class="err">住所を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gResidence">お住まい<span class="req">必須</span></label>
+            <select id="gResidence" name="gResidence" required><option value="">選んでください</option><option>持ち家</option><option>賃貸</option><option>家族所有</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f" data-guar hidden><label for="gWork">勤務先<span class="req">必須</span></label><input type="text" id="gWork" name="gWork" required placeholder="年金受給の方は「年金」"><p class="err">勤務先を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gWorkTel">勤務先 電話番号<span class="opt">任意</span></label><input type="tel" id="gWorkTel" name="gWorkTel" data-type="tel-opt"><p class="err">電話番号を正しく入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gJoined">入社年月<span class="opt">任意</span></label><input type="month" id="gJoined" name="gJoined"></div>
+          <div class="f" data-guar hidden><label for="gIncome">年収（税込）<span class="req">必須</span></label>
+            <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="gIncome" name="gIncome" required min="0" inputmode="numeric"><span style="font-size:14px">万円</span></div><p class="err">年収を入力してください</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>入居される方</h2>
+        <div class="grid">
+          <div class="f full"><span class="lbl">ご入居人数<span class="req">必須</span></span>
+            <div class="choices" id="selfMoveWrap"><label><input type="radio" name="occupants" value="本人のみ" required>申込者のみ</label><label><input type="radio" name="occupants" value="同居人あり">同居される方がいる</label></div>
+            <p class="err">選んでください</p></div>
+          <div class="f"><label for="pet">ペット<span class="req">必須</span></label>
+            <select id="pet" name="pet" required><option value="">選んでください</option><option>なし</option><option>あり（犬）</option><option>あり（猫）</option><option>あり（その他）</option></select><p class="err">選んでください</p></div>
+          <div class="f"><label for="petDetail">ペットの種類・頭数<span class="opt">任意</span></label>
+            <input type="text" id="petDetail" name="petDetail" placeholder="例）小型犬1匹"></div>
+        </div>
+        <div id="cohabitants"></div>
+        <button type="button" class="btn-sm" id="addCohab" style="margin-top:14px;padding:9px 14px" hidden>＋ 同居される方を追加</button>
+      </div>
+    </section>
+
+    <!-- 5 書類・同意 -->
+    <section class="panel" data-step="4">
+      <div class="card">
+        <h2><span class="no">STEP 5</span>本人確認書類</h2>
+        <p class="desc">運転免許証・マイナンバーカード（表面のみ）・パスポート・在留カード・健康保険証のいずれか。文字がはっきり読めるよう、枠いっぱいに撮影してください。写真は送信時に自動で軽くなります。</p>
+        <div class="grid">
+          <div class="f full"><label for="idType">書類の種類<span class="req">必須</span></label>
+            <select id="idType" name="idType" required><option value="">選んでください</option><option>運転免許証</option><option>マイナンバーカード（表面のみ）</option><option>パスポート</option><option>在留カード</option><option>健康保険証</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f full" data-file="idFront"><span class="lbl">表面<span class="req">必須</span></span>
+            <div class="drop"><img class="thumb" alt=""><label class="pick">写真を撮る・選ぶ<input type="file" name="idFront" accept="image/*,application/pdf" required></label><span class="fname">未選択</span></div>
+            <p class="err">表面の画像を選んでください</p></div>
+          <div class="f full" data-file="idBack"><span class="lbl">裏面<span class="opt">任意</span></span>
+            <div class="drop"><img class="thumb" alt=""><label class="pick">写真を撮る・選ぶ<input type="file" name="idBack" accept="image/*,application/pdf"></label><span class="fname">未選択</span></div>
+            <p class="hint">運転免許証・在留カードは裏面もお願いします。マイナンバーカードの裏面（番号）は送らないでください。</p></div>
+          <div class="f full"><div class="info"><b>収入証明・在籍確認・住民票などの書類は、申込の後に提出できます。</b>
+            <ul><li>収入証明書（源泉徴収票・確定申告書・課税証明書・給与明細など）</li><li>在籍確認の書類（社員証・在籍証明書・内定通知書など）</li><li>住民票（発行から3か月以内・マイナンバーの記載なし）</li><li>学生証・合格通知書、連帯保証人の書類 など</li></ul>
+            物件・保証会社によって必要な書類が違うため、必要なものは担当者からご案内します。受付メールに記載のページから、いつでも追加で提出できます。</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>備考</h2>
+        <div class="grid"><div class="f full"><label for="note">ご要望・連絡事項<span class="opt">任意</span></label>
+          <textarea id="note" name="note" placeholder="例）平日18時以降に連絡希望"></textarea></div>
+          <div class="f full"><label for="contactTime">連絡のつきやすい時間帯<span class="opt">任意</span></label>
+            <select id="contactTime" name="contactTime"><option value="">指定なし</option><option>午前（9〜12時）</option><option>午後（12〜17時）</option><option>夕方以降（17〜20時）</option></select></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>個人情報の取扱いと同意事項</h2>
+        <div class="policy" tabindex="0">
+          <h3>1. 事業者</h3>
+          <p>合同会社CDM（神奈川県平塚市東八幡2-9-29）不動産事業部</p>
+          <p>当社は宅地建物取引業の免許を持たないため、仲介・重要事項説明・契約手続きは行いません。お預かりした申込内容と本人確認書類は、当社が提携する不動産事業者（宅地建物取引業者）へ連携し、仲介・契約手続きは当該事業者が行います。</p>
+          <h3>2. 利用目的</h3>
+          <p>お預かりした個人情報は、提携する不動産事業者への申込内容の連携、入居審査、賃貸借契約の締結・履行、契約に伴う各種手続きのご案内、および本件に関するご連絡のために利用します。</p>
+          <h3>3. 第三者への提供</h3>
+          <p>上記の目的に必要な範囲で、提携する不動産事業者（宅地建物取引業者）、物件の貸主、管理会社、家賃保証会社および損害保険会社へ提供します。法令に基づく場合を除き、それ以外の第三者には提供しません。</p>
+          <h3>4. 本人確認書類</h3>
+          <p>本人確認書類は入居審査・契約手続きのためにのみ使用し、目的を終えた後は適切な方法で削除・廃棄します。</p>
+          <h3>5. 安全管理</h3>
+          <p>送信は暗号化通信（SSL/TLS）で行います。途中入力の内容は、ご利用中の端末（ブラウザ）内にのみ保存され、送信完了時に自動で削除されます。共用の端末では、入力後に「入力内容を消す」を押してください。</p>
+          <h3>6. お問い合わせ</h3>
+          <p>合同会社CDM 不動産事業部　メール：<a href="mailto:estate@cdm-lifesupport.com">estate@cdm-lifesupport.com</a>　電話：050-5586-5281</p>
+        </div>
+        <div class="f" style="margin-top:12px">
+          <label class="agree"><input type="checkbox" name="agreePrivacy" value="同意" required>上記の個人情報の取扱いに同意します<span class="req">必須</span></label>
+          <label class="agree"><input type="checkbox" name="agreeScreening" value="同意" required>当社が提携する不動産事業者（宅地建物取引業者）へ申込内容と本人確認書類が連携され、入居審査のため貸主・管理会社・家賃保証会社へ提供されることに同意します<span class="req">必須</span></label>
+          <label class="agree"><input type="checkbox" name="agreeTrue" value="同意" required>申込内容に虚偽がないことを確認しました。虚偽があった場合、審査や契約が取り消されることがあることを了承します<span class="req">必須</span></label>
+          <p class="err">すべての項目にご同意ください</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 確認 -->
+    <section class="panel" data-step="5">
+      <div class="card review" id="review"></div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 4px 14px">「この内容で申し込む」を押すと、申込内容と書類が当社へ送信されます。申込は入居審査のためのもので、この時点では契約は成立しません。</p>
+    </section>
+
+    <div class="nav" id="nav">
+      <button type="button" class="btn btn-ghost" id="prev">戻る</button>
+      <span class="save-state" id="saveState"><span class="dot"></span><span>入力内容は自動保存されます</span></span>
+      <button type="button" class="btn btn-primary" id="next">次へ進む</button>
+    </div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2>お申し込みを受け付けました</h2>
+    <p>ご入力いただいたメールアドレスに受付のお知らせをお送りしました。<br>審査の進み具合は、担当者よりご連絡いたします。</p>
+    <div class="rid">受付番号：<span id="rid"></span></div>
+    <div class="info" style="text-align:left;margin:22px auto 0;max-width:520px">収入証明・在籍確認・住民票などの書類は、こちらから提出できます。<br>必要な書類は担当者からご案内します（受付メールにもこのページを記載しています）。
+      <div style="margin-top:10px"><a class="btn btn-primary" id="docsLink" href="docs.html" style="display:inline-block;text-decoration:none;padding:11px 20px;min-width:0">追加書類を提出する</a></div></div>
+    <p style="font-size:12.5px">メールが届かない場合は、迷惑メールフォルダをご確認のうえ、<a href="mailto:estate@cdm-lifesupport.com">estate@cdm-lifesupport.com</a> までご連絡ください。</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <span>© 合同会社CDM　神奈川県平塚市東八幡2-9-29　TEL 050-5586-5281</span>
+    <span><a href="/privacy.html">プライバシーポリシー</a>　<a href="/company.html">会社概要</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<template id="cohabTpl">
+  <div class="person">
+    <p class="ptitle">同居される方 <span class="pno"></span></p>
+    <button type="button" class="btn-sm rm" style="padding:4px 10px">削除</button>
+    <div class="grid">
+      <div class="f"><label>氏名<span class="req">必須</span></label><input type="text" data-c="name" required><p class="err">氏名を入力してください</p></div>
+      <div class="f"><label>フリガナ<span class="req">必須</span></label><input type="text" data-c="kana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+      <div class="f"><label>続柄<span class="req">必須</span></label><input type="text" data-c="relation" required placeholder="例）妻、子"><p class="err">続柄を入力してください</p></div>
+      <div class="f"><label>生年月日<span class="req">必須</span></label><input type="date" data-c="birth" required><p class="err">生年月日を入力してください</p></div>
+      <div class="f"><label>ご職業・勤務先<span class="opt">任意</span></label><input type="text" data-c="job"></div>
+      <div class="f"><label>電話番号<span class="opt">任意</span></label><input type="tel" data-c="tel" data-type="tel-opt"><p class="err">電話番号を正しく入力してください</p></div>
+    </div>
+  </div>
+</template>
+
+<script>
+/* ===== 設定（設置時に変更） ===== */
+const CONFIG = {
+  // Google Apps Script の「ウェブアプリ」URL（設置手順.md 参照）
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxwHatle0s3Q2X1UHYmdJ9F_MngaWCWemWopLgUnyeNl-OtGHs3u5ngeoouYqJI2yWy/exec",
+  DRAFT_KEY: "cdm-estate-apply-v1",
+  DRAFT_DAYS: 14,            // 下書きの保存期間（日）
+  MAX_TOTAL_MB: 18,          // 送信する書類の合計上限
+  IMG_MAX_PX: 2200           // 画像の長辺（これより大きい写真は縮小）
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const form = $("#form");
+const panels = $$(".panel");
+const stepLis = $$("#steps li");
+let step = 0;
+const files = {};   // name -> {name,type,blob}
+let submitted = false;
+
+/* ---------- ステップ移動 ---------- */
+function show(n){
+  step = Math.max(0, Math.min(n, panels.length-1));
+  panels.forEach((p,i)=>p.classList.toggle("active", i===step));
+  stepLis.forEach((li,i)=>{li.classList.toggle("done", i<step); li.classList.toggle("now", i===step);});
+  $("#prev").style.visibility = step===0 ? "hidden" : "visible";
+  $("#next").textContent = step===panels.length-1 ? "この内容で申し込む" : (step===panels.length-2 ? "入力内容を確認する" : "次へ進む");
+  if (step===panels.length-1) buildReview();
+  hideAlert();
+  window.scrollTo({top:0, behavior:"smooth"});
+  saveDraft();
+}
+$("#prev").onclick = () => show(step-1);
+$("#next").onclick = async () => {
+  if (step < panels.length-1){
+    if (!validatePanel(panels[step])) return;
+    show(step+1);
+  } else {
+    await submit();
+  }
+};
+
+/* ---------- 表示切替 ---------- */
+function applyConditions(){
+  const corp = form.applicantType.value === "法人";
+  $("#corpCard").hidden = !corp;
+  $("#personHeading").textContent = corp ? "入居される方（代表）" : "申込者（ご本人）";
+  const job = form.job.value;
+  const noWork = ["学生","年金受給","無職"].includes(job);
+  $$("[data-work]").forEach(el=>el.hidden = noWork);
+  $$("[data-school]").forEach(el=>el.hidden = job!=="学生");
+  $$("[data-foreign]").forEach(el=>el.hidden = form.nationality.value !== "日本以外");
+  $$("[data-rent]").forEach(el=>el.hidden = form.residence.value !== "賃貸");
+  $$("[data-car]").forEach(el=>el.hidden = !/駐車場|バイク/.test(form.parking.value));
+  $$("[data-guar]").forEach(el=>el.hidden = form.guarantor.value !== "あり");
+  const cohab = form.occupants.value === "同居人あり";
+  $("#addCohab").hidden = !cohab;
+  if (cohab && !$("#cohabitants").children.length) addCohab();
+  if (!cohab) $("#cohabitants").innerHTML = "";
+  if (!cohab) renumber();
+}
+form.addEventListener("change", applyConditions);
+
+/* ---------- 同居人 ---------- */
+function addCohab(data){
+  if ($("#cohabitants").children.length >= 6) return toast("同居される方は6名まで入力できます");
+  const node = $("#cohabTpl").content.firstElementChild.cloneNode(true);
+  node.querySelector(".rm").onclick = () => { node.remove(); renumber(); saveDraft(); };
+  if (data) $$("[data-c]", node).forEach(i => i.value = data[i.dataset.c] || "");
+  $("#cohabitants").appendChild(node);
+  renumber();
+}
+function renumber(){ $$("#cohabitants .person").forEach((p,i)=>p.querySelector(".pno").textContent = i+1); }
+$("#addCohab").onclick = () => { addCohab(); saveDraft(); };
+function getCohabs(){ return $$("#cohabitants .person").map(p=>Object.fromEntries($$("[data-c]",p).map(i=>[i.dataset.c,i.value.trim()]))); }
+
+/* ---------- 入力チェック ---------- */
+const kanaRe = /^[ァ-ヶー\s　・]+$/;
+const telRe = /^0\d{1,4}-?\d{1,4}-?\d{3,4}$/;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function isVisible(el){ return !el.closest("[hidden]"); }
+function checkField(f){
+  const inputs = $$("input,select,textarea", f).filter(i=>i.type!=="file" && i.name!=="website");
+  const fileBox = f.dataset.file;
+  let ok = true;
+  if (fileBox){
+    const inp = $("input[type=file]", f);
+    if (inp.required && !files[fileBox]) ok = false;
+  }
+  const radios = inputs.filter(i=>i.type==="radio");
+  if (radios.length && radios[0].required && !radios.some(r=>r.checked)) ok = false;
+  const checks = inputs.filter(i=>i.type==="checkbox" && i.required);
+  if (checks.some(c=>!c.checked)) ok = false;
+  inputs.filter(i=>!["radio","checkbox"].includes(i.type)).forEach(i=>{
+    const v = i.value.trim();
+    if (i.required && !v) ok = false;
+    if (v && i.dataset.type==="kana" && !kanaRe.test(v)) ok = false;
+    if (v && (i.dataset.type==="tel"||i.dataset.type==="tel-opt") && !telRe.test(toHalf(v).replace(/[ー－]/g,"-"))) ok = false;
+    if (v && i.dataset.type==="email" && !emailRe.test(v)) ok = false;
+  });
+  f.classList.toggle("invalid", !ok);
+  return ok;
+}
+function validatePanel(panel){
+  const fs = $$(".f", panel).filter(isVisible);
+  const bad = fs.filter(f=>!checkField(f));
+  if (bad.length){
+    showAlert(`入力内容をご確認ください（${bad.length}か所）`);
+    bad[0].scrollIntoView({behavior:"smooth", block:"center"});
+    const i = $("input,select,textarea", bad[0]); if (i && i.type!=="file") setTimeout(()=>i.focus({preventScroll:true}), 350);
+    return false;
+  }
+  return true;
+}
+form.addEventListener("input", e => { const f = e.target.closest(".f"); if (f && f.classList.contains("invalid")) checkField(f); });
+function toHalf(s){ return s.replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)); }
+// 全角数字は半角に、ひらがなはカタカナに
+form.addEventListener("blur", e=>{
+  const i = e.target;
+  if (i.dataset && (i.dataset.type||"").startsWith("tel") || ["zip","ecZip","corpZip"].includes(i.id)) i.value = toHalf(i.value).replace(/[ー－‐]/g,"-");
+  if (i.dataset && i.dataset.type==="kana") i.value = i.value.replace(/[ぁ-ゖ]/g, c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+}, true);
+
+/* ---------- 郵便番号から住所 ---------- */
+$$("[data-zip]").forEach(b=>b.onclick = async ()=>{
+  const zip = toHalf($("#"+b.dataset.zip).value).replace(/\D/g,"");
+  if (zip.length!==7) return toast("郵便番号を7桁で入力してください");
+  try{
+    const r = await fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip).then(r=>r.json());
+    const a = r.results && r.results[0];
+    if (!a) return toast("住所が見つかりませんでした");
+    const to = $("#"+b.dataset.to); to.value = a.address1+a.address2+a.address3; to.focus(); saveDraft();
+  }catch(e){ toast("自動入力できませんでした。手入力をお願いします"); }
+});
+
+/* ---------- ファイル ---------- */
+$$("[data-file]").forEach(f=>{
+  const inp = $("input[type=file]", f);
+  inp.addEventListener("change", async ()=>{
+    const file = inp.files[0]; if (!file) return;
+    if (file.size > 25*1024*1024) { inp.value=""; return toast("25MB以下のファイルを選んでください"); }
+    const prepared = await prepareFile(file);
+    files[f.dataset.file] = prepared;
+    renderFile(f, prepared);
+    checkField(f);
+    await idbPut(f.dataset.file, prepared);
+    flashSaved();
+  });
+});
+function renderFile(f, p){
+  const th = $(".thumb", f), nm = $(".fname", f);
+  if (p.type.startsWith("image/")){ th.src = URL.createObjectURL(p.blob); th.classList.add("on"); } else th.classList.remove("on");
+  nm.textContent = `${p.name}（${(p.blob.size/1024/1024).toFixed(1)}MB）`;
+  const pk = $(".pick", f); if (pk) pk.firstChild.textContent = "選び直す";
+  $("input[type=file]", f).required = false; // 保存済みファイルがあれば選び直し不要
+}
+async function prepareFile(file){
+  if (!file.type.startsWith("image/") || file.type==="image/gif") return {name:file.name, type:file.type||"application/octet-stream", blob:file};
+  try{
+    const bmp = await createImageBitmap(file, {imageOrientation:"from-image"});
+    const scale = Math.min(1, CONFIG.IMG_MAX_PX / Math.max(bmp.width, bmp.height));
+    if (scale===1 && file.size < 2.5*1024*1024 && file.type==="image/jpeg") return {name:file.name, type:file.type, blob:file};
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width*scale); c.height = Math.round(bmp.height*scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r=>c.toBlob(r, "image/jpeg", .88));
+    return {name:file.name.replace(/\.[^.]+$/,"")+".jpg", type:"image/jpeg", blob};
+  }catch(e){ return {name:file.name, type:file.type, blob:file}; }
+}
+
+/* ---------- 下書き保存（この端末内のみ） ---------- */
+let saveTimer;
+function collect(){
+  const d = {};
+  $$("input,select,textarea", form).forEach(i=>{
+    if (!i.name || i.type==="file" || i.name==="website") return;
+    if (i.type==="radio"){ if (i.checked) d[i.name]=i.value; }
+    else if (i.type==="checkbox"){ d[i.name] = i.checked ? i.value : ""; }
+    else d[i.name] = i.value.trim();
+  });
+  d.cohabitants = getCohabs();
+  return d;
+}
+function saveDraft(){
+  if (submitted) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify({t:Date.now(), step, data:collect()})); flashSaved(); }catch(e){}
+  }, 400);
+}
+function flashSaved(){
+  const s = $("#saveState span:last-child");
+  const d = new Date(); s.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")} に自動保存しました`;
+}
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+
+async function restoreDraft(){
+  let raw; try{ raw = JSON.parse(localStorage.getItem(CONFIG.DRAFT_KEY)||"null"); }catch(e){}
+  if (raw && Date.now()-raw.t > CONFIG.DRAFT_DAYS*864e5){ await clearDraft(); raw = null; }
+  const params = new URLSearchParams(location.search);
+  if (raw){
+    const d = raw.data;
+    $$("input,select,textarea", form).forEach(i=>{
+      if (!i.name || i.type==="file" || !(i.name in d)) return;
+      if (i.type==="radio") i.checked = d[i.name]===i.value;
+      else if (i.type==="checkbox") i.checked = !!d[i.name];
+      else i.value = d[i.name];
+    });
+    applyConditions();
+    $("#cohabitants").innerHTML = "";
+    (d.cohabitants||[]).forEach(c=>addCohab(c));
+    const fs = await idbAll();
+    Object.entries(fs).forEach(([k,v])=>{ files[k]=v; const f=$(`[data-file="${k}"]`); if (f) renderFile(f,v); });
+    const dt = new Date(raw.t);
+    $("#resumeText").textContent = `${dt.getMonth()+1}月${dt.getDate()}日 ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,"0")} に保存した入力内容を復元しました。続きからご入力ください。`;
+    $("#resumeNotice").hidden = false;
+    step = Math.min(raw.step||0, panels.length-2);
+  }
+  // URLで物件を指定できる（例 ?property=〇〇マンション&room=101）
+  if (params.get("property") && !form.property.value) form.property.value = params.get("property");
+  if (params.get("room") && !form.room.value) form.room.value = params.get("room");
+  if (params.get("agent") && !form.agent.value) form.agent.value = params.get("agent");
+  applyConditions();
+  show(step);
+}
+async function clearDraft(){
+  localStorage.removeItem(CONFIG.DRAFT_KEY);
+  try{ const db = await idb(); db.transaction("files","readwrite").objectStore("files").clear(); }catch(e){}
+}
+$("#clearDraft").onclick = async ()=>{
+  if (!confirm("入力した内容と書類をこの端末から消して、最初からやり直します。よろしいですか？")) return;
+  await clearDraft(); location.href = location.pathname + location.search;
+};
+
+/* IndexedDB（書類の画像を端末内に保存） */
+function idb(){ return new Promise((res,rej)=>{ const r = indexedDB.open("cdm-estate-apply",1); r.onupgradeneeded=()=>r.result.createObjectStore("files"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbPut(k,v){ try{ const db=await idb(); await new Promise((res,rej)=>{ const t=db.transaction("files","readwrite"); t.objectStore("files").put(v,k); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){} }
+async function idbAll(){ try{ const db=await idb(); return await new Promise(res=>{ const out={}; const c=db.transaction("files").objectStore("files").openCursor(); c.onsuccess=()=>{ const cur=c.result; if(cur){ out[cur.key]=cur.value; cur.continue(); } else res(out); }; c.onerror=()=>res({}); }); }catch(e){ return {}; } }
+
+/* ---------- 確認画面 ---------- */
+const LABELS = [
+  ["物件", 0, [["property","物件名"],["room","部屋番号"],["moveIn","入居希望日"],["applicantType","申込区分"],["agent","担当者名"],["parking","駐車場・駐輪場"],["carInfo","車両"]]],
+  ["法人情報", 0, [["corpName","法人名"],["corpKana","法人名（フリガナ）"],["corpZip","郵便番号"],["corpAddr","本店所在地"],["corpTel","代表電話番号"],["corpRep","代表者名"],["corpIndustry","業種"],["corpFounded","設立年"],["corpCapital","資本金"],["corpEmployees","従業員数"],["corpContact","ご担当者"],["corpContactTel","ご担当者 連絡先"]], "corp"],
+  ["申込者", 1, [["name","氏名"],["kana","フリガナ"],["birth","生年月日"],["gender","性別"],["nationality","国籍"],["country","国名"],["visa","在留資格"],["visaExpiry","在留期限"],["japanese","日本語での会話"],["tel","携帯電話番号"],["email","メールアドレス"],["homeTel","固定電話番号"],["householdSize","現在の世帯人数"],["zip","郵便番号"],["address","現住所"],["residence","現在のお住まい"],["years","居住年数"],["currentRent","現在の家賃（円）"],["reason","お引越しの理由"]]],
+  ["ご職業・収入", 2, [["job","ご職業"],["company","勤務先・屋号"],["companyKana","勤務先（フリガナ）"],["companyAddr","勤務先 所在地"],["companyTel","勤務先 電話番号"],["industry","業種"],["dept","部署・役職"],["joined","入社年月"],["employees","従業員数"],["insurance","健康保険の種類"],["school","学校名・学年"],["income","年収（万円）"],["otherIncome","その他の収入・仕送り"],["savings","預貯金額"],["payer","家賃のお支払い者"]]],
+  ["緊急連絡先", 3, [["ecName","氏名"],["ecKana","フリガナ"],["ecRelation","続柄"],["ecBirth","生年月日"],["ecTel","電話番号"],["ecZip","郵便番号"],["ecAddress","住所"],["ecWork","勤務先"],["ecWorkTel","勤務先 電話番号"]]],
+  ["連帯保証人", 3, [["guarantor","連帯保証人"],["gName","氏名"],["gKana","フリガナ"],["gRelation","続柄"],["gBirth","生年月日"],["gTel","電話番号"],["gZip","郵便番号"],["gAddress","住所"],["gResidence","お住まい"],["gWork","勤務先"],["gWorkTel","勤務先 電話番号"],["gJoined","入社年月"],["gIncome","年収（万円）"]]],
+  ["入居者・その他", 3, [["occupants","ご入居人数"],["pet","ペット"],["petDetail","ペットの詳細"],["contactTime","連絡のつきやすい時間帯"],["note","備考"]]],
+];
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function visibleData(){
+  const d = collect();
+  const hiddenNames = new Set($$("input,select,textarea", form).filter(i=>i.name && !isVisible(i)).map(i=>i.name));
+  hiddenNames.forEach(n=>delete d[n]);
+  if (d.applicantType!=="法人") Object.keys(d).filter(k=>k.startsWith("corp")).forEach(k=>delete d[k]);
+  if (d.occupants!=="同居人あり") d.cohabitants = [];
+  return d;
+}
+function buildReview(){
+  const d = visibleData();
+  let h = `<h2><span class="no">確認</span>入力内容のご確認</h2><p class="desc">内容に誤りがないかご確認ください。</p>`;
+  LABELS.forEach(([title, st, rows, flag])=>{
+    if (flag==="corp" && d.applicantType!=="法人") return;
+    const items = rows.filter(([k])=>d[k]);
+    if (!items.length) return;
+    h += `<h3 style="margin-top:22px;font-size:14.5px;display:flex">${title}<button type="button" class="linkbtn edit" data-go="${st}">修正する</button></h3><dl>`;
+    items.forEach(([k,l])=> h += `<dt>${l}</dt><dd>${esc(d[k])}</dd>`);
+    h += `</dl>`;
+  });
+  (d.cohabitants||[]).forEach((c,i)=>{
+    h += `<h3 style="margin-top:22px;font-size:14.5px;display:flex">同居される方 ${i+1}<button type="button" class="linkbtn edit" data-go="3">修正する</button></h3><dl>`;
+    [["name","氏名"],["kana","フリガナ"],["relation","続柄"],["birth","生年月日"],["job","ご職業・勤務先"],["tel","電話番号"]].forEach(([k,l])=>{ if(c[k]) h += `<dt>${l}</dt><dd>${esc(c[k])}</dd>`; });
+    h += `</dl>`;
+  });
+  h += `<h3 style="margin-top:22px;font-size:14.5px;display:flex">書類<button type="button" class="linkbtn edit" data-go="4">修正する</button></h3><dl><dt>本人確認書類</dt><dd>${esc(d.idType||"")}</dd>`;
+  [["idFront","表面"],["idBack","裏面"]].forEach(([k,l])=>{ if(files[k]) h += `<dt>${l}</dt><dd>${esc(files[k].name)}</dd>`; });
+  h += `</dl>`;
+  $("#review").innerHTML = h;
+  $$("[data-go]", $("#review")).forEach(b=>b.onclick=()=>show(+b.dataset.go));
+}
+
+/* ---------- 送信 ---------- */
+function toB64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=rej; r.readAsDataURL(blob); }); }
+async function submit(){
+  for (let i=0;i<panels.length-1;i++){ if (!validatePanel(panels[i])){ show(i); validatePanel(panels[i]); return; } }
+  if (!CONFIG.ENDPOINT){ showAlert("送信先が未設定です（設置前の確認用ページ）。"); return; }
+  const total = Object.values(files).reduce((s,f)=>s+f.blob.size,0);
+  if (total > CONFIG.MAX_TOTAL_MB*1024*1024){ showAlert(`書類の合計が大きすぎます（${(total/1048576).toFixed(1)}MB）。PDFを画像に変えるなどして${CONFIG.MAX_TOTAL_MB}MB以下にしてください。`); return; }
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "送信しています…";
+  try{
+    const att = [];
+    for (const [k,label] of [["idFront","本人確認書類_表"],["idBack","本人確認書類_裏"]]){
+      if (files[k]) att.push({field:k, label, name:files[k].name, type:files[k].type, data: await toB64(files[k].blob)});
+    }
+    const payload = {kind: "apply", data: visibleData(), files: att, hp: form.website.value, ua: navigator.userAgent, sentAt: new Date().toISOString()};
+    const res = await fetch(CONFIG.ENDPOINT, {method:"POST", body: JSON.stringify(payload)}); // text/plain で送る（事前確認なし）
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error||"送信に失敗しました");
+    submitted = true;
+    await clearDraft();
+    $("#rid").textContent = out.id;
+    $("#docsLink").href = "docs.html?id=" + encodeURIComponent(out.id);
+    try{ localStorage.setItem("cdm-estate-last", JSON.stringify({t:Date.now(), id:out.id, name:form.name.value.trim(), email:form.email.value.trim()})); }catch(e){}
+    form.hidden = true; $("#steps").hidden = true; $("#resumeNotice").hidden = true; $("#done").hidden = false;
+    window.scrollTo({top:0});
+  }catch(e){
+    showAlert("送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。入力内容は保存されています。（"+esc(e.message)+"）");
+  }finally{
+    btn.disabled = false; btn.textContent = "この内容で申し込む";
+  }
+}
+
+/* ---------- 共通 ---------- */
+function showAlert(m){ const a=$("#alert"); a.innerHTML=m; a.hidden=false; }
+function hideAlert(){ $("#alert").hidden=true; }
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2600); }
+window.addEventListener("beforeunload", ()=>{ if (submitted) return; try{ localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify({t:Date.now(), step, data:collect()})); }catch(e){} });
+
+restoreDraft();
+</script>
+</body>
+</html>

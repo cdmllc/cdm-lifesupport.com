@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>追加書類の提出｜合同会社CDM 不動産事業部</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" href="/favicon.png?v=cdm">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="apply.css">
+<style>
+.slot{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.slot h3{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.slot .hint{margin-top:4px;font-size:12px;color:var(--subtle);line-height:1.6}
+.slot .drop{margin-top:10px}
+.slot.has{border-color:#b9d3ea;background:#fbfdff}
+.count{margin-left:auto;font-size:12px;color:var(--accent);font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="in">
+    <a class="brand" href="/" aria-label="合同会社CDM トップへ">
+      <svg class="logo" viewBox="0 0 4367 1452" role="img" aria-label="合同会社CDM"><use href="/assets/brand/cdm-yoko.svg#logo"/></svg>
+      <span>不動産事業部</span>
+    </a>
+    <div class="secure" title="この通信はSSL/TLSで暗号化されています">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      暗号化通信で送信
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="title">
+    <h1>追加書類の提出</h1>
+    <p>入居審査で追加の書類をお願いした方の提出ページです。担当者からご案内した書類だけで大丈夫です。一度に全部そろわなくても、何回かに分けて提出できます。</p>
+  </div>
+
+  <div class="notice" id="resumeNotice" hidden>
+    <span id="resumeText">前回の入力内容を復元しました。</span>
+    <button type="button" class="linkbtn" id="clearDraft">入力内容を消す</button>
+  </div>
+
+  <div class="alert" id="alert" role="alert" hidden style="margin-top:18px"></div>
+
+  <form id="form" novalidate style="margin-top:22px">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="card">
+      <h2>お申込みの情報</h2>
+      <p class="desc">入居申込のときと同じお名前・メールアドレスをご入力ください。</p>
+      <div class="grid">
+        <div class="f"><label for="applyId">受付番号<span class="opt">分かれば</span></label>
+          <input type="text" id="applyId" name="applyId" placeholder="例）A261203-1530-123" autocomplete="off"><p class="hint">受付メールに記載しています</p></div>
+        <div class="f"><label for="property">物件名<span class="opt">任意</span></label>
+          <input type="text" id="property" name="property"></div>
+        <div class="f"><label for="name">申込者のお名前<span class="req">必須</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name"><p class="err">お名前を入力してください</p></div>
+        <div class="f"><label for="email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" name="email" required data-type="email" autocomplete="email"><p class="err">メールアドレスを正しく入力してください</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>提出する書類</h2>
+      <p class="desc">写真（スマホで撮影したもの）でもPDFでも大丈夫です。1つの欄に複数枚まとめて入れられます（給与明細3か月分など）。文字がはっきり読めるよう、書類全体を撮影してください。</p>
+      <div id="slots"></div>
+      <div class="f" data-files-check><p class="err" style="margin-top:12px">書類を1つ以上選んでください</p></div>
+    </div>
+
+    <div class="card">
+      <h2>連絡事項</h2>
+      <div class="grid"><div class="f full"><label for="note">担当者への連絡<span class="opt">任意</span></label>
+        <textarea id="note" name="note" placeholder="例）住民票は来週の提出になります"></textarea></div></div>
+    </div>
+
+    <p style="font-size:12.5px;color:var(--muted);margin:0 4px 14px">提出いただいた書類は入居審査・契約手続きのためにのみ使用し、当社が提携する不動産事業者（宅地建物取引業者）、貸主・管理会社・家賃保証会社へ必要な範囲で提供します。マイナンバーが記載された書類は、番号を隠してから提出してください。</p>
+    <div class="nav">
+      <span class="save-state" id="saveState"><span class="dot"></span><span>入力内容は自動保存されます</span></span>
+      <button type="button" class="btn btn-primary" id="submit">書類を提出する</button>
+    </div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2>書類を受け付けました</h2>
+    <p>ご提出ありがとうございます。内容を確認し、不足があれば担当者よりご連絡いたします。</p>
+    <div class="rid">受付番号：<span id="rid"></span></div>
+    <p><button type="button" class="linkbtn" onclick="location.reload()">続けて別の書類を提出する</button></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <span>© 合同会社CDM　神奈川県平塚市東八幡2-9-29　TEL 050-5586-5281</span>
+    <span><a href="/privacy.html">プライバシーポリシー</a>　<a href="/company.html">会社概要</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxwHatle0s3Q2X1UHYmdJ9F_MngaWCWemWopLgUnyeNl-OtGHs3u5ngeoouYqJI2yWy/exec",               // 申込フォームと同じ Google Apps Script の URL
+  DRAFT_KEY: "cdm-estate-docs-v1",
+  DRAFT_DAYS: 14,
+  MAX_TOTAL_MB: 18,
+  MAX_FILES: 15,
+  IMG_MAX_PX: 2200
+};
+const SLOTS = [
+  ["income",    "収入証明書",       "源泉徴収票・確定申告書（控え）・課税（所得）証明書・給与明細（直近3か月）など"],
+  ["employ",    "在籍の確認書類",   "社員証・在籍証明書・健康保険証（勤務先名の記載があるもの）・内定通知書など"],
+  ["juminhyo",  "住民票",           "発行から3か月以内のもの。マイナンバー（個人番号）の記載がないものをご用意ください"],
+  ["inkan",     "印鑑証明書",       "契約時に必要な場合のみ（発行から3か月以内）"],
+  ["student",   "学生証・合格通知書", "学生の方・新入学の方"],
+  ["guarantor", "連帯保証人の書類", "連帯保証人の本人確認書類・収入証明書・印鑑証明書など"],
+  ["other",     "その他の書類",     "担当者からご案内したその他の書類"]
+];
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const form = $("#form");
+const files = {};   // slot -> [{name,type,blob}]
+let submitted = false;
+
+/* 欄を作る */
+$("#slots").innerHTML = SLOTS.map(([k,t,h])=>`
+  <div class="slot" data-slot="${k}">
+    <h3>${t}<span class="count"></span></h3>
+    <p class="hint">${h}</p>
+    <div class="drop"><label class="pick">写真を撮る・選ぶ<input type="file" accept="image/*,application/pdf" multiple></label><div class="files-list"></div></div>
+  </div>`).join("");
+
+$$(".slot").forEach(sl=>{
+  const k = sl.dataset.slot;
+  $("input[type=file]", sl).addEventListener("change", async e=>{
+    for (const file of [...e.target.files]){
+      if (countFiles() >= CONFIG.MAX_FILES){ toast(`一度に送れるのは${CONFIG.MAX_FILES}ファイルまでです`); break; }
+      if (file.size > 25*1024*1024){ toast("25MB以下のファイルを選んでください"); continue; }
+      (files[k] ||= []).push(await prepareFile(file));
+    }
+    e.target.value = "";
+    renderSlot(k); await persistFiles(); flashSaved();
+    $("[data-files-check]").classList.remove("invalid");
+  });
+});
+function countFiles(){ return Object.values(files).reduce((n,a)=>n+a.length,0); }
+function renderSlot(k){
+  const sl = $(`[data-slot="${k}"]`), list = $(".files-list", sl), arr = files[k] || [];
+  list.innerHTML = "";
+  arr.forEach((p,i)=>{
+    const row = document.createElement("div"); row.className = "item";
+    if (p.type.startsWith("image/")){ const im = document.createElement("img"); im.src = URL.createObjectURL(p.blob); row.appendChild(im); }
+    row.appendChild(Object.assign(document.createElement("span"), {textContent:`${p.name}（${(p.blob.size/1048576).toFixed(1)}MB）`}));
+    const x = Object.assign(document.createElement("button"), {type:"button", className:"x", textContent:"削除"});
+    x.onclick = async ()=>{ arr.splice(i,1); renderSlot(k); await persistFiles(); };
+    row.appendChild(x); list.appendChild(row);
+  });
+  if (!arr.length) list.innerHTML = '<span class="item">未選択</span>';
+  sl.classList.toggle("has", arr.length>0);
+  $(".count", sl).textContent = arr.length ? `${arr.length}件` : "";
+  $(".pick", sl).firstChild.textContent = arr.length ? "追加する" : "写真を撮る・選ぶ";
+}
+async function prepareFile(file){
+  if (!file.type.startsWith("image/") || file.type==="image/gif") return {name:file.name, type:file.type||"application/octet-stream", blob:file};
+  try{
+    const bmp = await createImageBitmap(file, {imageOrientation:"from-image"});
+    const scale = Math.min(1, CONFIG.IMG_MAX_PX / Math.max(bmp.width, bmp.height));
+    if (scale===1 && file.size < 2.5*1024*1024 && file.type==="image/jpeg") return {name:file.name, type:file.type, blob:file};
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width*scale); c.height = Math.round(bmp.height*scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r=>c.toBlob(r, "image/jpeg", .88));
+    return {name:file.name.replace(/\.[^.]+$/,"")+".jpg", type:"image/jpeg", blob};
+  }catch(e){ return {name:file.name, type:file.type, blob:file}; }
+}
+
+/* 入力チェック */
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function checkField(f){
+  let ok = true;
+  $$("input,textarea", f).forEach(i=>{
+    const v = (i.value||"").trim();
+    if (i.required && !v) ok = false;
+    if (v && i.dataset.type==="email" && !emailRe.test(v)) ok = false;
+  });
+  f.classList.toggle("invalid", !ok); return ok;
+}
+form.addEventListener("input", e=>{ const f=e.target.closest(".f"); if (f && f.classList.contains("invalid")) checkField(f); });
+
+/* 下書き（この端末内のみ） */
+let timer;
+function collect(){ return Object.fromEntries(["applyId","property","name","email","note"].map(k=>[k, form.elements[k].value.trim()])); }
+function saveDraft(){ if (submitted) return; clearTimeout(timer); timer = setTimeout(()=>{ try{ localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify({t:Date.now(), data:collect()})); flashSaved(); }catch(e){} }, 400); }
+form.addEventListener("input", saveDraft);
+function flashSaved(){ const d=new Date(); $("#saveState span:last-child").textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")} に自動保存しました`; }
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open("cdm-estate-docs",1); r.onupgradeneeded=()=>r.result.createObjectStore("files"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function persistFiles(){ try{ const db=await idb(); await new Promise((res,rej)=>{ const t=db.transaction("files","readwrite"); t.objectStore("files").put(files,"all"); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){} }
+async function loadFiles(){ try{ const db=await idb(); return await new Promise(res=>{ const r=db.transaction("files").objectStore("files").get("all"); r.onsuccess=()=>res(r.result||{}); r.onerror=()=>res({}); }); }catch(e){ return {}; } }
+async function clearDraft(){ localStorage.removeItem(CONFIG.DRAFT_KEY); try{ const db=await idb(); db.transaction("files","readwrite").objectStore("files").clear(); }catch(e){} }
+$("#clearDraft").onclick = async ()=>{ if (!confirm("入力内容と選んだ書類をこの端末から消します。よろしいですか？")) return; await clearDraft(); location.reload(); };
+
+async function restore(){
+  let raw; try{ raw = JSON.parse(localStorage.getItem(CONFIG.DRAFT_KEY)||"null"); }catch(e){}
+  if (raw && Date.now()-raw.t > CONFIG.DRAFT_DAYS*864e5){ await clearDraft(); raw=null; }
+  const saved = raw ? await loadFiles() : {};
+  if (raw){
+    Object.entries(raw.data).forEach(([k,v])=>{ if (form.elements[k]) form.elements[k].value = v; });
+    Object.assign(files, saved);
+    const dt = new Date(raw.t);
+    $("#resumeText").textContent = `${dt.getMonth()+1}月${dt.getDate()}日 ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,"0")} の入力内容を復元しました。`;
+    $("#resumeNotice").hidden = false;
+  }
+  // 受付番号はURL（?id=）から、お名前・メールは同じ端末で申込した場合に引き継ぐ
+  const id = new URLSearchParams(location.search).get("id");
+  if (id && !form.applyId.value) form.applyId.value = id;
+  try{
+    const last = JSON.parse(localStorage.getItem("cdm-estate-last")||"null");
+    if (last && Date.now()-last.t < 60*864e5 && (!id || id===last.id)){
+      if (!form.applyId.value) form.applyId.value = last.id;
+      if (!form.name.value) form.name.value = last.name;
+      if (!form.email.value) form.email.value = last.email;
+    }
+  }catch(e){}
+  SLOTS.forEach(([k])=>renderSlot(k));
+}
+
+/* 送信 */
+function toB64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=rej; r.readAsDataURL(blob); }); }
+$("#submit").onclick = async ()=>{
+  hideAlert();
+  const bad = $$(".f", form).filter(f=>!f.dataset.filesCheck && !checkField(f));
+  const noFiles = countFiles()===0;
+  $("[data-files-check]").classList.toggle("invalid", noFiles);
+  if (bad.length || noFiles){ showAlert("入力内容をご確認ください"); (bad[0]||$("[data-files-check]")).scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if (!CONFIG.ENDPOINT){ showAlert("送信先が未設定です（設置前の確認用ページ）。"); return; }
+  const total = Object.values(files).flat().reduce((s,f)=>s+f.blob.size,0);
+  if (total > CONFIG.MAX_TOTAL_MB*1048576){ showAlert(`書類の合計が大きすぎます（${(total/1048576).toFixed(1)}MB）。${CONFIG.MAX_TOTAL_MB}MB以下になるよう、何回かに分けて提出してください。`); return; }
+  const btn = $("#submit"); btn.disabled = true; btn.textContent = "送信しています…";
+  try{
+    const att = [];
+    for (const [k,label] of SLOTS){ for (const [i,f] of (files[k]||[]).entries()){
+      att.push({field:k, label: (files[k].length>1 ? `${label}_${i+1}` : label), name:f.name, type:f.type, data: await toB64(f.blob)});
+    } }
+    const res = await fetch(CONFIG.ENDPOINT, {method:"POST", body: JSON.stringify({kind:"docs", data:collect(), files:att, hp:form.website.value, sentAt:new Date().toISOString()})});
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error||"送信に失敗しました");
+    submitted = true; await clearDraft();
+    $("#rid").textContent = out.id;
+    form.hidden = true; $("#resumeNotice").hidden = true; $("#done").hidden = false; window.scrollTo({top:0});
+  }catch(e){
+    showAlert("送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。選んだ書類は保存されています。（"+String(e.message).replace(/</g,"&lt;")+"）");
+  }finally{ btn.disabled = false; btn.textContent = "書類を提出する"; }
+};
+
+function showAlert(m){ const a=$("#alert"); a.innerHTML=m; a.hidden=false; }
+function hideAlert(){ $("#alert").hidden=true; }
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2600); }
+window.addEventListener("beforeunload", ()=>{ if (submitted) return; try{ localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify({t:Date.now(), data:collect()})); }catch(e){} });
+restore();
+</script>
+</body>
+</html>

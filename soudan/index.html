@@ -112,7 +112,11 @@ header.scrolled{background:#151613ee;backdrop-filter:blur(10px)}
 .menu-btn{white-space:nowrap;flex:none;display:none;background:none;border:1px solid #55584c;border-radius:2px;height:42px;padding:0 14px;font-weight:750;font-size:13px}
 
 /* ヒーロー：背景はベタ。飾りなし */
-.hero{padding-block:clamp(44px,5vw,76px) 0}
+.hero{padding-block:clamp(44px,5vw,76px) 0;position:relative;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.4s ease,transform 7s linear}
+.hero-bg img.on{opacity:1;transform:scale(1.02)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151613f5 0%,#151613d9 45%,#151613a6 100%),linear-gradient(0deg,#151613 0%,#15161300 40%)}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,4vw,56px)}
 h1{font-size:clamp(48px,6vw,92px);letter-spacing:-.08em;line-height:1.1;margin-left:-.04em}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
@@ -370,6 +374,7 @@ footer{padding-block:70px 32px}
 
 <main id="main">
 <section class="hero dark">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="intro">
       <div>
@@ -529,6 +534,8 @@ slidesEl.innerHTML=FEAT.map((p,i)=>`
 </li>`).join("");
 rail.innerHTML=FEAT.map((p,i)=>`<button role="tab" aria-label="${i+1}枚目：${esc(p.t)}"><i></i><img src="${img(p)}" alt="" loading="lazy"><span>${esc(p.q)}</span></button>`).join("");
 document.getElementById("tot").textContent=pad(FEAT.length);
+const heroBg=document.getElementById("heroBg");heroBg.innerHTML=FEAT.map((p,i)=>`<img src="/soudan/photo/${p.id}.jpg" alt="" ${i?'loading="lazy"':""}>`).join("");
+const bgEls=[...heroBg.children];
 const slideEls=[...slidesEl.children],railBtns=[...rail.children],cur=document.getElementById("cur");
 const DUR=6500;let idx=0,playing=!reduce,elapsed=0,last=0,paused=false;
 const playBtn=document.getElementById("play");
@@ -537,6 +544,7 @@ function go(n,user){
   slidesEl.style.transform=`translateX(${-idx*100}%)`;
   slideEls.forEach((s,i)=>{s.classList.toggle("is-active",i===idx);s.setAttribute("aria-hidden",i!==idx);s.querySelectorAll("a,button").forEach(a=>{if(!a.classList.contains("slide-img"))a.tabIndex=i===idx?0:-1})});
   railBtns.forEach((b,i)=>{b.setAttribute("aria-current",i===idx);b.setAttribute("aria-selected",i===idx);b.classList.toggle("done",i<idx);b.querySelector("i").style.transform=i<idx?"scaleX(1)":"scaleX(0)"});
+  bgEls.forEach((b,i)=>b.classList.toggle("on",i===idx));
   cur.textContent=pad(idx+1);cur.classList.remove("flip");void cur.offsetWidth;cur.classList.add("flip");
   elapsed=0;if(user&&playing)last=performance.now();
 }

@@ -622,3 +622,5 @@ main:focus{outline:none}
   .js-ready .rv,.js-ready [data-split] .char,.js-ready .scrub-text .char{opacity:1!important;transform:none!important;filter:none!important}
   .cursor{display:none}
 }
+
+.nav .brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.nav .header-monogram{display:block;width:auto;height:clamp(48px,5vw,64px);color:inherit}.nav .header-brand-name{font:700 clamp(17px,2vw,22px)/1.15 system-ui,sans-serif;letter-spacing:.025em}

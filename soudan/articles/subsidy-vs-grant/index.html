@@ -4,7 +4,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>補助金と助成金はどう違う？店舗が最初に知っておきたい基本｜社長の相談室</title>
 <meta name="description" content="補助金と助成金の違いを、店舗オーナー向けに整理しました。所管の違い、審査の有無、後払いの仕組み、自分に合う制度の探し方まで解説します。">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://cdm-lifesupport.com/soudan/articles/subsidy-vs-grant/">
 <link rel="icon" href="/soudan/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/soudan/favicon-32.png" sizes="32x32" type="image/png">
@@ -114,7 +113,11 @@ header.scrolled{background:#151613ee;backdrop-filter:blur(10px)}
 .menu-btn{white-space:nowrap;flex:none;display:none;background:none;border:1px solid #55584c;border-radius:2px;height:42px;padding:0 14px;font-weight:750;font-size:13px}
 
 /* ヒーロー：背景はベタ。飾りなし */
-.hero{padding-block:clamp(44px,5vw,76px) 0}
+.hero{padding-block:clamp(44px,5vw,76px) 0;position:relative;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.4s ease,transform 7s linear}
+.hero-bg img.on{opacity:1;transform:scale(1.02)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151613f5 0%,#151613d9 45%,#151613a6 100%),linear-gradient(0deg,#151613 0%,#15161300 40%)}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(36px,4vw,56px)}
 h1{font-size:clamp(48px,6vw,92px);letter-spacing:-.08em;line-height:1.1;margin-left:-.04em}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
@@ -569,7 +572,7 @@ footer{padding-block:70px 32px}
       <div><h4>SHODAN FARM</h4><ul><li><a href="/shodanfarm/">サービス・料金</a></li><li><a href="/shodanfarm/#apply">お問い合わせ</a></li></ul></div>
     </div>
     <p class="bigname" aria-hidden="true">社長の相談室</p>
-    <p class="copy"><span>© 合同会社CDM</span><span>試験公開中</span></p>
+    <p class="copy"><span>© 合同会社CDM</span></p>
   </div>
 </footer>
 <button class="totop" id="totop" aria-label="ページの先頭へ">↑</button>

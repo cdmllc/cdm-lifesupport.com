@@ -45,7 +45,15 @@ function setupSwitcher(group) {
     });
   });
   group.dataset.enhanced = '';
-  select(0, false);
+  function selectLinkedPanel() {
+    const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+    if (index < 0) return false;
+    select(index, false);
+    requestAnimationFrame(() => panels[index].scrollIntoView({block: 'start', behavior: 'instant'}));
+    return true;
+  }
+  if (!selectLinkedPanel()) select(0, false);
+  window.addEventListener('hashchange', selectLinkedPanel);
 }
 
 function setupZoom() {
@@ -55,13 +63,15 @@ function setupZoom() {
   const scroll = dialog.querySelector('.zoom-scroll');
   const title = document.getElementById('zoom-title');
   const original = document.getElementById('original');
+  const source = document.getElementById('zoom-source');
   for (const link of document.querySelectorAll('[data-zoom]')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       title.textContent = link.dataset.zoom + 'の実際の画面';
       picture.src = link.href;
-      picture.alt = link.querySelector('img').alt;
+      picture.alt = link.dataset.alt || link.querySelector('img').alt;
+      source.textContent = link.dataset.source || '公開デモの架空データです。';
       original.href = link.href;
       dialog.showModal();
       scroll.scrollTo(0, 0);
@@ -72,6 +82,25 @@ function setupZoom() {
     const bounds = dialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
+}
+
+function setupLightOffer() {
+  const selector = document.querySelector('.billing-selector');
+  const buttons = selector.querySelectorAll('[data-billing]');
+  const apply = document.querySelector('[data-offer-period]');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const choice of buttons) {
+        const selected = choice === button;
+        choice.setAttribute('aria-pressed', String(selected));
+        document.getElementById('light-' + choice.dataset.billing).hidden = !selected;
+      }
+      apply.dataset.offerPeriod = button.dataset.billing;
+    });
+  }
+  selector.hidden = false;
+  const promotion = document.querySelector('.founder-offer');
+  promotion.hidden = Date.now() >= Date.parse(promotion.dataset.until);
 }
 
 function setupApplication() {
@@ -167,10 +196,15 @@ function setupApplication() {
   for (const link of document.querySelectorAll('[data-plan]')) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (plan.value !== link.dataset.plan) {
-        plan.value = link.dataset.plan;
-        updateTerms();
+      const previous = [plan.value, payment.value, seats.value].join('|');
+      plan.value = link.dataset.plan;
+      if (link.hasAttribute('data-offer-period')) {
+        // 料金欄に表示した1名分と支払期間を申込欄にも合わせる。
+        const annual = link.dataset.offerPeriod === 'annual';
+        if (!annual || !payment.value.startsWith('年')) payment.value = annual ? '年払い・Stripe' : '月払い・Stripe';
+        seats.value = '1';
       }
+      if (previous !== [plan.value, payment.value, seats.value].join('|')) updateTerms();
     });
   }
   form.addEventListener('submit', event => {
@@ -199,8 +233,73 @@ function setupApplication() {
   form.hidden = false;
 }
 
+function setupExperience() {
+  const example = document.getElementById('experience');
+  const search = document.getElementById('sample-search');
+  const people = Array.from(example.querySelectorAll('.sample-person'));
+  const status = document.getElementById('sample-status');
+  const copied = document.getElementById('copy-status');
+  const normalize = text => text.normalize('NFKC').toLocaleLowerCase('ja').trim();
+
+  function filterPeople() {
+    const words = normalize(search.value).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const person of people) {
+      const terms = normalize(person.dataset.terms);
+      person.hidden = !words.every(word => terms.includes(word));
+      if (!person.hidden) count++;
+    }
+    status.textContent = count ? '紹介できる人　' + count + '人' : '該当する人がいません。別の相談内容で探せます。';
+    copied.textContent = '';
+  }
+  search.addEventListener('input', filterPeople);
+  for (const suggestion of example.querySelectorAll('[data-query]')) {
+    suggestion.addEventListener('click', () => {
+      search.value = suggestion.dataset.query;
+      filterPeople();
+    });
+  }
+  for (const person of people) {
+    const profile = person.querySelector('.sample-intro');
+    person.querySelector('.copy-profile').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(profile.textContent);
+        copied.textContent = '紹介文をコピーしました。LINEなどに貼り付けられます。';
+      } catch {
+        profile.focus();
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(profile);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copied.textContent = '紹介文を選択しました。端末のコピー操作でお使いください。';
+      }
+    });
+  }
+  const target = document.getElementById('sample-target');
+  const unit = document.getElementById('sample-unit');
+  const meetingRate = document.getElementById('sample-meeting');
+  const winRate = document.getElementById('sample-close');
+  function calculate() {
+    const roundUp = value => Math.ceil(value - 1e-9);
+    const wins = roundUp(Number(target.value) / Number(unit.value));
+    const proposals = roundUp(wins * 100 / Number(winRate.value));
+    const meetings = roundUp(proposals * 100 / Number(meetingRate.value));
+    document.getElementById('sample-needed').textContent = meetings;
+    document.getElementById('sample-meetings').textContent = meetings;
+    document.getElementById('sample-proposals').textContent = proposals;
+    document.getElementById('sample-wins').textContent = wins;
+  }
+  for (const input of [target, unit, meetingRate, winRate]) input.addEventListener('change', calculate);
+  example.querySelectorAll('[data-dynamic]').forEach(el => { el.hidden = false; });
+  filterPeople();
+  calculate();
+}
+
 document.querySelectorAll('[data-switcher]').forEach(setupSwitcher);
+setupExperience();
 setupZoom();
+setupLightOffer();
 setupApplication();
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -211,5 +310,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       reveal.unobserve(entry.target);
     }
   }, {threshold: .13});
-  document.querySelectorAll('.section-intro, .trust-inner, .booking-inner, .closing .wrap').forEach(node => reveal.observe(node));
+  document.querySelectorAll('.section-intro, .integration-card, .light-offer, .trust-inner, .booking-inner, .closing .wrap').forEach(node => reveal.observe(node));
 }

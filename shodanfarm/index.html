@@ -145,19 +145,18 @@ header {
   white-space:nowrap;
 }
 
-.brand small {
-  display:inline-flex;
+.brand-lockup {
+  display:flex;
   align-items:center;
-  gap:5px;
-  margin-left:6px;
-  color:#bbbdb1;
-  font:650 10px/1.4 var(--sans);
-  letter-spacing:.025em;
+  gap:14px;
 }
 
 .cdm-logo {
   display:block;
-  border-radius:4px;
+  width:102px;
+  height:34px;
+  flex:none;
+  filter:brightness(0) invert(1);
 }
 
 .brand-icon,.eyebrow::before,.kicker::before {
@@ -1062,12 +1061,6 @@ footer details {
   .hero-price strong {
     font-size:31px;
   }
-  .brand small {
-    margin-left:0;
-  }
-  .brand small span {
-    display:none;
-  }
 }
 
 @media(max-width:740px) {
@@ -1086,9 +1079,15 @@ footer details {
     width:23px;
     height:17px;
   }
+  .brand-lockup {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:3px;
+    line-height:1;
+  }
   .cdm-logo {
-    width:17px;
-    height:17px;
+    width:81px;
+    height:27px;
   }
   .nav {
     gap:10px;
@@ -1853,7 +1852,7 @@ html {
 <a class="skip" href="#main">本文へ移動</a>
 <header>
   <div class="wrap header-row">
-    <a class="brand" href="#top"><i class="brand-icon" aria-hidden="true"></i>商談ファーム<small><img class="cdm-logo" src="/assets/cdm-logo.png" alt="" width="21" height="21"><span>合同会社CDM</span></small></a>
+    <a class="brand" href="#top"><i class="brand-icon" aria-hidden="true"></i><span class="brand-lockup">商談ファーム<img class="cdm-logo" src="/assets/brand/cdm-yoko.svg" alt="合同会社CDM" width="102" height="34"></span></a>
     <nav aria-label="ページ内" class="nav">
       <a href="#price"><span class="nav-long">セット</span>料金</a><a class="nav-event" href="#koryukai">交流会</a><a href="#results"><span class="nav-long">獲得</span>実績</a><a href="#consult" class="nav-cta">無料相談<span aria-hidden="true"> ↗</span></a>
       <details class="jump-menu">

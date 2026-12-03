@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新卒の方の希望条件アンケート｜合同会社CDM 人材事業部</title>
+<meta name="description" content="新卒の方向けの、お仕事の希望条件アンケートです。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://cdm-lifesupport.com/apply/shinsotsu.html">
+<link rel="icon" type="image/png" href="/favicon.png?v=cdm">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="合同会社CDM">
+<meta property="og:title" content="新卒の方の希望条件アンケート｜合同会社CDM 人材事業部">
+<meta property="og:description" content="5分ほどでご希望を送れます。条件に合う求人をお探ししてご連絡します。">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="apply.css">
+<style>
+.choices.sm label{padding:7px 12px;font-size:13.5px}
+.kind{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700}
+.switch{margin-top:10px;font-size:13px}
+</style>
+</head>
+<body data-kind="shinsotsu">
+
+<header class="site-head">
+  <div class="in">
+    <a class="brand" href="/" aria-label="合同会社CDM トップへ">
+      <svg class="logo" viewBox="0 0 4367 1452" role="img" aria-label="合同会社CDM"><use href="/assets/brand/cdm-yoko.svg#logo"/></svg>
+      <span>人材事業部</span>
+    </a>
+    <div class="secure" title="この通信はSSL/TLSで暗号化されています">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      暗号化通信で送信
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="title">
+    <span class="kind">新卒の方</span>
+    <h1>お仕事の希望条件アンケート</h1>
+    <p>就職先のご希望をお聞かせください。5分ほどで入力できます。いただいた内容をもとに、合う求人をお探ししてご連絡します。分からない項目は空欄のままで大丈夫です。</p>
+    <p class="switch">中途（社会人）の方は<a href="chuto.html">こちら</a></p>
+  </div>
+
+  <div class="alert" id="alert" role="alert" hidden></div>
+
+  <form id="form" novalidate autocomplete="on">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <section class="card">
+      <div class="grid">
+        <div class="f full">
+          <label class="agree"><input type="checkbox" id="consent" name="consent" required><span>入力した情報を、求人のご紹介とご連絡のために合同会社CDMが利用することに同意します（<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）</span></label>
+          <p class="err">同意をお願いします</p></div>
+      </div>
+    </section>
+    <div class="nav">
+      <span class="save-state"><span class="dot"></span>入力内容はこの端末に一時保存されます</span>
+      <button type="submit" class="btn btn-primary" id="send">この内容で送る</button>
+    </div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2>ご回答ありがとうございました</h2>
+    <p>ご希望に合う求人を探して、担当者からご連絡します。<br>お急ぎの場合は、紹介者または担当者へ直接ご連絡ください。</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="in"><span>合同会社CDM 人材事業部</span><a href="/privacy.html">プライバシーポリシー</a></div></footer>
+<div class="toast" id="toast"></div>
+<script src="jinzai.js"></script>
+</body>
+</html>

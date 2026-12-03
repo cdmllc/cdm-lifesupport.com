@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>入居申込フォーム｜合同会社CDM 不動産事業部</title>
+<title>入居申込フォーム｜合同会社CDM 不動産連携</title>
 <meta name="description" content="賃貸物件の入居申込フォームです。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="合同会社CDM">
-<meta property="og:title" content="入居申込フォーム｜合同会社CDM 不動産事業部">
+<meta property="og:title" content="入居申込フォーム｜合同会社CDM 不動産連携">
 <meta property="og:description" content="オンラインで入居のお申し込みができます。入力内容は自動で保存されます。">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
   <div class="in">
     <a class="brand" href="/" aria-label="合同会社CDM トップへ">
       <svg class="logo" viewBox="0 0 4367 1452" role="img" aria-label="合同会社CDM"><use href="/assets/brand/cdm-yoko.svg#logo"/></svg>
-      <span>不動産事業部</span>
+      <span>不動産連携</span>
     </a>
     <div class="secure" title="この通信はSSL/TLSで暗号化されています">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -105,6 +105,8 @@
             <input type="text" id="corpCapital" name="corpCapital" placeholder="例）1,000万円"></div>
           <div class="f"><label for="corpEmployees">従業員数<span class="opt">任意</span></label>
             <input type="text" id="corpEmployees" name="corpEmployees" placeholder="例）50名"></div>
+          <div class="f"><label for="corpRevenue">年商<span class="opt">任意</span></label>
+            <input type="text" id="corpRevenue" name="corpRevenue" placeholder="例）5億円"></div>
           <div class="f"><label for="corpContact">ご担当者名・部署<span class="req">必須</span></label>
             <input type="text" id="corpContact" name="corpContact" data-corp required placeholder="例）総務部 山田"><p class="err">ご担当者を入力してください</p></div>
           <div class="f"><label for="corpContactTel">ご担当者 連絡先<span class="req">必須</span></label>
@@ -128,6 +130,8 @@
           <div class="f"><span class="lbl">性別<span class="req">必須</span></span>
             <div class="choices"><label><input type="radio" name="gender" value="男性" required>男性</label><label><input type="radio" name="gender" value="女性">女性</label><label><input type="radio" name="gender" value="回答しない">回答しない</label></div>
             <p class="err">選んでください</p></div>
+          <div class="f"><label for="marital">婚姻状況<span class="req">必須</span></label>
+            <select id="marital" name="marital" required><option value="">選んでください</option><option>未婚</option><option>既婚</option><option>その他</option></select><p class="err">選んでください</p></div>
           <div class="f"><label for="nationality">国籍<span class="req">必須</span></label>
             <select id="nationality" name="nationality" required><option value="">選んでください</option><option>日本</option><option>日本以外</option></select><p class="err">選んでください</p></div>
           <div class="f" data-foreign hidden><label for="country">国籍（国名）<span class="req">必須</span></label>
@@ -190,6 +194,8 @@
             <select id="insurance" name="insurance" required><option value="">選んでください</option><option>社会保険（勤務先の健康保険）</option><option>国民健康保険</option><option>共済組合</option><option>家族の扶養</option><option>その他</option></select><p class="err">選んでください</p></div>
           <div class="f full" data-school hidden><label for="school">学校名・学年<span class="req">必須</span></label>
             <input type="text" id="school" name="school" required placeholder="例）〇〇大学 2年"><p class="err">学校名を入力してください</p></div>
+          <div class="f" data-school hidden><label for="graduation">卒業予定年月<span class="req">必須</span></label>
+            <input type="month" id="graduation" name="graduation" required><p class="err">卒業予定年月を入力してください</p></div>
           <div class="f"><label for="income">年収（税込）<span class="req">必須</span></label>
             <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="income" name="income" required min="0" step="1" inputmode="numeric" placeholder="例）400"><span style="font-size:14px">万円</span></div>
             <p class="hint">学生・無職の方は 0 で構いません</p><p class="err">年収を入力してください</p></div>
@@ -199,6 +205,10 @@
             <select id="savings" name="savings"><option value="">回答しない</option><option>100万円未満</option><option>100〜300万円</option><option>300〜500万円</option><option>500万円以上</option></select><p class="hint">無職・学生・年金の方は審査で聞かれることがあります</p></div>
           <div class="f"><label for="payer">家賃のお支払い者<span class="req">必須</span></label>
             <select id="payer" name="payer" required><option value="">選んでください</option><option>本人</option><option>家族</option><option>勤務先（法人）</option><option>その他</option></select><p class="err">選んでください</p></div>
+          <div class="f"><label for="jobChange">入居前後の転職・就職の予定<span class="req">必須</span></label>
+            <select id="jobChange" name="jobChange" required><option value="">選んでください</option><option>予定なし</option><option>転職・就職の予定あり（内定済み）</option><option>退職予定（次は未定）</option></select><p class="err">選んでください</p></div>
+          <div class="f" data-newjob hidden><label for="newJob">新しい勤務先・入社予定日<span class="req">必須</span></label>
+            <input type="text" id="newJob" name="newJob" required placeholder="例）株式会社〇〇　2027年4月1日入社"><p class="hint">審査では内定通知書の提出をお願いすることがあります</p><p class="err">新しい勤務先を入力してください</p></div>
         </div>
       </div>
     </section>
@@ -264,7 +274,10 @@
             <select id="pet" name="pet" required><option value="">選んでください</option><option>なし</option><option>あり（犬）</option><option>あり（猫）</option><option>あり（その他）</option></select><p class="err">選んでください</p></div>
           <div class="f"><label for="petDetail">ペットの種類・頭数<span class="opt">任意</span></label>
             <input type="text" id="petDetail" name="petDetail" placeholder="例）小型犬1匹"></div>
-        </div>
+          <div class="f"><label for="smoking">喫煙<span class="req">必須</span></label>
+            <select id="smoking" name="smoking" required><option value="">選んでください</option><option>吸わない</option><option>吸う（紙たばこ）</option><option>吸う（電子たばこ・加熱式のみ）</option></select><p class="hint">同居される方も含めてお答えください</p><p class="err">選んでください</p></div>
+          <div class="f"><label for="instrument">楽器の演奏<span class="opt">任意</span></label>
+            <select id="instrument" name="instrument"><option value="">しない</option><option>する（電子楽器のみ）</option><option>する（ピアノ・管楽器など）</option></select></div>
         <div id="cohabitants"></div>
         <button type="button" class="btn-sm" id="addCohab" style="margin-top:14px;padding:9px 14px" hidden>＋ 同居される方を追加</button>
       </div>
@@ -303,7 +316,7 @@
         <h2>個人情報の取扱いと同意事項</h2>
         <div class="policy" tabindex="0">
           <h3>1. 事業者</h3>
-          <p>合同会社CDM（神奈川県平塚市東八幡2-9-29）不動産事業部</p>
+          <p>合同会社CDM（神奈川県平塚市東八幡2-9-29）不動産連携</p>
           <p>当社は宅地建物取引業の免許を持たないため、仲介・重要事項説明・契約手続きは行いません。お預かりした申込内容と本人確認書類は、当社が提携する不動産事業者（宅地建物取引業者）へ連携し、仲介・契約手続きは当該事業者が行います。</p>
           <h3>2. 利用目的</h3>
           <p>お預かりした個人情報は、提携する不動産事業者への申込内容の連携、入居審査、賃貸借契約の締結・履行、契約に伴う各種手続きのご案内、および本件に関するご連絡のために利用します。</p>
@@ -314,7 +327,7 @@
           <h3>5. 安全管理</h3>
           <p>送信は暗号化通信（SSL/TLS）で行います。途中入力の内容は、ご利用中の端末（ブラウザ）内にのみ保存され、送信完了時に自動で削除されます。共用の端末では、入力後に「入力内容を消す」を押してください。</p>
           <h3>6. お問い合わせ</h3>
-          <p>合同会社CDM 不動産事業部　メール：<a href="mailto:estate@cdm-lifesupport.com">estate@cdm-lifesupport.com</a>　電話：050-5586-5281</p>
+          <p>合同会社CDM 不動産連携　メール：<a href="mailto:estate@cdm-lifesupport.com">estate@cdm-lifesupport.com</a>　電話：050-5586-5281</p>
         </div>
         <div class="f" style="margin-top:12px">
           <label class="agree"><input type="checkbox" name="agreePrivacy" value="同意" required>上記の個人情報の取扱いに同意します<span class="req">必須</span></label>
@@ -368,6 +381,7 @@
       <div class="f"><label>生年月日<span class="req">必須</span></label><input type="date" data-c="birth" required><p class="err">生年月日を入力してください</p></div>
       <div class="f"><label>ご職業・勤務先<span class="opt">任意</span></label><input type="text" data-c="job"></div>
       <div class="f"><label>電話番号<span class="opt">任意</span></label><input type="tel" data-c="tel" data-type="tel-opt"><p class="err">電話番号を正しく入力してください</p></div>
+      <div class="f"><label>年収（万円）<span class="opt">任意</span></label><input type="number" data-c="income" min="0" inputmode="numeric" placeholder="収入がある方のみ"></div>
     </div>
   </div>
 </template>
@@ -427,6 +441,7 @@ function applyConditions(){
   $$("[data-rent]").forEach(el=>el.hidden = form.residence.value !== "賃貸");
   $$("[data-car]").forEach(el=>el.hidden = !/駐車場|バイク/.test(form.parking.value));
   $$("[data-guar]").forEach(el=>el.hidden = form.guarantor.value !== "あり");
+  $$("[data-newjob]").forEach(el=>el.hidden = !/内定済み/.test(form.jobChange.value));
   const cohab = form.occupants.value === "同居人あり";
   $("#addCohab").hidden = !cohab;
   if (cohab && !$("#cohabitants").children.length) addCohab();
@@ -614,12 +629,12 @@ async function idbAll(){ try{ const db=await idb(); return await new Promise(res
 /* ---------- 確認画面 ---------- */
 const LABELS = [
   ["物件", 0, [["property","物件名"],["room","部屋番号"],["moveIn","入居希望日"],["applicantType","申込区分"],["agent","担当者名"],["parking","駐車場・駐輪場"],["carInfo","車両"]]],
-  ["法人情報", 0, [["corpName","法人名"],["corpKana","法人名（フリガナ）"],["corpZip","郵便番号"],["corpAddr","本店所在地"],["corpTel","代表電話番号"],["corpRep","代表者名"],["corpIndustry","業種"],["corpFounded","設立年"],["corpCapital","資本金"],["corpEmployees","従業員数"],["corpContact","ご担当者"],["corpContactTel","ご担当者 連絡先"]], "corp"],
-  ["申込者", 1, [["name","氏名"],["kana","フリガナ"],["birth","生年月日"],["gender","性別"],["nationality","国籍"],["country","国名"],["visa","在留資格"],["visaExpiry","在留期限"],["japanese","日本語での会話"],["tel","携帯電話番号"],["email","メールアドレス"],["homeTel","固定電話番号"],["householdSize","現在の世帯人数"],["zip","郵便番号"],["address","現住所"],["residence","現在のお住まい"],["years","居住年数"],["currentRent","現在の家賃（円）"],["reason","お引越しの理由"]]],
-  ["ご職業・収入", 2, [["job","ご職業"],["company","勤務先・屋号"],["companyKana","勤務先（フリガナ）"],["companyAddr","勤務先 所在地"],["companyTel","勤務先 電話番号"],["industry","業種"],["dept","部署・役職"],["joined","入社年月"],["employees","従業員数"],["insurance","健康保険の種類"],["school","学校名・学年"],["income","年収（万円）"],["otherIncome","その他の収入・仕送り"],["savings","預貯金額"],["payer","家賃のお支払い者"]]],
+  ["法人情報", 0, [["corpName","法人名"],["corpKana","法人名（フリガナ）"],["corpZip","郵便番号"],["corpAddr","本店所在地"],["corpTel","代表電話番号"],["corpRep","代表者名"],["corpIndustry","業種"],["corpFounded","設立年"],["corpCapital","資本金"],["corpEmployees","従業員数"],["corpRevenue","年商"],["corpContact","ご担当者"],["corpContactTel","ご担当者 連絡先"]], "corp"],
+  ["申込者", 1, [["name","氏名"],["kana","フリガナ"],["birth","生年月日"],["gender","性別"],["marital","婚姻状況"],["nationality","国籍"],["country","国名"],["visa","在留資格"],["visaExpiry","在留期限"],["japanese","日本語での会話"],["tel","携帯電話番号"],["email","メールアドレス"],["homeTel","固定電話番号"],["householdSize","現在の世帯人数"],["zip","郵便番号"],["address","現住所"],["residence","現在のお住まい"],["years","居住年数"],["currentRent","現在の家賃（円）"],["reason","お引越しの理由"]]],
+  ["ご職業・収入", 2, [["job","ご職業"],["company","勤務先・屋号"],["companyKana","勤務先（フリガナ）"],["companyAddr","勤務先 所在地"],["companyTel","勤務先 電話番号"],["industry","業種"],["dept","部署・役職"],["joined","入社年月"],["employees","従業員数"],["insurance","健康保険の種類"],["school","学校名・学年"],["graduation","卒業予定年月"],["income","年収（万円）"],["otherIncome","その他の収入・仕送り"],["savings","預貯金額"],["payer","家賃のお支払い者"],["jobChange","転職・就職の予定"],["newJob","新しい勤務先・入社予定日"]]],
   ["緊急連絡先", 3, [["ecName","氏名"],["ecKana","フリガナ"],["ecRelation","続柄"],["ecBirth","生年月日"],["ecTel","電話番号"],["ecZip","郵便番号"],["ecAddress","住所"],["ecWork","勤務先"],["ecWorkTel","勤務先 電話番号"]]],
   ["連帯保証人", 3, [["guarantor","連帯保証人"],["gName","氏名"],["gKana","フリガナ"],["gRelation","続柄"],["gBirth","生年月日"],["gTel","電話番号"],["gZip","郵便番号"],["gAddress","住所"],["gResidence","お住まい"],["gWork","勤務先"],["gWorkTel","勤務先 電話番号"],["gJoined","入社年月"],["gIncome","年収（万円）"]]],
-  ["入居者・その他", 3, [["occupants","ご入居人数"],["pet","ペット"],["petDetail","ペットの詳細"],["contactTime","連絡のつきやすい時間帯"],["note","備考"]]],
+  ["入居者・その他", 3, [["occupants","ご入居人数"],["pet","ペット"],["petDetail","ペットの詳細"],["smoking","喫煙"],["instrument","楽器の演奏"],["contactTime","連絡のつきやすい時間帯"],["note","備考"]]],
 ];
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function visibleData(){
@@ -643,7 +658,7 @@ function buildReview(){
   });
   (d.cohabitants||[]).forEach((c,i)=>{
     h += `<h3 style="margin-top:22px;font-size:14.5px;display:flex">同居される方 ${i+1}<button type="button" class="linkbtn edit" data-go="3">修正する</button></h3><dl>`;
-    [["name","氏名"],["kana","フリガナ"],["relation","続柄"],["birth","生年月日"],["job","ご職業・勤務先"],["tel","電話番号"]].forEach(([k,l])=>{ if(c[k]) h += `<dt>${l}</dt><dd>${esc(c[k])}</dd>`; });
+    [["name","氏名"],["kana","フリガナ"],["relation","続柄"],["birth","生年月日"],["job","ご職業・勤務先"],["tel","電話番号"],["income","年収（万円）"]].forEach(([k,l])=>{ if(c[k]) h += `<dt>${l}</dt><dd>${esc(c[k])}</dd>`; });
     h += `</dl>`;
   });
   h += `<h3 style="margin-top:22px;font-size:14.5px;display:flex">書類<button type="button" class="linkbtn edit" data-go="4">修正する</button></h3><dl><dt>本人確認書類</dt><dd>${esc(d.idType||"")}</dd>`;

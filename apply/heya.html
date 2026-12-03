@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お部屋探しのご希望条件｜合同会社CDM 不動産事業部</title>
+<meta name="description" content="お部屋探しのご希望条件をお聞かせください。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://cdm-lifesupport.com/apply/heya.html">
+<link rel="icon" type="image/png" href="/favicon.png?v=cdm">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="合同会社CDM">
+<meta property="og:title" content="お部屋探しのご希望条件｜合同会社CDM 不動産事業部">
+<meta property="og:description" content="3分ほどでご希望条件を送れます。条件に合うお部屋をお探ししてご連絡します。">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="apply.css">
+<style>
+.sub{margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}
+.choices.sm label{padding:7px 12px;font-size:13.5px}
+.must{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.must .item{border:1px solid var(--line-strong);border-radius:9px;padding:8px 10px;background:#fff;font-size:13.5px}
+.must .item b{display:block;font-weight:500;margin-bottom:4px}
+.must .item select{width:100%;padding:6px 8px;border:1px solid var(--line-strong);border-radius:7px;background:#fff;font-size:14px}
+.must .item.on{border-color:var(--accent-2);background:var(--accent-soft)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="in">
+    <a class="brand" href="/" aria-label="合同会社CDM トップへ">
+      <svg class="logo" viewBox="0 0 4367 1452" role="img" aria-label="合同会社CDM"><use href="/assets/brand/cdm-yoko.svg#logo"/></svg>
+      <span>不動産事業部</span>
+    </a>
+    <div class="secure" title="この通信はSSL/TLSで暗号化されています">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      暗号化通信で送信
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="title">
+    <h1>お部屋探しのご希望条件</h1>
+    <p>3分ほどで入力できます。いただいた条件でお部屋を探し、担当者からご連絡します。分からない項目は空欄のままで大丈夫です。</p>
+  </div>
+
+  <div class="alert" id="alert" role="alert" hidden></div>
+
+  <form id="form" novalidate autocomplete="on">
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <section class="card">
+      <h2><span class="no">1</span>お客様の情報</h2>
+      <div class="grid">
+        <div class="f"><label for="name">お名前<span class="req">必須</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="例）山田 太郎"><p class="err">お名前を入力してください</p></div>
+        <div class="f"><label for="tel">携帯電話番号<span class="req">必須</span></label>
+          <input type="tel" id="tel" name="tel" required autocomplete="tel" placeholder="例）090-1234-5678"><p class="err">電話番号を正しく入力してください</p></div>
+        <div class="f"><label for="email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email"><p class="err">メールアドレスを正しく入力してください</p></div>
+        <div class="f"><span class="lbl">ご連絡の方法<span class="opt">任意</span></span>
+          <div class="choices sm"><label><input type="radio" name="contactBy" value="LINE">LINE</label><label><input type="radio" name="contactBy" value="電話">電話</label><label><input type="radio" name="contactBy" value="メール">メール</label></div></div>
+        <div class="f full"><label for="referrer">ご紹介者<span class="opt">任意</span></label>
+          <input type="text" id="referrer" name="referrer" placeholder="ご紹介でお越しの方は、紹介者のお名前"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">2</span>ご希望の条件</h2>
+      <div class="grid">
+        <div class="f"><label for="budget">家賃の上限（管理費・共益費込み）<span class="req">必須</span></label>
+          <div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="budget" name="budget" required min="1" max="200" step="0.5" inputmode="decimal" placeholder="例）9"><span>万円まで</span></div>
+          <p class="err">上限を入力してください</p></div>
+        <div class="f"><label for="moveIn">入居したい時期<span class="req">必須</span></label>
+          <select id="moveIn" name="moveIn" required><option value="">選んでください</option><option>すぐにでも</option><option>1ヶ月以内</option><option>2〜3ヶ月以内</option><option>時期を指定（下に記入）</option><option>良い部屋があれば</option></select>
+          <p class="err">選んでください</p></div>
+        <div class="f full" data-when hidden><label for="moveInDate">入居希望日</label>
+          <input type="text" id="moveInDate" name="moveInDate" placeholder="例）2027年2月中旬まで"></div>
+        <div class="f full"><label for="area">希望エリア・沿線・駅<span class="req">必須</span></label>
+          <input type="text" id="area" name="area" required placeholder="例）新宿・中野あたり、JR中央線沿い"><p class="err">エリアを入力してください</p></div>
+        <div class="f full"><label for="commute">通勤・通学先と、かけてよい時間<span class="opt">任意</span></label>
+          <input type="text" id="commute" name="commute" placeholder="例）新宿駅まで電車30分以内"></div>
+        <div class="f full"><span class="lbl">間取り<span class="opt">任意・複数可</span></span>
+          <div class="choices sm" id="layout"><label><input type="checkbox" name="layout" value="1R">1R</label><label><input type="checkbox" name="layout" value="1K">1K</label><label><input type="checkbox" name="layout" value="1DK">1DK</label><label><input type="checkbox" name="layout" value="1LDK">1LDK</label><label><input type="checkbox" name="layout" value="2K・2DK">2K・2DK</label><label><input type="checkbox" name="layout" value="2LDK">2LDK</label><label><input type="checkbox" name="layout" value="3LDK以上">3LDK以上</label><label><input type="checkbox" name="layout" value="一戸建て">一戸建て</label></div></div>
+        <div class="f"><label for="size">広さ<span class="opt">任意</span></label>
+          <select id="size" name="size"><option value="">こだわらない</option><option>20㎡以上</option><option>25㎡以上</option><option>30㎡以上</option><option>40㎡以上</option><option>50㎡以上</option></select></div>
+        <div class="f"><label for="walk">駅からの徒歩<span class="opt">任意</span></label>
+          <select id="walk" name="walk"><option value="">こだわらない</option><option>5分以内</option><option>10分以内</option><option>15分以内</option></select></div>
+        <div class="f"><label for="age">築年数<span class="opt">任意</span></label>
+          <select id="age" name="age"><option value="">こだわらない</option><option>新築・築5年以内</option><option>築10年以内</option><option>築20年以内</option></select></div>
+        <div class="f"><label for="initialCost">初期費用<span class="opt">任意</span></label>
+          <select id="initialCost" name="initialCost"><option value="">こだわらない</option><option>できるだけ抑えたい</option><option>敷金・礼金なしが希望</option><option>フリーレント付きが希望</option></select></div>
+        <div class="f full"><span class="lbl">設備・条件<span class="opt">任意</span></span>
+          <p class="hint" style="margin:0 0 8px">「必須」は無い物件をはずします。「あれば」は優先してお探しします。</p>
+          <div class="must" id="must"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">3</span>入居される方</h2>
+      <div class="grid">
+        <div class="f"><label for="people">入居人数<span class="req">必須</span></label>
+          <select id="people" name="people" required><option value="">選んでください</option><option>1人</option><option>2人</option><option>3人</option><option>4人以上</option></select><p class="err">選んでください</p></div>
+        <div class="f"><label for="job">ご職業<span class="req">必須</span></label>
+          <select id="job" name="job" required><option value="">選んでください</option><option>会社員（正社員）</option><option>会社員（契約・派遣）</option><option>公務員</option><option>自営業・フリーランス</option><option>会社役員</option><option>アルバイト・パート</option><option>学生</option><option>年金・その他</option></select><p class="err">選んでください</p></div>
+        <div class="f"><span class="lbl">性別<span class="opt">任意</span></span>
+          <div class="choices sm"><label><input type="radio" name="gender" value="男性">男性</label><label><input type="radio" name="gender" value="女性">女性</label><label><input type="radio" name="gender" value="回答しない">回答しない</label></div></div>
+        <div class="f"><label for="nationality">国籍<span class="opt">任意</span></label>
+          <select id="nationality" name="nationality"><option value="">選んでください</option><option>日本</option><option>日本以外</option></select></div>
+        <div class="f"><label for="pet">ペット<span class="opt">任意</span></label>
+          <input type="text" id="pet" name="pet" placeholder="例）小型犬1匹"></div>
+        <div class="f"><label for="reason">お引越しの理由<span class="opt">任意</span></label>
+          <input type="text" id="reason" name="reason" placeholder="例）転職、更新、同棲"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">4</span>内見・その他</h2>
+      <div class="grid">
+        <div class="f full"><label for="viewing">内見できる日時<span class="opt">任意</span></label>
+          <input type="text" id="viewing" name="viewing" placeholder="例）平日19時以降、土日ならいつでも"></div>
+        <div class="f full"><label for="note">そのほかのご希望<span class="opt">任意</span></label>
+          <textarea id="note" name="note" maxlength="800" placeholder="例）2階以上、日当たり重視、在宅勤務あり"></textarea></div>
+        <div class="f full">
+          <label class="agree"><input type="checkbox" id="consent" name="consent" required><span>入力した情報を、お部屋探しとご連絡のために合同会社CDMが利用することに同意します（<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）</span></label>
+          <p class="err">同意をお願いします</p></div>
+      </div>
+    </section>
+
+    <div class="nav">
+      <span class="save-state"><span class="dot"></span>入力内容はこの端末に一時保存されます</span>
+      <button type="submit" class="btn btn-primary" id="send">この内容で送る</button>
+    </div>
+  </form>
+
+  <div class="card done" id="done" hidden>
+    <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2>ご希望条件を受け付けました</h2>
+    <p>条件に合うお部屋を探して、担当者からご連絡します。<br>お急ぎの場合は、紹介者または担当者へ直接ご連絡ください。</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="in"><span>合同会社CDM 不動産事業部</span><a href="/privacy.html">プライバシーポリシー</a></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// 送り先：CDM BASE（自社CRM）の問い合わせ受付。会社サイト（cdm-lifesupport.com）からの送信は合言葉なしで受け付ける。
+// 受け付けると、CRMに「お客様」と「賃貸仲介の案件（物件提案の段階）」と「初回連絡」のタスクができる。
+const CONFIG = {
+  ENDPOINT: "https://crm.cdm-lifesupport.com/api/inquiries",
+  SERVICE: "賃貸仲介",            // CRMの商材名に合わせる（不動産の案件として登録される）
+  FALLBACK_MAIL: "estate@cdm-lifesupport.com", // CRMに届かなかったときのメール送信先
+  DRAFT_KEY: "cdm-heya-draft",
+};
+const openedAt = Date.now();
+const $ = s => document.querySelector(s);
+const form = $('#form');
+const MUST = ['オートロック','バス・トイレ別','独立洗面台','室内洗濯機置場','2階以上','エアコン','宅配ボックス','インターネット無料','駐車場','駐輪場','ペット可','角部屋'];
+$('#must').innerHTML = MUST.map((m,i)=>`<div class="item"><b>${m}</b><select name="must_${i}" data-label="${m}"><option value="">こだわらない</option><option value="必須">必須</option><option value="あれば">あれば</option></select></div>`).join('');
+$('#must').addEventListener('change', e => { if (e.target.tagName==='SELECT') e.target.closest('.item').classList.toggle('on', !!e.target.value); });
+
+const val = n => (form.elements[n]?.value || '').trim();
+const checked = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
+$('#moveIn').addEventListener('change', () => { $('[data-when]').hidden = val('moveIn') !== '時期を指定（下に記入）'; });
+
+// 一時保存（この端末だけ。送信したら消す。7日で消す）
+function save(){ const d={}; [...form.elements].forEach(el=>{ if(!el.name||el.name==='website') return; if(el.type==='checkbox'||el.type==='radio'){ if(el.checked) (d[el.name]=d[el.name]||[]).push(el.value);} else d[el.name]=el.value; }); localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify({at:Date.now(), d})); }
+function load(){ try{ const raw=JSON.parse(localStorage.getItem(CONFIG.DRAFT_KEY)||'null'); if(!raw) return; if(Date.now()-raw.at>7*864e5){localStorage.removeItem(CONFIG.DRAFT_KEY);return;} for(const [k,v] of Object.entries(raw.d)){ const els=form.querySelectorAll(`[name="${k}"]`); els.forEach(el=>{ if(el.type==='checkbox'||el.type==='radio') el.checked=[].concat(v).includes(el.value); else el.value=v; }); } form.querySelectorAll('#must select').forEach(s=>s.closest('.item').classList.toggle('on',!!s.value)); $('[data-when]').hidden = val('moveIn') !== '時期を指定（下に記入）'; }catch{} }
+load();
+form.addEventListener('input', save); form.addEventListener('change', save);
+
+function validate(){
+  let first=null;
+  form.querySelectorAll('.f').forEach(f=>f.classList.remove('invalid'));
+  const bad = (el) => { const f=el.closest('.f'); f.classList.add('invalid'); first=first||el; };
+  ['name','tel','email','budget','moveIn','area','people','job'].forEach(n=>{ const el=form.elements[n]; if(!el.value.trim()) bad(el); });
+  if (val('tel') && !/^[0-9０-９+＋()（）\-－ー‐\s]{10,20}$/.test(val('tel'))) bad(form.elements.tel);
+  if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) bad(form.elements.email);
+  if (!$('#consent').checked) bad($('#consent'));
+  if (first){ first.scrollIntoView({behavior:'smooth',block:'center'}); first.focus({preventScroll:true}); }
+  return !first;
+}
+
+// CRMの案件メモと、物件提案（bukken-teian）にそのまま渡せる形にまとめる
+function summary(){
+  const musts = [...form.querySelectorAll('#must select')].filter(s=>s.value);
+  const need = musts.filter(s=>s.value==='必須').map(s=>s.dataset.label);
+  const nice = musts.filter(s=>s.value==='あれば').map(s=>s.dataset.label);
+  const line = (k,v) => v ? `${k}：${v}` : null;
+  return [
+    '【お部屋探しの希望条件】',
+    line('顧客名', val('name') + '様'),
+    line('予算（管理費込みの上限）', val('budget') + '万円以下'),
+    line('エリア・通勤先', [val('area'), val('commute')].filter(Boolean).join(' ／ ')),
+    line('入居時期', val('moveIn').startsWith('時期を指定') ? (val('moveInDate') || '時期を指定（未記入）') : val('moveIn')),
+    line('間取り', checked('layout').join('・')),
+    line('広さ', val('size')), line('駅徒歩', val('walk')), line('築年数', val('age')),
+    line('初期費用', val('initialCost')),
+    line('必須の設備・条件', need.join('・')),
+    line('あれば嬉しい', nice.join('・')),
+    '',
+    '【入居者】',
+    line('人数', val('people')), line('職業', val('job')), line('性別', checked('gender')[0]), line('国籍', val('nationality')),
+    line('ペット', val('pet')), line('引越し理由', val('reason')),
+    '',
+    '【その他】',
+    line('内見できる日時', val('viewing')), line('連絡方法', checked('contactBy')[0]), line('紹介者', val('referrer')),
+    line('電話', val('tel')),
+    line('そのほか', val('note')),
+  ].filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+
+function showAlert(msg){ const a=$('#alert'); a.textContent=msg; a.hidden=!msg; if(msg) a.scrollIntoView({behavior:'smooth',block:'center'}); }
+
+form.addEventListener('submit', async e => {
+  e.preventDefault(); showAlert('');
+  if (!validate()) return;
+  const btn=$('#send'); btn.disabled=true; btn.textContent='送信しています…';
+  const body = { category:'不動産', service:CONFIG.SERVICE, name:val('name'), email:val('email'), phone:val('tel'), message:summary().slice(0,3000), consent:true, source:'お部屋探しフォーム', website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
+  try{
+    const r = await fetch(CONFIG.ENDPOINT, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
+    const j = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(j.error || '送信できませんでした');
+    localStorage.removeItem(CONFIG.DRAFT_KEY);
+    form.hidden=true; $('#done').hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    btn.disabled=false; btn.textContent='この内容で送る';
+    const mail = `mailto:${CONFIG.FALLBACK_MAIL}?subject=${encodeURIComponent('【お部屋探し】'+val('name')+'様')}&body=${encodeURIComponent(summary())}`;
+    showAlert('');
+    const a=$('#alert'); a.hidden=false; a.innerHTML='';
+    a.append(document.createTextNode(`送信できませんでした（${err.message}）。入力内容は残っています。時間をおいてもう一度送るか、`));
+    const link=document.createElement('a'); link.href=mail; link.textContent='メールで送ってください'; a.append(link, document.createTextNode('（内容は自動で入ります）。'));
+    a.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
+</script>
+</body>
+</html>

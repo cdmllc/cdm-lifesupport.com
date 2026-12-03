@@ -1,770 +1,194 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>紹介営業の顧客管理・CRMならCDM BASE｜機能・料金・Excelとの比較</title>
-<meta name="description" content="CDM BASEは、個人事業主・少人数の会社向けに紹介元・顧客・案件・次の対応・紹介料をつなぐ顧客管理システムです。Excelとの違い、導入支援、申込日別の料金と契約条件を確認し、30分のデモで比較できます。提供：合同会社CDM。">
-<link rel="canonical" href="https://cdm-lifesupport.com/base/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:site_name" content="CDM BASE">
-<meta property="og:title" content="紹介営業の顧客管理・CRMならCDM BASE｜機能・料金・Excelとの比較">
-<meta property="og:description" content="CDM BASEは、個人事業主・少人数の会社向けに紹介元・顧客・案件・次の対応・紹介料をつなぐ顧客管理システムです。Excelとの違い、導入支援、申込日別の料金と契約条件を確認し、30分のデモで比較できます。提供：合同会社CDM。">
-<meta property="og:url" content="https://cdm-lifesupport.com/base/">
-<meta property="og:image" content="https://cdm-lifesupport.com/assets/lp/tree.jpg">
-<meta property="og:image:alt" content="CDM BASEの紹介ツリー。名前と数値は架空のデモデータです。">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0071e3">
-<link rel="icon" href="../favicon.png">
-<style>
-:root{
-  --ink:#1d1d1f; --sub:#6e6e73; --bg:#ffffff; --alt:#f5f5f7; --line:#d2d2d7;
-  --accent:#0071e3; --accent-d:#0058b0; --dark:#0b0b0d; --ok:#1d8a4b;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;color-scheme:light}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:17px}
-a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.wide{max-width:1240px}
-section{padding:120px 0}
-.alt{background:var(--alt)}
-.dark{background:#ffffff;color:var(--ink)}
-.dark .sub{color:var(--sub)}
-.eyebrow{font-size:15px;font-weight:600;color:var(--accent);letter-spacing:.04em;margin-bottom:14px}
-.dark .eyebrow{color:var(--accent)}
-h1,h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.3}
-h2{font-size:clamp(30px,5vw,56px);line-height:1.22;letter-spacing:-.02em}
-.center{text-align:center}
-.sub{color:var(--sub)}
-.lead{font-size:clamp(17px,2vw,21px);color:var(--sub);max-width:720px;line-height:1.75}
-.center .lead{margin-left:auto;margin-right:auto}
-.mt{margin-top:22px}.mt2{margin-top:56px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#fff;border-radius:980px;padding:14px 28px;font-size:17px;font-weight:500;transition:background .25s,transform .25s;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--accent-d)}
-.btn.sm{padding:7px 16px;font-size:13px}
-.btn.ghost{background:transparent;color:var(--accent);padding:14px 8px}
-.btn.ghost:hover{background:transparent;text-decoration:underline}
-.btn.ghost::after{content:none}
-.btns{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.center .btns{justify-content:center}
-
-/* nav */
-header{position:sticky;top:0;z-index:60;height:64px;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.scrolled{border-bottom-color:rgba(0,0,0,.1)}
-.nav{height:64px;display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:0 24px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.02em}
-.brand-logo{display:block;height:clamp(48px,6vw,60px);width:auto;aspect-ratio:4444/1452;color:#1d1d1f;--logo-accent:#b4623f}
-footer .brand-logo{height:52px}
-.nav .brand{flex:none;line-height:1.2;white-space:nowrap}
-.header-monogram{display:block;width:42px;height:48px}
-.brand-copy{display:grid;gap:3px}
-.brand-copy strong{font-size:22px;letter-spacing:.035em}
-.brand-copy small{font-size:clamp(16px,2.5vw,18px);line-height:1.35;font-weight:700;color:#29292e}
-@media(max-width:400px){
-  .nav{padding-inline:12px;gap:8px}
-  .nav .brand{gap:7px}
-  .header-monogram{width:34px;height:40px}
-  .brand-copy strong{font-size:19px}
-  .nav .btn.sm{padding-inline:8px;text-align:center}
-}
-.nav ul{display:flex;gap:30px;list-style:none;font-size:13px}
-.nav ul a{color:#424245;transition:color .2s}
-.nav ul a:hover{color:#000}
-
-/* hero */
-.hero{padding:80px 0 0;text-align:center;overflow:hidden}
-.hero h1{font-size:clamp(31px,7.4vw,92px);line-height:1.14;letter-spacing:-.03em;margin:6px 0 24px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{margin:0 auto 34px}
-.hero .note{font-size:13px;color:var(--sub);margin-top:16px}
-.stage{perspective:1600px;margin-top:70px;padding:0 20px}
-.shotframe{max-width:1120px;margin:0 auto;border-radius:18px 18px 0 0;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.08);transform-origin:50% 100%;transform:rotateX(calc(14deg * (1 - var(--p,0)))) scale(calc(.88 + .12 * var(--p,0)));will-change:transform}
-.chrome{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#f2f2f4;border-bottom:1px solid #e3e3e7}
-.chrome i{width:11px;height:11px;border-radius:50%;background:#d0d0d5}
-.chrome span{margin-left:12px;font-size:12px;color:#86868b}
-.shotframe img{width:100%}
-.demonote{font-size:13px;color:var(--sub);margin-top:14px}
-
-/* chips */
-.chips{overflow:hidden;padding:44px 0;border-bottom:1px solid var(--line)}
-.chips p{font-size:14px;color:var(--sub);text-align:center;margin-bottom:18px}
-.track{display:flex;gap:12px;width:max-content;animation:slide 40s linear infinite}
-.track span{border:1px solid var(--line);border-radius:980px;padding:8px 20px;font-size:15px;white-space:nowrap;background:#fff}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* check */
-.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
-.check{display:flex;gap:16px;align-items:flex-start;text-align:left;background:#fff;border:2px solid transparent;border-radius:22px;padding:28px;font:inherit;font-size:18px;line-height:1.6;cursor:pointer;transition:all .3s;color:var(--ink)}
-.check b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-size:15px;transition:all .3s;margin-top:2px}
-.check.on{border-color:var(--accent)}
-.check.on b{background:var(--accent);border-color:var(--accent);color:#fff}
-.hint{font-size:14px;color:var(--sub);margin-top:18px}
-
-/* search compare */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:64px;text-align:left}
-.cbox{border-radius:26px;padding:34px;min-height:320px}
-.cbox.bad{background:var(--alt)}
-.cbox.good{background:#fff;color:var(--ink)}
-.cbox h3{font-size:15px;font-weight:600;color:#6e6e73;margin-bottom:18px}
-.cbox.good h3{color:var(--accent)}
-.line{padding:11px 14px;border-radius:12px;font-size:15px;margin-bottom:8px;background:#fff;color:#1d1d1f;border:1px solid #e5e5ea}
-.line.q{background:transparent;border:0;color:#c25e00;font-weight:600;font-size:17px;padding-left:0}
-.hit{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
-.hit b{font-size:20px;display:block}
-.hit small{display:block;color:var(--sub);font-size:14px;margin-bottom:12px}
-.hit dl{display:grid;grid-template-columns:84px 1fr;gap:6px 10px;font-size:14px}
-.hit dt{color:var(--sub)}
-.big{font-size:clamp(52px,9vw,112px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:70px;color:var(--accent)}
-.bigcap{color:var(--sub);margin-top:14px;font-size:17px}
-
-/* risk */
-.plan li,dd,.cards3 h3{text-wrap:balance}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;text-align:left}
-.card{background:#fff;border-radius:26px;padding:34px}
-.alt .card{background:#fff}
-.card small{color:var(--accent);font-weight:600;font-size:14px}
-.card h3{font-size:24px;margin:8px 0 12px;line-height:1.4}
-.card p{color:var(--sub);font-size:16px}
-
-/* feature rows */
-.feat{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center;margin-top:120px}
-.feat:first-of-type{margin-top:70px}
-.feat.rev{grid-template-columns:1.25fr 1fr}
-.feat.rev .ftxt{order:2}
-.feat h3{font-size:clamp(26px,3.6vw,42px);line-height:1.28;margin:6px 0 16px;letter-spacing:-.02em}
-.feat p{color:var(--sub);font-size:18px}
-.feat .tag{font-size:15px;font-weight:600;color:var(--accent)}
-.shot{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06);background:#fff}
-.shot.phone{max-width:340px;margin:0 auto;border-radius:34px;box-shadow:0 30px 70px rgba(0,0,0,.2),0 0 0 8px #1d1d1f}
-
-/* function grid */
-.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px;text-align:left}
-.fi{background:#fff;border-radius:22px;padding:26px;transition:transform .3s,box-shadow .3s}
-.fi:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
-.fi i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--alt);font-style:normal;font-size:18px;margin-bottom:16px}
-.fi b{display:block;font-size:17px;margin-bottom:6px}
-.fi span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
-
-/* video */
-.video{max-width:960px;margin:56px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.18);background:#000}
-.video video{width:100%}
-
-/* founder */
-.founder{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center;text-align:left}
-.portrait{width:260px;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.18)}
-.portrait img{width:100%;height:auto}
-.founder h3{font-size:28px;margin:4px 0 4px}
-.founder .role{color:var(--sub);font-size:15px;margin-bottom:18px}
-.quote{font-size:20px;line-height:1.8}
-.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;font-size:15px;font-weight:600}
-.chain span{background:var(--alt);padding:8px 16px;border-radius:980px}
-.chain em{font-style:normal;color:var(--sub)}
-
-/* flow */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;text-align:left}
-.step{background:var(--alt);border-radius:26px;padding:34px}
-.step small{font-size:14px;font-weight:600;color:var(--accent)}
-.step .n{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:10px 0 14px}
-.step h3{font-size:20px;margin-bottom:8px;line-height:1.45}
-.step p{color:var(--sub);font-size:15px}
-
-/* pricing */
-.launch{display:inline-block;background:#fff4e5;color:#b25e00;border-radius:980px;padding:8px 18px;font-size:14px;font-weight:600;margin-bottom:26px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;text-align:left}
-.plan{background:#fff;border-radius:28px;padding:36px 32px;position:relative;border:1px solid var(--line)}
-.plan.rec{border:2px solid var(--accent);box-shadow:0 24px 60px rgba(0,113,227,.15)}
-.plan .badge{position:absolute;top:-14px;left:32px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;border-radius:980px;padding:4px 14px}
-.plan h3{font-size:22px}
-.price{font-size:44px;font-weight:700;letter-spacing:-.02em;margin:14px 0 2px;line-height:1.1}
-.price small{font-size:16px;font-weight:500;color:var(--sub)}
-.plan .unit{font-size:14px;color:var(--sub)}
-.init{margin:22px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
-.init div{display:flex;justify-content:space-between;padding:3px 0}
-.init s{color:var(--sub)}
-.init b{color:#b25e00}
-.plan ul{list-style:none;font-size:15px}
-.plan li{padding:7px 0 7px 26px;position:relative;line-height:1.55}
-.plan li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px;text-align:left}
-.incl div{background:var(--alt);border-radius:20px;padding:22px 24px;font-size:15px}
-.incl b{display:block;font-size:17px;margin-bottom:4px}
-.incl span{color:var(--sub)}
-.fine{font-size:13px;color:var(--sub);max-width:860px;margin:34px auto 0;text-align:left;line-height:1.8}
-.pcase{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;text-align:left}
-.pcase div{border:1px solid var(--line);border-radius:20px;padding:22px 24px;font-size:15px;background:#fff}
-.pcase b{font-size:17px;display:block;margin-bottom:4px}
-
-/* fit */
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px;text-align:left}
-.fit .card ul{list-style:none;margin-top:14px}
-.fit li{padding:10px 0;border-top:1px solid var(--alt);font-size:16px;line-height:1.6}
-.fit .card h3{font-size:22px;margin:0}
-
-/* booking */
-.book{text-align:center}
-.book h2{margin-bottom:18px}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:32px 0 0}
-.meta span{border:1px solid #d2d2d7;border-radius:980px;padding:8px 18px;font-size:14px;color:#424245;background:#fff}
-.prep{max-width:640px;margin:34px auto 0;background:var(--alt);border-radius:20px;padding:22px 26px;font-size:15px;color:#424245;text-align:left}
-.prep b{color:#1d1d1f}
-
-/* faq */
-.faq{max-width:820px;margin:50px auto 0;text-align:left}
-details{border-top:1px solid var(--line);padding:22px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:19px;font-weight:600;line-height:1.5}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:28px;line-height:1;color:var(--sub);transition:transform .3s;flex:none}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:14px;color:var(--sub);font-size:16px;line-height:1.85}
-
-/* company */
-.co{max-width:820px;margin:44px auto 0;text-align:left;background:#fff;border-radius:26px;padding:12px 34px}
-.co dl{display:grid;grid-template-columns:150px 1fr}
-.co dt,.co dd{padding:18px 0;border-bottom:1px solid var(--alt);font-size:16px}
-.co dt{color:var(--sub)}
-.co dl > :nth-last-child(-n+2){border-bottom:0}
-
-footer{background:var(--alt);padding:40px 0 56px;font-size:12px;color:var(--sub);line-height:1.9}
-footer .brand{margin-bottom:12px;color:var(--ink)}
-
-
-/* function detail */
-.fi{font:inherit;text-align:left;border:0;cursor:pointer;color:var(--ink);display:block;width:100%}
-.fi em{display:block;margin-top:12px;font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}
-.fi:focus-visible{outline:3px solid #99c8ff;outline-offset:3px}
-dialog#fdlg{border:0;border-radius:28px;padding:0;width:min(940px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.35);margin:auto}
-dialog#fdlg::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(8px)}
-dialog#fdlg[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
-.fd-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--alt);font-size:22px;line-height:1;cursor:pointer;z-index:2}
-.fd-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.fd-body.noimg{grid-template-columns:1fr}
-.fd-txt{padding:48px 44px}
-.fd-ic{font-size:34px;width:60px;height:60px;border-radius:18px;background:var(--alt);display:grid;place-items:center;margin-bottom:18px}
-.fd-txt h3{font-size:30px;margin-bottom:18px}
-.fd-txt ul{list-style:none}
-.fd-txt li{position:relative;padding:8px 0 8px 28px;font-size:16px;line-height:1.7}
-.fd-txt li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-.fd-custom{margin-top:22px;padding:18px 20px;border-radius:16px;background:#eef5ff;font-size:14px;line-height:1.75;color:#0b3b78}
-.fd-img{background:var(--alt);display:grid;place-items:center;padding:28px}
-.fd-img img{width:100%;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
-.fd-img:empty{display:none}
-@media(max-width:860px){.fd-body{grid-template-columns:1fr}.fd-txt{padding:40px 26px 28px}.fd-img{padding:20px}}
-
-
-/* 日本語の改行 */
-.nw{white-space:nowrap}
-
-h1,h2,h3,summary,.btn,.check,.fi b,.price,.tag{word-break:auto-phrase;text-wrap:balance}
-p,li,dd,dt,span,small,em,div{word-break:auto-phrase;text-wrap:pretty;line-break:strict}
-.cbox.good{border:1px solid #e5e5ea}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
-
-@media(max-width:860px){
-  section{padding:84px 0}
-  .nav ul{display:none}
-  .checks,.cards3,.compare,.steps,.plans,.incl,.fit,.pcase{grid-template-columns:1fr}
-  .feat,.feat.rev{grid-template-columns:1fr;gap:30px;margin-top:80px}
-  .feat.rev .ftxt{order:0}
-  .fgrid{grid-template-columns:repeat(2,1fr)}
-  .founder{grid-template-columns:1fr;gap:26px;text-align:center}
-  .portrait{margin:0 auto;width:220px}
-  .chain{justify-content:center}
-  .co dl{grid-template-columns:1fr}.co dt{border:0;padding-bottom:0}
-  .hero{padding-top:56px}
-  .stage{margin-top:46px}
-}
-@media(max-width:700px){.future-prices .comparison-table{min-width:0;display:block}.future-prices .comparison-table caption{display:block;font-size:16px}.future-prices .comparison-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.future-prices .comparison-table tbody,.future-prices .comparison-table tr{display:block}.future-prices .comparison-table tr{padding:22px}.future-prices .comparison-table tr+tr{border-top:1px solid var(--line)}.future-prices .comparison-table th,.future-prices .comparison-table td{display:block;width:auto!important;border:0;padding:5px 0;white-space:normal!important}.future-prices .comparison-table tbody th{font-size:22px;color:var(--accent)}.future-prices .comparison-table td:nth-child(2)::before{content:"月額／初期費用";display:block;font-size:13px;color:var(--sub)}.future-prices .comparison-table td:nth-child(2){font-weight:600;margin-bottom:10px}}
-@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.track{animation:none}.shotframe{transform:none}}
-@media(max-width:560px){.fgrid{grid-template-columns:1fr!important}.fi{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px}.fi i{grid-row:span 3;margin:0!important}}
-
-/* 本文と質問を、JavaScriptなしでも読めるようにする */
-.rv{opacity:1!important;transform:none!important}
-.answer-section{padding:100px 0}.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.fact-grid>div{padding:25px 0;border-top:1px solid var(--line)}.fact-grid dt{color:var(--accent);font-size:16px;font-weight:700;margin-bottom:9px}.fact-grid dd{font-size:18px;line-height:1.85}
-.question-nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.question-nav a{border-bottom:1px solid var(--accent);padding:8px 0;margin-right:14px;color:var(--accent);font-weight:600}
-.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff}.comparison-table{border-collapse:collapse;width:100%;min-width:660px;text-align:left;font-size:16px}.comparison-table caption{text-align:left;padding:18px 22px;font-weight:700;font-size:18px;color:var(--ink)}.comparison-table th,.comparison-table td{padding:20px 22px;vertical-align:top;border-top:1px solid var(--line)}.comparison-table thead{background:#eaf3fc}.comparison-table th{font-weight:600}.comparison-table tbody th{width:23%}.table-note{font-size:14px;color:var(--sub);line-height:1.8;margin-top:18px}
-.editorial-callout{border-left:3px solid var(--accent);padding:0 0 0 28px;margin-top:44px}.editorial-callout h3{font-size:24px;margin-bottom:14px}.editorial-callout p{font-size:17px;line-height:1.9}
-.workflow-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:36px 52px}.workflow-list li{border-top:2px solid var(--ink);padding-top:24px}.workflow-list h3{font-size:24px;margin-bottom:14px}.workflow-list p{font-size:17px;color:var(--sub);line-height:1.9}
-.future-prices{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);text-align:left}.future-prices h3{font-size:28px;margin-bottom:18px}.future-prices>p{font-size:16px;line-height:1.9;margin:20px 0}.future-prices .comparison-table tbody th{width:20%}.future-prices .comparison-table td:nth-child(2){width:24%;white-space:nowrap}.text-link{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}.faq-group{font-size:21px;margin:44px 0 18px;color:var(--accent)}
-[id]{scroll-margin-top:90px}a:focus-visible,button:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.btn.sm,.nav ul{font-size:14px}.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.skip-link{position:absolute;top:-80px;left:16px;z-index:100;background:white;padding:12px}.skip-link:focus{top:10px}.updated{font-size:14px;color:var(--sub);margin-top:20px}
-@media(max-width:700px){.answer-section{padding:64px 0}.fact-grid,.workflow-list{grid-template-columns:1fr}.fact-grid dd{font-size:17px}.future-prices h3{font-size:24px}.question-nav{gap:4px 14px}.editorial-callout{padding-left:20px}.comparison-table th,.comparison-table td{padding:16px}.hero .eyebrow{font-size:14px}.hero .note{font-size:14px}}
-@media(max-width:700px){.future-prices .comparison-table{min-width:0;display:block}.future-prices .comparison-table caption{display:block;font-size:16px}.future-prices .comparison-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.future-prices .comparison-table tbody,.future-prices .comparison-table tr{display:block}.future-prices .comparison-table tr{padding:22px}.future-prices .comparison-table tr+tr{border-top:1px solid var(--line)}.future-prices .comparison-table th,.future-prices .comparison-table td{display:block;width:auto!important;border:0;padding:5px 0;white-space:normal!important}.future-prices .comparison-table tbody th{font-size:22px;color:var(--accent)}.future-prices .comparison-table td:nth-child(2)::before{content:"月額／初期費用";display:block;font-size:13px;color:var(--sub)}.future-prices .comparison-table td:nth-child(2){font-weight:600;margin-bottom:10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.shotframe{transform:none!important}}
-
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cdm-lifesupport.com/#organization", "name": "合同会社CDM", "url": "https://cdm-lifesupport.com/"}, {"@type": "SoftwareApplication", "@id": "https://cdm-lifesupport.com/base/#software", "name": "CDM BASE", "url": "https://cdm-lifesupport.com/base/", "description": "CDM BASEは、紹介元・顧客・案件・次の対応をつなぐ顧客管理システム（CRM）です。", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ja", "provider": {"@id": "https://cdm-lifesupport.com/#organization"}, "featureList": ["顧客・紹介元の管理", "紹介ツリー", "案件管理", "期限つきタスク", "入金予定・未入金の管理", "紹介者・代理店の手数料管理"]}, {"@type": "WebPage", "@id": "https://cdm-lifesupport.com/base/#webpage", "url": "https://cdm-lifesupport.com/base/", "name": "紹介営業の顧客管理・CRMならCDM BASE｜機能・料金・Excelとの比較", "description": "CDM BASEは、個人事業主・少人数の会社向けに紹介元・顧客・案件・次の対応・紹介料をつなぐ顧客管理システムです。Excelとの違い、導入支援、申込日別の料金と契約条件を確認し、30分のデモで比較できます。提供：合同会社CDM。", "inLanguage": "ja", "dateModified": "2026-11-20", "about": {"@id": "https://cdm-lifesupport.com/base/#software"}, "publisher": {"@id": "https://cdm-lifesupport.com/#organization"}}, {"@type": "FAQPage", "@id": "https://cdm-lifesupport.com/base/#faq", "isPartOf": {"@id": "https://cdm-lifesupport.com/base/#webpage"}, "mainEntity": [{"@type": "Question", "name": "顧客管理システム（CRM）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "顧客の連絡先だけでなく、対応の経緯・案件・担当者・次の対応をまとめて管理する仕組みです。CDM BASEは、その中でも紹介元と顧客のつながりを残し、紹介営業でのお礼・報告・案件管理を続けやすくすることを目的にしています。"}}, {"@type": "Question", "name": "個人事業主や1人でも顧客管理ツールは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必要かどうかは人数より、管理したい内容で判断します。連絡先の一覧だけなら表計算でも対応できます。誰の紹介か分からなくなる、次の連絡を忘れる、案件と入金予定が別々になるといった困りごとがあれば、CDM BASEの画面で実際の流れを試してください。"}}, {"@type": "Question", "name": "Excel・スプレッドシートからCRMへ変える目安は？", "acceptedAnswer": {"@type": "Answer", "text": "同じ顧客の紹介元・案件・履歴・次の対応を複数の表で探すようになったときが、比較する目安です。件数だけで判断せず、二重入力、連絡漏れ、担当者しか経緯を知らない状態が起きているかを確認します。"}}, {"@type": "Question", "name": "無料CRMと有料CRMは何を比較すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "人数や機能の上限に加えて、紹介関係の見え方、移行作業、初期設定、運用相談にかかる手間と費用を比較します。CDM BASEは有料サービスで、専用環境と初期設定を提供します。面談や取り込み代行の範囲はプランにより異なります。"}}, {"@type": "Question", "name": "どんな業種に向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介や継続的な顧客対応がある仕事を想定しています。例えば保険代理店、士業、リフォーム、フリーランスの営業などです。業種名だけで適合を決めず、顧客・紹介元・案件・紹介料をどう管理したいかをデモで確認します。"}}, {"@type": "Question", "name": "大規模な営業組織や大量のメール配信にも向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "複雑な承認経路や細かな組織権限、大量配信などが主目的なら、その要件に合うSFAやマーケティングツールも比較してください。CDM BASEは紹介営業の顧客・案件・次の対応をつなぐ用途を中心にご案内しています。"}}, {"@type": "Question", "name": "紹介元・紹介者と顧客を一緒に管理できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。顧客と紹介元を登録し、紹介ツリーで誰から誰へつながったかを確認できます。案件の経緯を見返しながら、お礼や報告をする相手を確認します。"}}, {"@type": "Question", "name": "顧客管理と案件管理を一つにできますか？", "acceptedAnswer": {"@type": "Answer", "text": "CDM BASEでは、顧客の連絡先や紹介元に加え、案件の状況、売上・粗利、入金予定、次の対応を管理できます。連絡先の一覧と案件の表を別々に探す手間を減らすための仕組みです。"}}, {"@type": "Question", "name": "LINEと連携してトーク履歴を自動で取り込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "このLPで案内するLINE関連の機能は、顧客情報にLINEの表示名を登録して確認する機能です。LINEのトーク履歴の自動取り込みや、自動送信を標準機能として案内しているものではありません。必要な連携がある場合は、契約前に対応範囲を確認します。"}}, {"@type": "Question", "name": "紹介料や代理店ごとの手数料も管理できますか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介者や代理店ごとに、1件あたりの金額や売上に対する割合など、取り決めに合わせた手数料を管理します。対象の人数や計算方法を伺い、対応範囲を事前に確認します。実際の振込を自動で行うという意味ではありません。"}}, {"@type": "Question", "name": "次の連絡や紹介者への報告を忘れないようにできますか？", "acceptedAnswer": {"@type": "Answer", "text": "次の連絡・お礼・報告を、期限と担当者をつけたタスクとして残せます。期限が近いものや過ぎたものを確認して、担当者が連絡します。"}}, {"@type": "Question", "name": "入金予定や未入金も確認できますか？", "acceptedAnswer": {"@type": "Answer", "text": "案件ごとの入金予定と、未入金の状況を確認できます。月別の売上・粗利の見込みも確認できます。銀行の入金と自動で照合する機能を案内しているものではありません。"}}, {"@type": "Question", "name": "スマホからも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。デモではスマホでの閲覧や記録の流れも確認できます。使いたい端末で、入力する項目や日常の作業が無理なくできるかをお確かめください。"}}, {"@type": "Question", "name": "今のExcelの顧客データを移せますか？", "acceptedAnswer": {"@type": "Answer", "text": "取り込み代行は、2026年11月30日までのスタンダードに1,000件まで、プレミアムに件数上限なしで含まれます。ライトは個別にご相談ください。12月1日からのライトのExcel取込代行は別途見積もりです。項目・重複・データの状態を確認して進めます。"}}, {"@type": "Question", "name": "パソコンが苦手でも導入できますか？", "acceptedAnswer": {"@type": "Answer", "text": "専用環境の用意と初期設定を代行します。操作が合うかは無料の画面見学で確認できます。2026年12月1日からのミニは、標準画面の社名・ロゴ・項目名・ステータス名の設定が対象で、コードの変更は含みません。"}}, {"@type": "Question", "name": "導入後に使わなくならないか心配です。相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "11月30日までの3プランと12月1日以降のライトには、担当者との毎月の定例面談を含みます。営業が止まっている所を確認し、運用を見直します。12月以降のミニには定例面談を含みません。紹介営業フルサポートには岩男の月2回の伴走を含みます。"}}, {"@type": "Question", "name": "データは他社と混ざりませんか？バックアップはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "1社ごとに専用の環境を用意し、毎日自動で30日分のバックアップを保持する提供方針です。必要な権限、復元の進め方、データの取り扱いは導入前に確認します。"}}, {"@type": "Question", "name": "CDM BASEの料金はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月30日までのライトは月10,000円、初期30,000円の記念価格です。12月1日からはミニが月5,000円・初期20,000円、ライトが月10,000円・初期50,000円、紹介営業フルサポートが月50,000円・初期200,000円です。すべて税別。初期費用・人数・支援内容・最低契約期間を合わせて比較してください。"}}, {"@type": "Question", "name": "3人で使う場合の料金は？", "acceptedAnswer": {"@type": "Answer", "text": "12月1日以降のミニを3人で月払いする例は、月5,000円＋追加2名分2,000円＝月7,000円、初期20,000円です。初回は27,000円（税別）、消費税10%込み29,700円です。ミニは3名まで利用可能ですが、3名分込みではありません。月払いは最低3か月です。"}}, {"@type": "Question", "name": "最低契約期間や解約時の費用はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "月払いは、ミニ・ライトと11月30日までのスタンダード・プレミアムが最低3か月、紹介営業フルサポートが最低6か月です。期間内に解約しても最低契約期間の最後の月までの利用料をお支払いいただきます。別の解約金はありません。年払いは12か月です。"}}, {"@type": "Question", "name": "年払いや銀行振込はできますか？返金はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "紹介営業フルサポート以外は年払いを選べ、12か月分を10か月分の料金で利用できます。月払いはカード（Stripe）、年払いはカードまたは銀行振込です。振込期限は請求書発行から3営業日以内で、振込手数料はお客様負担です。初期費用・年払いの支払済み料金は返金せず、月額の日割り返金もありません。"}}, {"@type": "Question", "name": "無料で試せますか？契約前に画面を見たいです。", "acceptedAnswer": {"@type": "Answer", "text": "無料の画面見学で、架空データのデモを確認できます。見学は約30分ですが、話が前後するため1時間枠を予約してください。無料プランや無期限の無料トライアルではありません。見学しただけで契約する必要はありません。"}}, {"@type": "Question", "name": "画面見学には何を用意すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "今の顧客管理の方法と、困っている作業を一つ教えてください。Google Meetでお顔を見ながらお話しするため、カメラONをお願いしています。個人情報を見せなくても、匿名の例で流れを確認できます。"}}, {"@type": "Question", "name": "希望の予約日時が空いていない場合は？", "acceptedAnswer": {"@type": "Answer", "text": "公式LINEからお問い合わせください。日程を調整します。画面見学では、実際の画面を見ながら必要かどうかを判断してください。"}}]}]}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10212b">
+  <title>紹介を、科学する。｜紹介営業の顧客管理・案件管理 CRM「CDM BASE」</title>
+  <meta name="description" content="紹介元とお客様のつながり、案件の進捗、次の連絡、成約までをひとつに。CDM BASEの実際の画面を確認し、人数に合わせて料金を計算して、その場でお申し込みいただけます。">
+  <link rel="canonical" href="https://cdm-lifesupport.com/base/">
+  <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="紹介を、科学する。｜CDM BASE">
+  <meta property="og:description" content="誰がつないでくれたか。その後、仕事はどう動いたか。紹介営業を、仕組みで回すCRM。">
+  <meta property="og:url" content="https://cdm-lifesupport.com/base/"><meta property="og:image" content="https://cdm-lifesupport.com/base/media/share.jpg">
+  <meta property="og:image:alt" content="CDM BASE　紹介を、科学する。夜明けの山あいを金色の道がつなぐ。"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://cdm-lifesupport.com/favicon.png">
+  <link rel="stylesheet" href="./base.css">
+  <script defer src="./base.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cdm-lifesupport.com/#organization","name":"合同会社CDM","url":"https://cdm-lifesupport.com/company.html"},{"@type":"SoftwareApplication","@id":"https://cdm-lifesupport.com/base/#software","name":"CDM BASE","url":"https://cdm-lifesupport.com/base/","applicationCategory":"BusinessApplication","operatingSystem":"ウェブブラウザー","description":"紹介元・顧客・案件・次の対応・営業成果をひとつにつなぐ、紹介営業向けの顧客管理システム。","provider":{"@id":"https://cdm-lifesupport.com/#organization"},"screenshot":["https://cdm-lifesupport.com/base/media/tree.jpg","https://cdm-lifesupport.com/base/media/people.jpg","https://cdm-lifesupport.com/base/media/deals.jpg","https://cdm-lifesupport.com/base/media/results.jpg"]},{"@type":"WebPage","@id":"https://cdm-lifesupport.com/base/#page","url":"https://cdm-lifesupport.com/base/","name":"紹介を、科学する。｜CDM BASE","inLanguage":"ja","dateModified":"2026-12-04","mainEntity":{"@id":"https://cdm-lifesupport.com/base/#software"},"publisher":{"@id":"https://cdm-lifesupport.com/#organization"}},{"@type":"FAQPage","@id":"https://cdm-lifesupport.com/base/#faq","mainEntity":[{"@type":"Question","name":"相談しなくても申し込めますか？","acceptedAnswer":{"@type":"Answer","text":"ミニとライトはこのページから直接お申し込みいただけます。プラン・人数・支払方法を選ぶと、初回のお支払額と契約条件を確認できます。フルサポートは同時3社までのため、事前に受付枠をご確認ください。"}},{"@type":"Question","name":"CDM BASEの料金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"税込で、ミニは月額5,500円・初期22,000円、ライトは月額11,000円・初期55,000円、フルサポートは月額55,000円・初期220,000円からです。月払いの初回は初期費用と初月利用料の合計です。"}},{"@type":"Question","name":"ミニを3人で使うといくらですか？","acceptedAnswer":{"@type":"Answer","text":"追加2名分を含めて月額7,700円です。月払いの初回は初期費用22,000円と合わせて29,700円、最低3か月の合計は45,100円です。すべて税込です。"}},{"@type":"Question","name":"最低契約期間と途中解約の条件は？","acceptedAnswer":{"@type":"Answer","text":"月払いはミニ・ライトが最低3か月、フルサポートが最低6か月です。期間内の解約では最低契約期間の残りの利用料をお支払いいただきます。別途の解約金はありません。初期費用の返金と月額の日割り返金はありません。"}},{"@type":"Question","name":"年払いや銀行振込はできますか？","acceptedAnswer":{"@type":"Answer","text":"ミニとライトは12か月分を月額10か月分で契約できます。年払いはカードまたは銀行振込で、支払い済みの初期費用・年間利用料は返金されません。振込期限は請求書発行から3営業日以内、振込手数料はお客様負担です。月払いはカードです。"}},{"@type":"Question","name":"いつから使えますか？","acceptedAnswer":{"@type":"Answer","text":"カード決済の完了または振込の着金を合同会社CDMで確認し、専用環境をご案内します。フルサポートの受付枠や導入日程については、申し込み前に担当者にご確認ください。"}},{"@type":"Question","name":"紹介元とお客様のつながりはどう見えますか？","acceptedAnswer":{"@type":"Answer","text":"人脈に紹介元を登録すると、紹介ツリーでその先の紹介までたどれます。案件の経緯を見返し、お礼や報告をする相手を確認できます。"}},{"@type":"Question","name":"顧客情報と案件を一緒に管理できますか？","acceptedAnswer":{"@type":"Answer","text":"人脈、商材、担当者を案件に関連付けられます。案件ごとの進捗、商談記録、次回の対応、売上や入金予定を確認できます。"}},{"@type":"Question","name":"LINEで紹介文やお礼を送るときに使えますか？","acceptedAnswer":{"@type":"Answer","text":"紹介用プロフィールをコピーできます。お礼文は会社の標準文と担当者の個人文面を用意できます。相手への連絡は担当者が内容を確認して行います。LINEのトーク履歴は自動で取り込みません。"}},{"@type":"Question","name":"紹介者への報告や次回の連絡を管理できますか？","acceptedAnswer":{"@type":"Answer","text":"お礼や報告に担当者と期限をつけ、人脈や案件に関連付けてタスクとして残せます。期限の迫ったものや繰り返しの対応を確認できます。"}},{"@type":"Question","name":"営業成果や入金待ちを確認できますか？","acceptedAnswer":{"@type":"Answer","text":"アポ数・成約件数・紹介率などを月ごとに確認できます。案件には売上や入金予定を記録でき、入金待ちを絞り込めます。銀行入金の自動照合には対応していません。"}},{"@type":"Question","name":"Googleカレンダー、Meet、AIやSlackは使えますか？","acceptedAnswer":{"@type":"Answer","text":"Google接続後に予定の同期やMeetの作成ができます。商談の文字起こし・録画リンクと評価項目を保存でき、AI生成やSlack通知の実利用にはそれぞれ接続設定が必要です。"}},{"@type":"Question","name":"契約前に無料で画面を試せますか？","acceptedAnswer":{"@type":"Answer","text":"公開デモは無料で操作できます。「デモをはじめる」を選ぶと、架空データで人脈・案件・成果を確認できます。導入前の無料相談では代表と一緒に画面を見ることもできます。"}},{"@type":"Question","name":"いま使っているExcelから移せますか？","acceptedAnswer":{"@type":"Answer","text":"人脈のCSV取り込みを利用できます。Excelの整形や取り込み代行を希望する場合、ライトでは件数・項目・重複の状態を確認して別途お見積もりします。"}},{"@type":"Question","name":"初期設定は誰が行いますか？","acceptedAnswer":{"@type":"Answer","text":"合同会社CDMが専用環境を用意します。ミニでは標準画面の社名・ロゴ・項目名・ステータス名を設定します。ライトの自社向け調整は別途お見積もりです。"}},{"@type":"Question","name":"データの保管とバックアップは？","acceptedAnswer":{"@type":"Answer","text":"1社ごとに専用の環境を用意し、毎日自動で30日分のバックアップを保持します。社内の管理者・担当者の権限に応じて利用します。"}},{"@type":"Question","name":"導入後の相談には対応していますか？","acceptedAnswer":{"@type":"Answer","text":"ミニはメールサポート、ライトは担当者との毎月の定例面談があります。紹介営業フルサポートでは、岩男が月2回、営業の仕組みづくりを伴走します。"}},{"@type":"Question","name":"スマートフォンでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"スマートフォンのブラウザーから利用できます。普段お使いの端末で公開デモを開くと、紹介元の確認やアポ記録の流れを試せます。"}},{"@type":"Question","name":"顧客管理システム（CRM）とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"顧客の連絡先と対応履歴、案件、次の連絡をまとめて管理する仕組みです。CDM BASEは紹介元との関係や、紹介後の報告・お礼まで追いたい方に向けたCRMです。"}},{"@type":"Question","name":"個人事業主や一人での営業にも使えますか？","acceptedAnswer":{"@type":"Answer","text":"1名から利用できます。個人の営業で、紹介者とお客様、次回の対応、入金予定を一緒に管理したい場合はミニから始められます。事業利用が対象です。"}},{"@type":"Question","name":"Excelや無料CRMと比較するときのポイントは？","acceptedAnswer":{"@type":"Answer","text":"同じ案件の紹介元・経緯・担当・次回対応を何か所で確認しているか、今の方法でたどってみてください。移行や初期設定にかかる手間、専用環境、導入後の相談範囲も比較できます。"}},{"@type":"Question","name":"どんな業種に向いていますか？","acceptedAnswer":{"@type":"Answer","text":"お客様をご紹介いただくことが多い士業、保険代理店、リフォーム事業、フリーランスの営業などを想定しています。大量の一斉配信や複雑な多段階承認を主目的とする場合は、必要な要件を事前にご相談ください。"}},{"@type":"Question","name":"代理店ごとの手数料を管理できますか？","acceptedAnswer":{"@type":"Answer","text":"外販版でご案内しているのは紹介元・案件・売上・入金の管理です。代理店別の手数料計算が必要な場合は、現在の運用と希望の計算方法を契約前にご相談ください。"}},{"@type":"Question","name":"無料相談の所要時間と準備は？","acceptedAnswer":{"@type":"Answer","text":"Google Meetで約30分、予約は1時間枠です。現在の管理方法と気になることを一つお聞かせください。匿名の案件例で相談できます。希望日時が空いていないときは公式LINEで日程を調整できます。"}}]}]}</script>
 </head>
 <body>
-<a class="skip-link" href="#top">本文へ移動</a>
-
-<header id="hd">
-  <div class="nav">
-    <a class="brand" href="#top" aria-label="CDM BASE トップへ"><svg class="header-monogram" viewBox="-24 -24 1348 1500" aria-hidden="true" focusable="false"><use href="../assets/brand/cdm-base.svg?v=2#mark"/></svg><span class="brand-copy"><strong>CDM BASE</strong><small>紹介を、仕組みに。</small></span></a>
-    <ul>
-      <li><a href="#features">機能</a></li>
-      <li><a href="#price">料金</a></li>
-      <li><a href="#comparison">選び方</a></li>
-      <li><a href="#faq">よくある質問</a></li>
-      <li><a href="#company">会社情報</a></li>
-      <li><a href="../index.html">合同会社CDM</a></li>
-    </ul>
-    <a class="btn sm" href="#booking">30分の画面見学</a>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="CDM BASE トップへ"><img src="./media/mark.svg" width="31" height="35" alt="">CDM <span>BASE</span></a>
+    <nav aria-label="メインメニュー"><a href="#workflow">紹介の流れ</a><a href="#features">実際の画面</a><a href="#price">料金</a><a href="#faq">よくある質問</a></nav>
+    <a class="header-apply" href="#price">申し込む <span aria-hidden="true">↗</span></a>
   </div>
 </header>
-
-<main id="top">
-
-<!-- HERO -->
-<section class="hero" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="eyebrow rv">個人事業主・少人数の会社のための顧客管理</div>
-    <h1 class="rv d1">一件の紹介を、<br><em>次の紹介</em>につなげる。</h1>
-    <p class="lead rv d2">CDM BASEは、紹介元・顧客・案件・次の対応をつなぐ顧客管理システム（CRM）です。「誰の紹介で、今どうなっているか」を残して、一件の紹介を次の関係につなげます。</p>
-    <div class="btns rv d2" style="justify-content:center">
-      <a class="btn" href="../meeting/">空いている日時を選ぶ</a>
-      <a class="btn ghost" href="#movie">動画で見る</a>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <picture class="hero-scene"><source media="(max-width: 640px)" srcset="./media/ridge-mobile.webp"><img src="./media/ridge.webp" width="1536" height="1024" alt="" fetchpriority="high"></picture>
+    <div class="wrap hero-inner">
+      <p class="kicker hero-label"><i></i>紹介営業のための顧客管理システム</p>
+      <h1 id="hero-title"><span>紹介を、</span><span>科学する<span class="period">。</span></span></h1>
+      <p class="hero-lede">誰がつないでくれたか。その後、仕事はどう動いたか。<br class="desktop">紹介元と案件を結び、紹介率や成約率から次に会う人を考える。</p>
+      <div class="hero-actions"><a class="btn gold" href="#price">プランを選んで申し込む <b aria-hidden="true">↗</b></a><a class="quiet light-link" href="#booking">まずは相談したい <span aria-hidden="true">→</span></a></div>
+      <p class="hero-price">1名 月額5,500円（税込）から <span>／</span> 初期費用別</p>
+      <a class="hero-preview" href="#features"><img src="./media/tree.jpg" width="1230" height="712" alt=""><span><small>公開デモから撮影</small><strong>実際の画面を見る <b aria-hidden="true">↗</b></strong></span></a>
     </div>
-    <p class="note rv d2">画面見学は無料・約30分（予約は1時間枠）。必要かどうかは、デモを見て判断してください。</p>
-  </div>
-  <div class="stage">
-    <div class="shotframe" id="heroShot">
-      <div class="chrome"><i></i><i></i><i></i><span>CDM&nbsp;BASE｜紹介ツリー（デモ環境）</span></div>
-      <img src="../assets/lp/tree.jpg" alt="CDM BASEの紹介ツリー画面。表示データは架空です" fetchpriority="high">
-    </div>
-  </div>
-  <p class="demonote center" style="padding-bottom:30px">実際の画面です（デモ環境）。表示している名前と数字はすべて架空のデータです。</p>
-</section>
+  </section>
 
-<!-- CHIPS -->
-<div class="chips">
-  <p>紹介や継続的な顧客対応がある、こんな仕事に</p>
-  <div class="track">
-    <span>保険代理店</span><span>通信・電力の代理店</span><span>士業</span><span>リフォーム</span><span>ウォーターサーバー</span><span>フリーランスの営業</span><span>コンサルタント</span>
-  </div>
-</div>
-
-
-<section id="overview" class="answer-section">
-  <div class="wrap">
-    <p class="eyebrow">CDM BASEでできる顧客管理</p>
-    <h2>「誰の紹介？」も、<br>「次は何をする？」も。</h2>
-    <p class="lead mt">連絡先の一覧だけでは見えない、紹介のつながりと案件の進み具合を、一緒に管理します。</p>
-    <dl class="fact-grid mt2">
-      <div><dt>どんな人に</dt><dd>紹介・口コミで仕事が来る個人事業主、ひとり〜数人の会社、紹介者や代理店と仕事をするチーム。</dd></div>
-      <div><dt>何を管理するか</dt><dd>顧客と紹介元、商談・案件、担当者、次の対応、入金予定、紹介料。顧客ごとの経緯をつなげて残します。</dd></div>
-      <div><dt>導入で手伝うこと</dt><dd>専用環境の用意と初期設定。設定・データ移行・面談の範囲は、申込日とプランで異なります。</dd></div>
-      <div><dt>運営・開発</dt><dd>合同会社CDM。2026年9月から自社で使っている仕組みを、紹介営業向けのサービスにしました。</dd></div>
-    </dl>
-    <nav class="question-nav" aria-label="知りたいことから読む">
-      <a href="#comparison">Excelと何が違う？</a><a href="#workflow">どう使う？</a><a href="#price">いくらかかる？</a><a href="#faq">移行・運用の疑問</a>
-    </nav>
-  </div>
-</section>
-
-<!-- CHECK -->
-<section class="alt center" id="check">
-  <div class="wrap">
-    <div class="eyebrow rv">今の管理を確認</div>
-    <h2 class="rv">ひとつでも<span class="nw">当てはまったら、</span><br>30分の価値はあります。</h2>
-    <div class="checks">
-      <button type="button" aria-pressed="false" class="check rv"><b>✓</b>「この人、LINEの名前なんだっけ」と、トーク履歴をさかのぼっている</button>
-      <button type="button" aria-pressed="false" class="check rv d1"><b>✓</b>「この人、誰の紹介だったっけ」と、すぐに思い出せない</button>
-      <button type="button" aria-pressed="false" class="check rv"><b>✓</b>紹介してくれた人へのお礼や報告が、つい遅れてしまう</button>
-      <button type="button" aria-pressed="false" class="check rv d1"><b>✓</b>「また連絡します」と言ったお客さんを、いつの間にか放置している</button>
-    </div>
-    <p class="hint">当てはまる項目をタップすると、チェックが付きます。</p>
-  </div>
-</section>
-
-<!-- SEARCH -->
-<section class="dark center" id="search">
-  <div class="wrap">
-    <div class="eyebrow rv">顧客を探す</div>
-    <h2 class="rv">「この人、LINEの名前なんだっけ」を、<br>もう探さない。</h2>
-    <p class="lead rv mt">トーク履歴をさかのぼったり、友だち一覧をスクロールしたり。1回は数分でも、毎週くり返せば大きな時間です。CDM&nbsp;BASEなら、名前を入れるだけで、LINEの名前・電話・メール・進んでいる案件まで1画面に出ます。</p>
-    <div class="compare">
-      <div class="cbox bad rv">
-        <h3>いま：LINEで探す</h3>
-        <div class="line">やまだ🌸　了解です！また連絡しますね</div>
-        <div class="line">Taku　スタンプを送信しました</div>
-        <div class="line">S.Yamada　来週どうですか？</div>
-        <div class="line">山ちゃん　紹介の件、ありがとう</div>
-        <div class="line q">山田さんって、どれだっけ…</div>
-      </div>
-      <div class="cbox good rv d1">
-        <h3>CDM&nbsp;BASE：名前を入れるだけ</h3>
-        <div class="hit">
-          <b>山田 太郎 様</b><small>保険の見直し・A様からのご紹介</small>
-          <dl><dt>LINEの名前</dt><dd>やまだ🌸</dd><dt>電話</dt><dd>090-0000-0000</dd><dt>次の対応</dt><dd>11/12 見積もりを送る</dd></dl>
+  <section class="journey section" id="workflow" aria-labelledby="journey-title"><span id="check" class="anchor" aria-hidden="true"></span><span id="risk" class="anchor" aria-hidden="true"></span><span id="flow" class="anchor" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="section-intro" id="overview"><div><p class="kicker"><i></i>紹介から始まる営業</p><h2 id="journey-title">紹介営業を、<br>仕組みで回す。</h2></div>
+        <p class="intro-copy">「いい人がいるから、つなぐね」<br>その一言を受けた日から、紹介者に結果を返す日まで。<br class="desktop">ひとつの紹介を例に、CDM BASEの使い方をたどります。</p></div>
+      <div class="journey-grid" data-switcher="journey">
+        <div class="journey-menu" aria-label="紹介の段階を選ぶ">
+          <button type="button" data-tab="story-0" class="stage-tab"><span class="stage-num" aria-hidden="true">01</span><span>紹介を受ける</span><i aria-hidden="true">↗</i></button>
+<button type="button" data-tab="story-1" class="stage-tab"><span class="stage-num" aria-hidden="true">02</span><span>商談を進める</span><i aria-hidden="true">↗</i></button>
+<button type="button" data-tab="story-2" class="stage-tab"><span class="stage-num" aria-hidden="true">03</span><span>結果を確かめる</span><i aria-hidden="true">↗</i></button>
+<button type="button" data-tab="story-3" class="stage-tab"><span class="stage-num" aria-hidden="true">04</span><span>お礼を返す</span><i aria-hidden="true">↗</i></button>
         </div>
-        <p style="font-size:12px;color:var(--sub);margin-top:12px">画面はイメージです。名前・番号はすべて架空です。</p>
+        <div class="journey-scenes"><article class="story-panel" id="story-0" data-panel>
+      <p class="example"><span class="beacon"></span>店舗改装の紹介例 <span class="example-count">01 / 04</span></p>
+      <h3>誰が、誰をつないだか。</h3><p class="story-copy">高橋さんから、改装を考えている森さんをご紹介いただいた。まず人脈を登録し、紹介元を高橋さんに結びます。</p>
+      <div class="diagram"><div><small>紹介元</small><strong>高橋さん</strong></div><div class="route"><span>ご紹介</span><i></i></div><div><small>紹介先</small><strong>森さん</strong></div></div>
+      <div class="story-record"><span>紹介用プロフィール</span><strong>森さんに共有できる紹介文を準備</strong></div>
+    </article>
+<article class="story-panel" id="story-1" data-panel>
+      <p class="example"><span class="beacon"></span>店舗改装の紹介例 <span class="example-count">02 / 04</span></p>
+      <h3>約束を、次の行動に。</h3><p class="story-copy">森さんとの初回商談で、改装の希望と時期をヒアリング。案件に担当者をつけ、見積もりを届ける日を決めます。</p>
+      <div class="diagram"><div><small>お客様</small><strong>森さん</strong></div><div class="route"><span>初回商談</span><i></i></div><div><small>見積もりを準備</small><strong>担当者</strong></div></div>
+      <div class="story-record"><span>次回の対応</span><strong>金曜日までに見積もりを送付</strong></div>
+    </article>
+<article class="story-panel" id="story-2" data-panel>
+      <p class="example"><span class="beacon"></span>店舗改装の紹介例 <span class="example-count">03 / 04</span></p>
+      <h3>成約の先まで見届ける。</h3><p class="story-copy">工事の依頼が決まったら、案件の状況と入金予定を更新します。誰からの紹介が仕事につながったかを、後からたどれます。</p>
+      <div class="diagram"><div><small>案件</small><strong>改装のご依頼</strong></div><div class="route"><span>成約</span><i></i></div><div><small>確認日を記録</small><strong>入金予定</strong></div></div>
+      <div class="story-record"><span>案件の状況</span><strong>成約・入金予定日を登録</strong></div>
+    </article>
+<article class="story-panel" id="story-3" data-panel>
+      <p class="example"><span class="beacon"></span>店舗改装の紹介例 <span class="example-count">04 / 04</span></p>
+      <h3>つないでくれた人へ。</h3><p class="story-copy">紹介元の高橋さんを開き、森さんの案件が進んだことを報告。お礼を伝える担当者と期限を残し、一件のご縁を丁寧に結びます。</p>
+      <div class="diagram"><div><small>商談結果を確認</small><strong>担当者</strong></div><div class="route"><span>ご報告</span><i></i></div><div><small>紹介元へお礼</small><strong>高橋さん</strong></div></div>
+      <div class="story-record"><span>次のタスク</span><strong>高橋さんへ結果を報告する</strong></div>
+    </article></div>
       </div>
     </div>
-    <div class="big rv">約13時間</div>
-    <p class="bigcap rv">探す時間の試算：3分 × 週5回 × 52週 ÷ 60分 ＝ 年13時間。導入による削減実績ではありません。</p>
-  </div>
-</section>
+  </section>
 
-<!-- RISK -->
-<section class="center" id="risk">
-  <div class="wrap">
-    <div class="eyebrow rv">対応漏れを防ぐ</div>
-    <h2 class="rv">顧客管理で残したいのは、<br>連絡先の、その先。</h2>
-    <p class="lead rv mt">お礼・経過の報告・次の連絡。忘れたくない対応を、記憶だけに頼らず残します。</p>
-    <div class="cards3">
-      <div class="card rv"><small>紹介のあと</small><h3>次の紹介が止まる</h3><p>紹介してくれた人へのお礼と報告が遅れると、その人からの次の紹介は出にくくなります。紹介で仕事をしている人ほど、ここが一番痛いところです。</p></div>
-      <div class="card rv d1"><small>時間がたつと</small><h3>誰の紹介か分からなくなる</h3><p>誰から紹介されたお客さんかが分からなくなると、お礼も報告もできません。紹介してくれた人の気持ちも、そこで途切れます。</p></div>
-      <div class="card rv d2"><small>「また連絡します」のあと</small><h3>見込みのお客さんが冷める</h3><p>次に連絡する日を決めないまま時間がたつと、相談のタイミングを逃すことがあります。</p></div>
-    </div>
-    <p class="lead rv mt2">紹介で仕事が回る人ほど、この3つを漏らさないことが次の紹介につながります。紹介してくれた人に「その後」が見えると、また紹介したくなるからです。その考え方を、そのまま道具にしました。</p>
-  </div>
-</section>
-
-<!-- MOVIE -->
-<section class="alt center" id="movie">
-  <div class="wrap">
-    <div class="eyebrow rv">紹介動画</div>
-    <h2 class="rv">まずは、動画で見てください。</h2>
-    <p class="lead rv mt">80秒の紹介動画です。音が出ます。画面はデモ環境（架空データ）です。動画は11月版のため、料金・支援内容は下の申込日別の料金表をご確認ください。</p>
-    <div class="video rv"><video controls playsinline preload="none" poster="../assets/cdm-base-intro-poster.jpg"><source src="../assets/cdm-base-intro.mp4" type="video/mp4"><a href="../assets/cdm-base-intro.mp4">紹介動画を開く</a></video></div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section id="features">
-  <div class="wrap wide">
-    <div class="center">
-      <div class="eyebrow rv">画面で見る機能</div>
-      <h2 class="rv">誰の紹介で、<span class="nw">次に何をするか。</span><br>1つの画面で分かります。</h2>
-    </div>
-
-    <div class="feat">
-      <div class="ftxt rv"><div class="tag">紹介ツリー</div><h3>紹介のつながりが、<br>たどれる。</h3><p>誰から誰を紹介されたかを登録すると、紹介の広がりが木の形で見えます。紹介が多い人、一番深い紹介は何段か。お礼や報告をする相手を確認できます。</p></div>
-      <div class="shot rv d1"><img src="../assets/lp/tree.jpg" alt="紹介ツリー（架空データ）" loading="lazy"></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="ftxt rv"><div class="tag">ダッシュボード</div><h3>営業の数字が、<br>開いた瞬間に。</h3><p>アポ数、成約率、失注数、紹介率、紹介が出たアポ、紹介経由の成約率。月ごとの数字を、先月との比較つきで確認できます。</p></div>
-      <div class="shot rv d1"><img src="../assets/lp/kpi.jpg" alt="営業KPIの画面（架空データ）" loading="lazy"></div>
-    </div>
-
-    <div class="feat">
-      <div class="ftxt rv"><div class="tag">売上・粗利</div><h3>今月と来月の<br>見込みが分かる。</h3><p>入金予定の月ごとに、売上と粗利を棒グラフと表で表示。未入金は一番上に出て、予定日を過ぎたものは赤で目立ちます。入金の遅れに、早く気づけます。</p></div>
-      <div class="shot rv d1"><img src="../assets/lp/chart.jpg" alt="月別の売上・粗利予定（架空データ）" loading="lazy"></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="ftxt rv"><div class="tag">商談記録</div><h3>商談のあと、<br>文字起こしから整理。</h3><p>商談の文字起こしから、AI要約・次アクション・営業評価をつくります。「また連絡します」を、期限つきのやることに変えられます。スマホからも使えます。</p><p style="font-size:14px;margin-top:10px">画面はデモ環境のサンプルです。</p></div>
-      <div class="shot phone rv d1"><img src="../assets/lp/meeting.jpg" alt="商談記録の画面（架空データ）" loading="lazy"></div>
-    </div>
-
-    <div class="center" style="margin-top:130px">
-      <div class="eyebrow rv">できること</div>
-      <h2 class="rv" style="font-size:clamp(28px,4vw,46px)">必要な機能は、<br>最初から揃っています。</h2>
-    </div>
-    <div class="fgrid">
-      <button class="fi rv " type="button" data-f="0"><i>👥</i><b>人脈登録</b><span>お客さんや紹介元を登録。LINEの名前・電話・メールを1画面に。</span><em>詳しく見る</em></button>
-      <button class="fi rv d1" type="button" data-f="1"><i>🌳</i><b>紹介ツリー</b><span>誰が、誰を紹介してくれたかをたどれる。</span><em>詳しく見る</em></button>
-      <button class="fi rv d2" type="button" data-f="2"><i>📅</i><b>アポ記録</b><span>アポの履歴と、紹介が出たアポの割合を記録。</span><em>詳しく見る</em></button>
-      <button class="fi rv " type="button" data-f="3"><i>📁</i><b>案件管理</b><span>進み具合と次の対応を、案件ごとに。</span><em>詳しく見る</em></button>
-      <button class="fi rv d1" type="button" data-f="4"><i>🎯</i><b>成果・目標</b><span>目標に対する今の成果を確認。</span><em>詳しく見る</em></button>
-      <button class="fi rv d2" type="button" data-f="5"><i>💴</i><b>入金管理</b><span>未入金が一番上。予定日を過ぎたものは赤で表示。</span><em>詳しく見る</em></button>
-      <button class="fi rv " type="button" data-f="6"><i>✅</i><b>タスク</b><span>「また連絡します」を期限つきのやることに。</span><em>詳しく見る</em></button>
-      <button class="fi rv d1" type="button" data-f="7"><i>🎙</i><b>商談記録</b><span>文字起こしからAI要約・次アクションを作成。</span><em>詳しく見る</em></button>
-      <button class="fi rv d2" type="button" data-f="8"><i>🤝</i><b>代理店管理</b><span>紹介者や代理店ごとに、手数料を計算。</span><em>詳しく見る</em></button>
-      <button class="fi rv " type="button" data-f="9"><i>🔐</i><b>担当者管理</b><span>人が増えても、担当者ごとに自分の分だけ表示。</span><em>詳しく見る</em></button>
-      <button class="fi rv d1" type="button" data-f="10"><i>🛠</i><b>管理設定</b><span>項目・ステータス・報酬の計算方法を、仕事の言葉に合わせる。</span><em>詳しく見る</em></button>
-      <button class="fi rv d2" type="button" data-f="11"><i>📊</i><b>ダッシュボード</b><span>営業の数字が、開いた瞬間に。</span><em>詳しく見る</em></button>
-    </div>
-    <p class="center sub rv" style="margin-top:26px;font-size:15px">気になる機能を押すと、できることが開きます。<br>項目の名前や使い方は、御社の仕事に合わせてカスタマイズできます。</p>
-  </div>
-</section>
-
-
-<section id="comparison" class="alt answer-section">
- <div class="wrap">
-  <p class="eyebrow">顧客管理ツールの選び方</p>
-  <h2>Excelで足りるか。<br>CRMに変えるか。</h2>
-  <p class="lead mt">連絡先を一覧で管理できれば十分なら、Excelやスプレッドシートも選択肢です。紹介元・対応履歴・担当・次の連絡まで追う必要が出たら、CRMを比較するタイミングです。</p>
-  <div class="table-scroll mt2" role="region" aria-label="顧客管理の方法を比較" tabindex="0">
-   <table class="comparison-table"><caption>必要な管理から選ぶ比較表</caption>
-    <thead><tr><th scope="col">確かめること</th><th scope="col">Excel・スプレッドシート</th><th scope="col">CDM BASE</th></tr></thead>
-    <tbody>
-     <tr><th scope="row">連絡先をまとめたい</th><td>項目を自由に決めて一覧化する</td><td>名前・LINEの名前・電話・メールを顧客に紐付ける</td></tr>
-     <tr><th scope="row">誰の紹介か知りたい</th><td>紹介元の列や別表を作って管理する</td><td>紹介元を登録し、紹介ツリーでつながりを確認する</td></tr>
-     <tr><th scope="row">案件と次の対応を追いたい</th><td>履歴・期限・担当の管理ルールを自分で作る</td><td>案件の進み具合と期限つきタスクを管理する</td></tr>
-     <tr><th scope="row">入金・紹介料を追いたい</th><td>計算式や集計表を用意する</td><td>入金予定・未入金と紹介者ごとの手数料を確認する</td></tr>
-     <tr><th scope="row">設定・運用を相談したい</th><td>自分たちで整えるか、支援を別途依頼する</td><td>初期設定を代行。定例面談や移行代行はプランにより提供する</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <p class="table-note">表は管理方法の違いです。表計算でも工夫や連携で対応できます。導入前に、いま困っている作業と必要な支援で比較してください。</p>
-  <div class="editorial-callout"><h3>無料CRMや大規模なSFAと比較するときは</h3><p>料金だけでなく、紹介関係の見え方、日々の入力のしやすさ、必要な権限、移行と設定の支援を比べてください。大量のメール配信や複雑な承認が主目的なら、その要件に合う製品も比較対象です。CDM BASEのデモには、実際に管理したい流れを一つ持ってきてください。</p></div>
- </div>
-</section>
-<section id="workflow" class="answer-section">
- <div class="wrap">
-  <p class="eyebrow">紹介された、その日から</p>
-  <h2>顧客管理を、<br>毎日の動きに合わせる。</h2>
-  <p class="lead mt">例えば、紹介を受けた見込み客に提案して、成約後に紹介者へ報告する仕事。CDM BASEでは、次のように情報を残していきます。</p>
-  <ol class="workflow-list mt2">
-   <li><h3>顧客と紹介元を登録する</h3><p>顧客の名前・連絡先と、紹介してくれた人を残します。LINEの表示名も登録して、誰と話しているかを確認しやすくします。</p></li>
-   <li><h3>案件と次の対応を決める</h3><p>案件の状況を更新し、「見積もりを送る」「紹介者に経過を報告する」などのタスクに期限と担当をつけます。</p></li>
-   <li><h3>入金予定と紹介料を確認する</h3><p>成約後は入金予定を確認。紹介者・代理店との取り決めに合わせた手数料を管理します。</p></li>
-   <li><h3>お礼・報告をして、次につなげる</h3><p>紹介元と案件の経緯を見返して連絡します。連絡・報告は担当者が行います。自動で紹介が増えることを保証するものではありません。</p></li>
-  </ol>
-  <p class="table-note">利用の流れの例です。画面内の人物・案件・金額は架空のデモデータで、導入実績を表すものではありません。</p>
- </div>
-</section>
-
-<!-- SUPPORT -->
-<section class="alt center" id="support">
-  <div class="wrap">
-    <div class="eyebrow rv">導入・運用の支援</div>
-    <h2 class="rv">道具だけで、終わらせない。</h2>
-    <div class="cards3">
-      <div class="card rv"><small>毎月</small><h3>止まっている所を、<br>毎月確認</h3><p>毎月の定例面談で、営業がどこで止まっているのかを一緒に確認します。紹介が出ている要因を、再現性のある形にしていきます。11月30日までの3プランに含まれます。12月1日からのミニには含まれません。</p></div>
-      <div class="card rv d1"><small>代行</small><h3>初期設定はお任せください</h3><p>環境の用意から、業種の言葉・項目・報酬の計算方法に合わせた初期設定まで、代表の岩男が行います。パソコンが苦手でも始められます。</p></div>
-      <div class="card rv d2"><small>専用環境</small><h3>1社ずつ、分けて用意</h3><p>ほかの利用者とデータが混ざらないよう、1社ごとに分けた環境を用意します。データは毎日自動でバックアップ（30日分）。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FOUNDER -->
-<section id="founder">
-  <div class="wrap">
-    <div class="founder">
-      <figure class="portrait rv"><img src="../assets/ceo-iwao.jpg" width="800" height="1200" loading="lazy" alt="合同会社CDM 代表社員 岩男大輝"></figure>
-      <div class="rv d1">
-        <div class="eyebrow">開発者について</div>
-        <h3>岩男 大輝</h3>
-        <div class="role">合同会社CDM 代表社員・CDM&nbsp;BASEの開発者</div>
-        <p class="quote">紹介してくれた人に「その後」を返す。それを忘れないための仕組みを、自分の会社のために作りました。画面見学では、あなたの仕事で紹介や対応が止まりやすい所を、一緒に確認します。</p>
-        <p class="sub mt" style="font-size:16px">紹介営業の現場で感じた、連絡先だけでは足りないという課題から開発しました。2026年9月から自分の会社で使っている仕組みを、紹介で仕事を回す方にも使えるようにしました。</p>
-        <div class="chain"><span>紹介</span><em>→</em><span>お礼</span><em>→</em><span>経過の報告</span><em>→</em><span>次の紹介</span></div>
+  <section class="screens section" id="features" aria-labelledby="screens-title"><span id="movie" class="anchor" aria-hidden="true"></span><span id="search" class="anchor" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="section-intro"><div><p class="kicker"><i></i>製品のスクリーンショット</p><h2 id="screens-title">そのつながりが、<br>こう見える。</h2></div>
+        <div class="intro-copy"><p>公開デモを実際に操作して撮影しました。<br>知りたい画面を選ぶと、原寸でも確認できます。</p><a class="quiet light-link" href="https://cdm-base-demo.ceo380974.chatgpt.site/" target="_blank" rel="noopener">自分でデモを操作する <span aria-hidden="true">↗</span></a></div></div>
+      <div class="gallery" data-switcher="screens">
+        <div class="screen-menu" aria-label="製品画面を選ぶ"><button type="button" data-tab="screen-tree" class="screen-tab">紹介ツリー</button>
+<button type="button" data-tab="screen-people" class="screen-tab">人脈</button>
+<button type="button" data-tab="screen-deals" class="screen-tab">案件管理</button>
+<button type="button" data-tab="screen-results" class="screen-tab">営業成果</button></div>
+        <div class="screen-panels"><figure class="screen-panel" id="screen-tree" data-panel>
+      <a class="screenshot" href="./media/tree.jpg" data-zoom="紹介ツリー" aria-label="紹介ツリーのスクリーンショットを拡大"><img src="./media/tree.jpg" width="1230" height="712" loading="lazy" decoding="async" alt="紹介ツリーに並ぶ紹介元と、その先につながった人の階層"><span aria-hidden="true">⤢　画面を拡大</span></a>
+      <figcaption><b class="screen-no" aria-hidden="true">01<small> / 04</small></b><div><h3>一人のご縁が、どこまで広がったか。</h3><p>紹介元から、その先で紹介された方まで。名前を選ぶと、人脈の詳細と関連する案件をたどれます。</p></div></figcaption>
+    </figure>
+<figure class="screen-panel" id="screen-people" data-panel>
+      <a class="screenshot" href="./media/people.jpg" data-zoom="人脈" aria-label="人脈のスクリーンショットを拡大"><img src="./media/people.jpg" width="1230" height="712" loading="lazy" decoding="async" alt="人脈一覧の提案・紹介確度、紹介元、実施アポ、売上の列"><span aria-hidden="true">⤢　画面を拡大</span></a>
+      <figcaption><b class="screen-no" aria-hidden="true">02<small> / 04</small></b><div><h3>次に声をかけたい人が見つかる。</h3><p>紹介元、提案・紹介の確度、これまでの売上を人ごとに一覧できます。最後に会った日や確度を手がかりに、次の連絡先を選べます。</p></div></figcaption>
+    </figure>
+<figure class="screen-panel" id="screen-deals" data-panel>
+      <a class="screenshot" href="./media/deals.jpg" data-zoom="案件管理" aria-label="案件管理のスクリーンショットを拡大"><img src="./media/deals.jpg" width="1230" height="712" loading="lazy" decoding="async" alt="案件管理のステータス、次回対応、担当者を確認する一覧"><span aria-hidden="true">⤢　画面を拡大</span></a>
+      <figcaption><b class="screen-no" aria-hidden="true">03<small> / 04</small></b><div><h3>紹介の後、どこまで進んだか。</h3><p>案件の状況と次回の対応を一覧に。進行中や入金待ちに絞って、担当者が次に動く案件を確認できます。</p></div></figcaption>
+    </figure>
+<figure class="screen-panel" id="screen-results" data-panel>
+      <a class="screenshot" href="./media/results.jpg" data-zoom="営業成果" aria-label="営業成果のスクリーンショットを拡大"><img src="./media/results.jpg" width="1230" height="712" loading="lazy" decoding="async" alt="成果・目標に表示された月ごとの紹介率、実施アポ数、成約率"><span aria-hidden="true">⤢　画面を拡大</span></a>
+      <figcaption><b class="screen-no" aria-hidden="true">04<small> / 04</small></b><div><h3>紹介を数字で振り返る。</h3><p>何件のアポから何人の紹介が生まれたか。紹介率とアポからの成約率を月ごとに見返し、次の活動を考えられます。</p></div></figcaption>
+    </figure></div>
       </div>
+      <p class="source-note">撮影日 2026年12月4日。画面の人名・会社名・金額・集計値は、すべて架空のデモデータです。</p>
     </div>
-  </div>
-</section>
+  </section>
+  <section class="more section" id="support" aria-labelledby="more-title"><div class="wrap">
+    <div class="section-intro"><div><p class="kicker"><i></i>日々の営業でできること</p><h2 id="more-title">次に動ける、記録を。</h2></div><p class="intro-copy">出会った後の仕事を、チームで引き継げます。</p></div>
+    <div class="feature-grid">
+      <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 10h5m-2.5-2.5v5"/></svg></span><h3>そのまま渡せる紹介文</h3><p>紹介用プロフィールをコピーして相手へ。社内だけのメモは別に保存し、提案・紹介の確度で人脈を並べ替えられます。</p></article>
+      <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg></span><h3>商談の振り返り</h3><p>文字起こしと録画リンク、次の行動を商談に残せます。チームに合わせて評価項目と採点の観点を設定できます。</p></article>
+      <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span><h3>お礼と次回の約束</h3><p>お礼・報告に担当者と期限を設定。アポや交流会の予定を管理でき、Google接続後はカレンダー同期とMeet作成も使えます。</p></article>
+      <article><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-4m5 4V9m5 8V6"/></svg></span><h3>紹介活動と売上の振り返り</h3><p>紹介率、アポからの成約率、月ごとの売上ランキングを確認。案件ごとの入金予定も見ながら、次に注力する相手を考えられます。</p></article>
+    </div></div></section>
 
-<!-- FLOW -->
-<section class="alt center" id="flow">
-  <div class="wrap">
-    <div class="eyebrow rv">画面見学の流れ</div>
-    <h2 class="rv">30分の画面見学で、<br>持って帰れるものがあります。</h2>
-    <div class="steps">
-      <div class="step rv"><small>0〜10分</small><div class="n">01</div><h3>今の管理を聞かせてください</h3><p>何で管理していて、どこで手が止まっているかを伺います。</p></div>
-      <div class="step rv d1"><small>10〜20分</small><div class="n">02</div><h3>紹介が止まる所を、一緒に見つけます</h3><p>お礼・経過の報告・次の連絡・入金のどこで止まっているかを書き出します。</p></div>
-      <div class="step rv d2"><small>20〜30分</small><div class="n">03</div><h3>実際の画面を触ってもらいます</h3><p>あなたの仕事に近い架空データで、毎日の使い方をお見せします。</p></div>
+  <section class="trust" id="founder" aria-labelledby="trust-title"><div class="wrap trust-inner">
+    <img class="portrait" src="./media/iwao.webp" width="480" height="560" loading="lazy" alt="合同会社CDM 代表社員 岩男大輝">
+    <div><p class="kicker"><i></i>開発・運営　合同会社CDM</p><h2 id="trust-title">自分たちの紹介営業から、<br>生まれました。</h2>
+      <p>紹介してくれた方に、商談の結果をきちんと伝えたい。連絡先だけを記録していては追いきれなかった経緯を残すために開発し、2026年9月から自社で運用しています。</p>
+      <p class="signature"><small>合同会社CDM 代表社員</small>岩男 大輝</p>
     </div>
-    <p class="lead rv mt2">「合わない」と思ったら、その場でそう言ってください。岩男からも、合わない方には正直にそう伝えます。</p>
-  </div>
-</section>
+    <aside class="trust-facts"><h3>導入後のデータ管理</h3><dl><dt>環境</dt><dd>1社ごとに専用環境をご用意</dd><dt>バックアップ</dt><dd>毎日自動、30日分を保持</dd><dt>ご契約・ご請求</dt><dd>合同会社CDMが直接対応</dd></dl><a class="quiet" href="https://cdm-lifesupport.com/company.html">会社概要を見る <span aria-hidden="true">↗</span></a></aside>
+  </div></section>
 
-<!-- PRICE -->
-<section class="center" id="price">
-  <div class="wrap wide">
-    <div class="eyebrow rv">申込日別の料金</div>
-    <h2 class="rv">費用も、支援の範囲も。<br>先に、確認できます。</h2>
-    <p class="lead rv mt">以下は2026年11月30日までのお申し込みの料金です（すべて税別）。<br><a href="#plans-december" class="text-link">12月1日からの新プランを見る</a></p>
-    <div class="launch rv mt2" id="launch">ローンチ記念：初期費用は下記の記念価格（2026年11月30日のお申し込みまで）</div>
-    <div class="plans">
-      <div class="plan rec rv"><span class="badge">おすすめ</span>
-        <h3>ライト</h3>
-        <div class="price">10,000円<small> / 月</small></div><div class="unit">1名分込み・2人目から1名 月1,000円</div>
-        <div class="init"><div><span>初期費用（11/30まで）</span><b>30,000円</b></div></div>
-        <ul><li>CDM&nbsp;BASEの全機能</li><li>業種に合わせた初期設定</li><li>毎日バックアップ（30日分）</li><li>毎月の定例面談（営業が止まっている所の確認）</li><li>メールサポート</li></ul>
-      </div>
-      <div class="plan rv d1">
-        <h3>スタンダード</h3>
-        <div class="price">20,000円<small> / 月</small></div><div class="unit">1名分込み・2人目から1名 月1,000円</div>
-        <div class="init"><div><span>初期費用（11/30まで）</span><b>60,000円</b></div></div>
-        <ul><li>ライトのすべて</li><li>項目やステータスを自社用に調整</li><li>今のExcelの取り込み代行（1,000件まで）</li></ul>
-      </div>
-      <div class="plan rv d2">
-        <h3>プレミアム</h3>
-        <div class="price">40,000円<small> / 月</small></div><div class="unit">1名分込み・2人目から1名 月1,000円</div>
-        <div class="init"><div><span>初期費用（11/30まで）</span><b>120,000円</b></div></div>
-        <ul><li>スタンダードのすべて</li><li>取り込み件数の上限なし</li><li>社内向けの操作説明会</li><li>優先サポート（当日返信）</li></ul>
-      </div>
+  <section class="pricing section" id="price" aria-labelledby="price-title"><span id="comparison" class="anchor" aria-hidden="true"></span><span id="fit" class="anchor" aria-hidden="true"></span><span id="launch" class="anchor" aria-hidden="true"></span><div class="wrap">
+    <div class="section-intro"><div><p class="kicker"><i></i>料金・お申し込み</p><h2 id="price-title">どう始めますか。</h2></div><p class="intro-copy">ミニとライトは、このページからお申し込みいただけます。<br class="desktop">すべて税込。人数を選ぶと、初回のお支払額が分かります。</p></div>
+    <div class="plans" id="plans-december">
+      <article class="plan"><p class="plan-kind">少人数で始める方へ</p><h3>ミニ</h3><p class="monthly"><small>月額</small><strong>5,500</strong><span>円〜</span></p><p class="setup">初期費用 22,000円</p><ul><li>1名分込み、最大3名</li><li>社名・ロゴ・項目名などの初期設定</li><li>毎日のバックアップ・メールサポート</li></ul><a class="plan-btn" href="#apply" data-plan="ミニ">ミニで申し込む <b aria-hidden="true">↗</b></a></article>
+      <article class="plan plan-light"><p class="plan-kind">チームで定着させたい方へ</p><h3>ライト</h3><p class="monthly"><small>月額</small><strong>11,000</strong><span>円〜</span></p><p class="setup">初期費用 55,000円</p><ul><li>1名分込み、複数名で利用可能</li><li>担当者との毎月の定例面談</li><li>自社向け調整・Excel取込代行は別途見積もり</li></ul><a class="plan-btn" href="#apply" data-plan="ライト">ライトで申し込む <b aria-hidden="true">↗</b></a></article>
+      <article class="plan"><p class="plan-kind">紹介の仕組みからつくる方へ</p><h3>紹介営業フルサポート</h3><p class="monthly"><small>月額</small><strong>55,000</strong><span>円〜</span></p><p class="setup">初期費用 220,000円</p><ul><li>5名分込み、岩男が月2回伴走</li><li>専用CRM・販売戦略・LP制作1ページ</li><li>同時3社まで。事前に受付状況をご確認ください</li></ul><a class="plan-btn" href="#booking">受付枠を確認する <b aria-hidden="true">→</b></a></article>
     </div>
-    <div class="pcase">
-      <div class="rv"><b>月払い（ライト）の初回</b>初期費用30,000円 ＋ 1か月目10,000円 ＝ 40,000円。最低契約期間は3か月です。</div>
-      <div class="rv d1"><b>年払い（ライト）</b>12か月分を10か月分の料金で（2か月分無料）。30,000円 ＋ 100,000円 ＝ 初年度130,000円。</div>
-    </div>
-    <div class="incl">
-      <div class="rv"><b>毎月の定例面談を含みます</b><span>営業がどこで止まっているのかを確認し、紹介が出ている要因を再現性のある形にします。代表・岩男との30分面談は希望者向けに月3,000円（税別）。年内のお申し込みは、最初の3か月、月1回無料です。</span></div>
-      <div class="rv d1"><b>コミュニティ（開催予定・希望者）</b><span>当社の審査を通った案件の共有と、オンライン交流会。1人で使うなら、追加料金はありません。</span></div>
-    </div>
-    <div class="fine rv">
-      ※すべて税別。2人目から1名につき月1,000円。年払いは12か月分を10か月分の料金で（2か月分無料）。お支払いはカード（Stripe）です。年払いのみ銀行振込も選べます（請求書の発行から3営業日以内）。お支払いを確認してからご利用開始です。月払いは最低3か月です。3か月以内に解約する場合は、3か月目までの利用料をお支払いいただきます（解約金はありません）。4か月目以降の解約に費用はかかりません。年払いは12か月で、途中解約の追加費用はありません。初期費用と年払いのお支払い済み料金は返金しません。月額の日割り返金はありません。<br>
-      ※商材の紹介はおまけで、ご縁があればつなぐもので、紹介や成約をお約束するものではありません。<br>
-      ※12月1日以降は下記の新プランへ切り替わります。
-    </div>
+    <p class="price-note">追加1名につき月額1,100円。ミニ・ライトは2人目、フルサポートは6人目から。年払いはミニ・ライトのみ、12か月分を月額10か月分で利用できます。</p>
+  </div></section>
 
-    <div class="future-prices" id="plans-december">
-      <h3><time datetime="2026-12-01" style="white-space:nowrap">2026年12月1日</time>以降のお申し込み</h3>
-      <p>新規のお申し込みは、次の3プランに変わります。11月の記念価格は適用されません。金額は税別です。</p>
-      <div class="table-scroll" role="region" aria-label="12月1日からの料金" tabindex="0"><table class="comparison-table">
-        <caption>2026年12月1日からの新規申込料金</caption>
-        <thead><tr><th scope="col">プラン</th><th scope="col">月額／初期費用</th><th scope="col">含まれる支援・条件</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">ミニ</th><td>5,000円／20,000円</td><td>標準画面の社名・ロゴ・項目名・ステータス名の設定、毎日バックアップ、メールサポート。コード変更・定例面談なし。利用は3名まで。1名分込み、2・3人目は各月1,000円追加。</td></tr>
-          <tr><th scope="row">ライト</th><td>10,000円／50,000円</td><td>全機能と担当者の毎月の定例面談。1名分込み、2人目から各月1,000円追加。自社用の調整・Excel取込代行・社内説明会は別途見積もり。</td></tr>
-          <tr><th scope="row">紹介営業フルサポート</th><td>50,000円／200,000円</td><td>紹介の仕組みの設計、岩男の月2回の伴走、お客様PCのAI環境づくり、お客様所有の専用CRM、販売戦略とLP1ページ。5名込み、6人目から各月1,000円追加。月払いのみ・最低6か月・同時3社まで。AI利用料はお客様負担。</td></tr>
-        </tbody>
-      </table></div>
-      <p>ミニ・ライトの月払いは最低3か月。年払いは12か月分を10か月分の料金で、ミニ初年度70,000円、ライト初年度150,000円（ともに初期費用込み・1名利用・税別）。<strong>ミニは3名分込みではありません。</strong>スタンダード・プレミアムは12月1日で新規受付を終了します。</p>
-      <p>岩男との面談：ミニは月3,000円のオプション。ライトは2026年内のお申し込みなら最初の3か月は月1回無料、それ以外は月3,000円のオプション。契約済みのお客様は、お申し込み時の料金・プランを継続します。</p>
+  <section class="checkout section" id="apply" aria-labelledby="apply-title"><div class="wrap checkout-grid">
+    <div class="apply-intro"><p class="kicker"><i></i>オンライン申し込み</p><h2 id="apply-title">利用を申し込む。</h2><p>プラン・人数・支払方法を選ぶと、<br class="desktop">初回と契約期間内の合計を確認できます。</p><ol class="apply-steps"><li>料金と契約内容を確認</li><li>カード決済または振込請求書を依頼</li><li>お支払い確認後、専用環境をご案内</li></ol><a class="quiet" href="#booking">導入前に相談したい方へ <span aria-hidden="true">→</span></a></div>
+    <div class="form-shell">
+      <p id="form-fallback">公式フォームでプランと料金を確認してお申し込みいただけます。<br><a class="quiet" href="https://cdm-base-apply.ceo-dac.workers.dev/">公式申込フォームを開く <span aria-hidden="true">↗</span></a></p>
+      <form id="application" action="https://cdm-base-apply.ceo-dac.workers.dev/" method="post" hidden>
+        <input type="hidden" name="id"><input type="hidden" name="version" value="2026-12-01-1"><input type="hidden" name="shown">
+        <fieldset><legend>ご利用内容</legend><div class="fields two"><label>契約プラン<select name="plan"><option data-monthly="5500" data-setup="22000" data-min="3" data-included="1" data-max="3" data-annual="true">ミニ</option><option data-monthly="11000" data-setup="55000" data-min="3" data-included="1" data-max="9999" data-annual="true">ライト</option><option data-monthly="55000" data-setup="220000" data-min="6" data-included="5" data-max="9999" data-annual="false">紹介営業フルサポート</option></select></label><label>利用人数（名）<input type="number" inputmode="numeric" name="seats" value="1" min="1" max="3" step="1" required></label></div>
+          <label>支払方法<select name="payment"><option value="月払い・Stripe">月払い・クレジットカード</option><option value="年払い・Stripe">年払い・クレジットカード</option><option value="年払い・銀行振込">年払い・銀行振込</option></select></label>
+        </fieldset>
+        <div class="quote" aria-live="polite" aria-atomic="true"><p>初回のお支払い（税込）</p><strong id="total"></strong><p id="breakdown"></p><p id="minimum"></p></div>
+        <p id="full-note" class="full-note" hidden>フルサポートは同時3社まで、AI利用料はお客様負担です。担当者に受付枠をご確認いただいた方がお申し込みいただけます。<a href="#booking">受付枠を確認する</a></p>
+        <label id="full-check" class="consent" hidden><input type="checkbox" id="availability"><span>担当者にフルサポートの受付枠を確認しました。</span></label>
+        <fieldset><legend>請求先</legend><div class="fields two"><label>会社名・屋号<input name="company" autocomplete="organization" maxlength="160" required></label><label>メールアドレス<input type="email" name="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="例）name@example.jp の形式で入力してください" required></label></div></fieldset>
+        <fieldset class="conditions"><legend>契約内容の最終確認</legend><p id="cancel"></p><p id="bank-note" hidden>合同会社CDMから請求書をメールでお送りします。発行から3営業日以内にお振り込みください。振込手数料はお客様負担です。</p>
+          <label class="consent"><input type="checkbox" name="explain" value="yes" required><span>選んだプラン・人数・料金と支払方法について説明を受け、内容を確認しました。</span></label>
+<label class="consent"><input type="checkbox" name="terms" value="yes" required><span>契約期間と上記の途中解約条件を確認し、同意します。</span></label>
+<label class="consent"><input type="checkbox" name="business" value="yes" required><span>法人または個人事業主として、事業のために申し込みます。</span></label>
+<label class="consent"><input type="checkbox" name="confirm" value="yes" required><span>上記の内容で合同会社CDMにCDM BASEの利用を申し込みます。</span></label>
+        </fieldset>
+        <p class="payment-note" id="payment-help">カード情報は次のStripe決済画面で入力します。</p>
+        <button class="btn submit" type="submit" disabled>申込を確定してカード決済へ進む <b aria-hidden="true">↗</b></button>
+        <p class="form-meta">販売・契約・請求は合同会社CDMです。<a href="https://cdm-lifesupport.com/privacy.html">プライバシーポリシー</a></p>
+      </form>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<!-- FIT -->
-<section class="alt center" id="fit">
-  <div class="wrap">
-    <div class="eyebrow rv">向いている使い方</div>
-    <h2 class="rv">正直にお伝えします。<br>向いている人、向いていない人。</h2>
-    <div class="fit">
-      <div class="card rv"><h3 style="color:var(--ok)">✓ 向いている人</h3>
-        <ul><li>紹介や人づてで仕事が来ている個人事業主</li><li>保険・通信・士業など、お客さんと長く付き合う仕事</li><li>ひとり〜数人で回している</li><li>紹介者や代理店から仕事が来ていて、紹介料を払っている会社</li></ul></div>
-      <div class="card rv d1"><h3 style="color:var(--sub)">− 向いていない人</h3>
-        <ul><li>大規模な組織の複雑な承認や権限設計を優先する会社（必要な要件から比較してください）</li><li>広告からの問い合わせを大量にさばきたい人</li></ul>
-        <p style="margin-top:22px;font-size:15px;color:var(--sub)"><b style="color:var(--ink)">紹介者・代理店を抱える会社の方へ</b><br>紹介者ごとの状況や紹介料の管理は、人数や紹介料の決め方を伺ってから個別にご相談します。まずは30分の画面見学で、今の管理のしかたをお聞かせください。</p></div>
-    </div>
-  </div>
-</section>
+  <section class="booking" id="booking" aria-labelledby="booking-title"><div class="wrap booking-inner"><div><p class="kicker"><i></i>導入前の無料相談</p><h2 id="booking-title">自社に合うか、話してみたい。</h2><p>普段の紹介をひとつお聞かせください。代表の岩男が実際の画面で、その後の動きを一緒にたどります。Google Meetで約30分、予約は1時間枠です。</p></div><div class="booking-actions"><a class="btn outline" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1c_T7hSjjOdxQnqHTz92toKUxCISGbfStx1N511mNuXaaA25JWLgRXlzXy2gs_Fv1eBGPeBgyU">無料相談の空き枠を見る <b aria-hidden="true">↗</b></a><a class="quiet" href="https://lin.ee/u4CAtoE">日程が合わない方は公式LINEへ <span aria-hidden="true">↗</span></a></div></div></section>
 
-<!-- BOOKING -->
-<section class="alt book" id="booking">
-  <div class="wrap">
-    <div class="eyebrow rv">お問い合わせ・画面見学</div>
-    <h2 class="rv">空いている日時を、<br>選んでください。</h2>
-    <p class="lead rv mt" style="margin-left:auto;margin-right:auto">画面見学は30分ほどですが、話が前後することがあるため、1時間お取りください。予約するとすぐに、Google MeetのURL入りの確認メールが届きます。</p>
-    <div class="btns rv mt2" style="justify-content:center">
-            <a class="btn" href="../meeting/">空いている日時を選ぶ</a>
-      <a class="btn ghost" href="https://lin.ee/u4CAtoE" target="_blank" rel="noopener">公式LINEで問い合わせる</a>
-    </div>
-    <div class="meta rv"><span>無料</span><span>1時間枠（見学は30分ほど）</span><span>Google Meet（カメラONでお願いします）</span><span>平日 10:00〜23:00</span></div>
-    <div class="prep rv"><b>当日の準備は、1つだけ。</b><br>今お客さんを管理しているもの（LINE・メモ・Excelなど）を、すぐ開けるようにしておいてください。</div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="center" id="faq"><div class="wrap"><p class="eyebrow">導入前に確認したいこと</p><h2>顧客管理の、<br>気になる疑問に答えます。</h2><p class="lead mt" style="margin-inline:auto">選び方から料金・運用まで。質問を開くと回答を読めます。</p><div class="faq"><h3 class="faq-group">選び方・向いている人</h3>
-<details><summary>顧客管理システム（CRM）とは何ですか？</summary><p>顧客の連絡先だけでなく、対応の経緯・案件・担当者・次の対応をまとめて管理する仕組みです。CDM BASEは、その中でも紹介元と顧客のつながりを残し、紹介営業でのお礼・報告・案件管理を続けやすくすることを目的にしています。</p></details>
-<details><summary>個人事業主や1人でも顧客管理ツールは必要ですか？</summary><p>必要かどうかは人数より、管理したい内容で判断します。連絡先の一覧だけなら表計算でも対応できます。誰の紹介か分からなくなる、次の連絡を忘れる、案件と入金予定が別々になるといった困りごとがあれば、CDM BASEの画面で実際の流れを試してください。</p></details>
-<details><summary>Excel・スプレッドシートからCRMへ変える目安は？</summary><p>同じ顧客の紹介元・案件・履歴・次の対応を複数の表で探すようになったときが、比較する目安です。件数だけで判断せず、二重入力、連絡漏れ、担当者しか経緯を知らない状態が起きているかを確認します。</p></details>
-<details><summary>無料CRMと有料CRMは何を比較すればよいですか？</summary><p>人数や機能の上限に加えて、紹介関係の見え方、移行作業、初期設定、運用相談にかかる手間と費用を比較します。CDM BASEは有料サービスで、専用環境と初期設定を提供します。面談や取り込み代行の範囲はプランにより異なります。</p></details>
-<details><summary>どんな業種に向いていますか？</summary><p>紹介や継続的な顧客対応がある仕事を想定しています。例えば保険代理店、士業、リフォーム、フリーランスの営業などです。業種名だけで適合を決めず、顧客・紹介元・案件・紹介料をどう管理したいかをデモで確認します。</p></details>
-<details><summary>大規模な営業組織や大量のメール配信にも向いていますか？</summary><p>複雑な承認経路や細かな組織権限、大量配信などが主目的なら、その要件に合うSFAやマーケティングツールも比較してください。CDM BASEは紹介営業の顧客・案件・次の対応をつなぐ用途を中心にご案内しています。</p></details>
-<h3 class="faq-group">紹介営業と日々の使い方</h3>
-<details><summary>紹介元・紹介者と顧客を一緒に管理できますか？</summary><p>できます。顧客と紹介元を登録し、紹介ツリーで誰から誰へつながったかを確認できます。案件の経緯を見返しながら、お礼や報告をする相手を確認します。</p></details>
-<details><summary>顧客管理と案件管理を一つにできますか？</summary><p>CDM BASEでは、顧客の連絡先や紹介元に加え、案件の状況、売上・粗利、入金予定、次の対応を管理できます。連絡先の一覧と案件の表を別々に探す手間を減らすための仕組みです。</p></details>
-<details><summary>LINEと連携してトーク履歴を自動で取り込めますか？</summary><p>このLPで案内するLINE関連の機能は、顧客情報にLINEの表示名を登録して確認する機能です。LINEのトーク履歴の自動取り込みや、自動送信を標準機能として案内しているものではありません。必要な連携がある場合は、契約前に対応範囲を確認します。</p></details>
-<details><summary>紹介料や代理店ごとの手数料も管理できますか？</summary><p>紹介者や代理店ごとに、1件あたりの金額や売上に対する割合など、取り決めに合わせた手数料を管理します。対象の人数や計算方法を伺い、対応範囲を事前に確認します。実際の振込を自動で行うという意味ではありません。</p></details>
-<details><summary>次の連絡や紹介者への報告を忘れないようにできますか？</summary><p>次の連絡・お礼・報告を、期限と担当者をつけたタスクとして残せます。期限が近いものや過ぎたものを確認して、担当者が連絡します。</p></details>
-<details><summary>入金予定や未入金も確認できますか？</summary><p>案件ごとの入金予定と、未入金の状況を確認できます。月別の売上・粗利の見込みも確認できます。銀行の入金と自動で照合する機能を案内しているものではありません。</p></details>
-<details><summary>スマホからも使えますか？</summary><p>使えます。デモではスマホでの閲覧や記録の流れも確認できます。使いたい端末で、入力する項目や日常の作業が無理なくできるかをお確かめください。</p></details>
-<h3 class="faq-group">移行・設定・サポート</h3>
-<details><summary>今のExcelの顧客データを移せますか？</summary><p>取り込み代行は、2026年11月30日までのスタンダードに1,000件まで、プレミアムに件数上限なしで含まれます。ライトは個別にご相談ください。12月1日からのライトのExcel取込代行は別途見積もりです。項目・重複・データの状態を確認して進めます。</p></details>
-<details><summary>パソコンが苦手でも導入できますか？</summary><p>専用環境の用意と初期設定を代行します。操作が合うかは無料の画面見学で確認できます。2026年12月1日からのミニは、標準画面の社名・ロゴ・項目名・ステータス名の設定が対象で、コードの変更は含みません。</p></details>
-<details><summary>導入後に使わなくならないか心配です。相談できますか？</summary><p>11月30日までの3プランと12月1日以降のライトには、担当者との毎月の定例面談を含みます。営業が止まっている所を確認し、運用を見直します。12月以降のミニには定例面談を含みません。紹介営業フルサポートには岩男の月2回の伴走を含みます。</p></details>
-<details><summary>データは他社と混ざりませんか？バックアップはありますか？</summary><p>1社ごとに専用の環境を用意し、毎日自動で30日分のバックアップを保持する提供方針です。必要な権限、復元の進め方、データの取り扱いは導入前に確認します。</p></details>
-<h3 class="faq-group">料金・契約・画面見学</h3>
-<details><summary>CDM BASEの料金はいくらですか？</summary><p>2026年11月30日までのライトは月10,000円、初期30,000円の記念価格です。12月1日からはミニが月5,000円・初期20,000円、ライトが月10,000円・初期50,000円、紹介営業フルサポートが月50,000円・初期200,000円です。すべて税別。初期費用・人数・支援内容・最低契約期間を合わせて比較してください。</p></details>
-<details><summary>3人で使う場合の料金は？</summary><p>12月1日以降のミニを3人で月払いする例は、月5,000円＋追加2名分2,000円＝月7,000円、初期20,000円です。初回は27,000円（税別）、消費税10%込み29,700円です。ミニは3名まで利用可能ですが、3名分込みではありません。月払いは最低3か月です。</p></details>
-<details><summary>最低契約期間や解約時の費用はありますか？</summary><p>月払いは、ミニ・ライトと11月30日までのスタンダード・プレミアムが最低3か月、紹介営業フルサポートが最低6か月です。期間内に解約しても最低契約期間の最後の月までの利用料をお支払いいただきます。別の解約金はありません。年払いは12か月です。</p></details>
-<details><summary>年払いや銀行振込はできますか？返金はありますか？</summary><p>紹介営業フルサポート以外は年払いを選べ、12か月分を10か月分の料金で利用できます。月払いはカード（Stripe）、年払いはカードまたは銀行振込です。振込期限は請求書発行から3営業日以内で、振込手数料はお客様負担です。初期費用・年払いの支払済み料金は返金せず、月額の日割り返金もありません。</p></details>
-<details><summary>無料で試せますか？契約前に画面を見たいです。</summary><p>無料の画面見学で、架空データのデモを確認できます。見学は約30分ですが、話が前後するため1時間枠を予約してください。無料プランや無期限の無料トライアルではありません。見学しただけで契約する必要はありません。</p></details>
-<details><summary>画面見学には何を用意すればよいですか？</summary><p>今の顧客管理の方法と、困っている作業を一つ教えてください。Google Meetでお顔を見ながらお話しするため、カメラONをお願いしています。個人情報を見せなくても、匿名の例で流れを確認できます。</p></details>
-<details><summary>希望の予約日時が空いていない場合は？</summary><p>公式LINEからお問い合わせください。日程を調整します。画面見学では、実際の画面を見ながら必要かどうかを判断してください。</p></details>
-</div></div></section>
-
-<!-- COMPANY -->
-<section class="alt center" id="company">
-  <div class="wrap">
-    <div class="eyebrow rv">サービス提供会社</div>
-    <h2 class="rv">会社情報</h2><p class="updated">内容更新：2026年11月20日 ／ 提供・掲載責任：合同会社CDM</p>
-    <div class="co rv">
-      <dl>
-        <dt>会社名</dt><dd>合同会社CDM</dd>
-        <dt>代表</dt><dd>代表社員　岩男 大輝</dd>
-        <dt>事業内容</dt><dd>システム販売（CDM&nbsp;BASE）／営業代行／販促支援（量販店・催事）</dd>
-        <dt>SNS</dt><dd>Threads @cdmlifesupport</dd>
-      </dl>
-    </div>
-    <div class="btns rv" style="justify-content:center;margin-top:34px"><a class="btn" href="../company.html">会社概要を見る</a><a class="btn ghost" href="../index.html">合同会社CDMのサイトへ</a></div>
-  </div>
-</section>
-
+  <section class="faq section" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div><p class="kicker"><i></i>導入前の疑問</p><h2 id="faq-title">よくある質問</h2></div><div class="faq-contents"><div data-switcher="faq"><div class="faq-menu" aria-label="質問の分類を選ぶ"><button type="button" data-tab="faq-0">料金・お申し込み</button><button type="button" data-tab="faq-1">製品と機能</button><button type="button" data-tab="faq-2">導入・データ</button><button type="button" data-tab="faq-3">選び方・相談</button></div><div id="faq-0" data-panel><h3 class="faq-category">料金・お申し込み</h3><details><summary>相談しなくても申し込めますか？</summary><p>ミニとライトはこのページから直接お申し込みいただけます。プラン・人数・支払方法を選ぶと、初回のお支払額と契約条件を確認できます。フルサポートは同時3社までのため、事前に受付枠をご確認ください。</p></details>
+<details><summary>CDM BASEの料金はいくらですか？</summary><p>税込で、ミニは月額5,500円・初期22,000円、ライトは月額11,000円・初期55,000円、フルサポートは月額55,000円・初期220,000円からです。月払いの初回は初期費用と初月利用料の合計です。</p></details>
+<details><summary>ミニを3人で使うといくらですか？</summary><p>追加2名分を含めて月額7,700円です。月払いの初回は初期費用22,000円と合わせて29,700円、最低3か月の合計は45,100円です。すべて税込です。</p></details>
+<details><summary>最低契約期間と途中解約の条件は？</summary><p>月払いはミニ・ライトが最低3か月、フルサポートが最低6か月です。期間内の解約では最低契約期間の残りの利用料をお支払いいただきます。別途の解約金はありません。初期費用の返金と月額の日割り返金はありません。</p></details>
+<details><summary>年払いや銀行振込はできますか？</summary><p>ミニとライトは12か月分を月額10か月分で契約できます。年払いはカードまたは銀行振込で、支払い済みの初期費用・年間利用料は返金されません。振込期限は請求書発行から3営業日以内、振込手数料はお客様負担です。月払いはカードです。</p></details>
+<details><summary>いつから使えますか？</summary><p>カード決済の完了または振込の着金を合同会社CDMで確認し、専用環境をご案内します。フルサポートの受付枠や導入日程については、申し込み前に担当者にご確認ください。</p></details></div>
+<div id="faq-1" data-panel><h3 class="faq-category">製品と機能</h3><details><summary>紹介元とお客様のつながりはどう見えますか？</summary><p>人脈に紹介元を登録すると、紹介ツリーでその先の紹介までたどれます。案件の経緯を見返し、お礼や報告をする相手を確認できます。</p></details>
+<details><summary>顧客情報と案件を一緒に管理できますか？</summary><p>人脈、商材、担当者を案件に関連付けられます。案件ごとの進捗、商談記録、次回の対応、売上や入金予定を確認できます。</p></details>
+<details><summary>LINEで紹介文やお礼を送るときに使えますか？</summary><p>紹介用プロフィールをコピーできます。お礼文は会社の標準文と担当者の個人文面を用意できます。相手への連絡は担当者が内容を確認して行います。LINEのトーク履歴は自動で取り込みません。</p></details>
+<details><summary>紹介者への報告や次回の連絡を管理できますか？</summary><p>お礼や報告に担当者と期限をつけ、人脈や案件に関連付けてタスクとして残せます。期限の迫ったものや繰り返しの対応を確認できます。</p></details>
+<details><summary>営業成果や入金待ちを確認できますか？</summary><p>アポ数・成約件数・紹介率などを月ごとに確認できます。案件には売上や入金予定を記録でき、入金待ちを絞り込めます。銀行入金の自動照合には対応していません。</p></details>
+<details><summary>Googleカレンダー、Meet、AIやSlackは使えますか？</summary><p>Google接続後に予定の同期やMeetの作成ができます。商談の文字起こし・録画リンクと評価項目を保存でき、AI生成やSlack通知の実利用にはそれぞれ接続設定が必要です。</p></details></div>
+<div id="faq-2" data-panel><h3 class="faq-category">導入・データ</h3><details><summary>契約前に無料で画面を試せますか？</summary><p>公開デモは無料で操作できます。「デモをはじめる」を選ぶと、架空データで人脈・案件・成果を確認できます。導入前の無料相談では代表と一緒に画面を見ることもできます。</p></details>
+<details><summary>いま使っているExcelから移せますか？</summary><p>人脈のCSV取り込みを利用できます。Excelの整形や取り込み代行を希望する場合、ライトでは件数・項目・重複の状態を確認して別途お見積もりします。</p></details>
+<details><summary>初期設定は誰が行いますか？</summary><p>合同会社CDMが専用環境を用意します。ミニでは標準画面の社名・ロゴ・項目名・ステータス名を設定します。ライトの自社向け調整は別途お見積もりです。</p></details>
+<details><summary>データの保管とバックアップは？</summary><p>1社ごとに専用の環境を用意し、毎日自動で30日分のバックアップを保持します。社内の管理者・担当者の権限に応じて利用します。</p></details>
+<details><summary>導入後の相談には対応していますか？</summary><p>ミニはメールサポート、ライトは担当者との毎月の定例面談があります。紹介営業フルサポートでは、岩男が月2回、営業の仕組みづくりを伴走します。</p></details>
+<details><summary>スマートフォンでも使えますか？</summary><p>スマートフォンのブラウザーから利用できます。普段お使いの端末で公開デモを開くと、紹介元の確認やアポ記録の流れを試せます。</p></details></div>
+<div id="faq-3" data-panel><h3 class="faq-category">選び方・相談</h3><details><summary>顧客管理システム（CRM）とは何ですか？</summary><p>顧客の連絡先と対応履歴、案件、次の連絡をまとめて管理する仕組みです。CDM BASEは紹介元との関係や、紹介後の報告・お礼まで追いたい方に向けたCRMです。</p></details>
+<details><summary>個人事業主や一人での営業にも使えますか？</summary><p>1名から利用できます。個人の営業で、紹介者とお客様、次回の対応、入金予定を一緒に管理したい場合はミニから始められます。事業利用が対象です。</p></details>
+<details><summary>Excelや無料CRMと比較するときのポイントは？</summary><p>同じ案件の紹介元・経緯・担当・次回対応を何か所で確認しているか、今の方法でたどってみてください。移行や初期設定にかかる手間、専用環境、導入後の相談範囲も比較できます。</p></details>
+<details><summary>どんな業種に向いていますか？</summary><p>お客様をご紹介いただくことが多い士業、保険代理店、リフォーム事業、フリーランスの営業などを想定しています。大量の一斉配信や複雑な多段階承認を主目的とする場合は、必要な要件を事前にご相談ください。</p></details>
+<details><summary>代理店ごとの手数料を管理できますか？</summary><p>外販版でご案内しているのは紹介元・案件・売上・入金の管理です。代理店別の手数料計算が必要な場合は、現在の運用と希望の計算方法を契約前にご相談ください。</p></details>
+<details><summary>無料相談の所要時間と準備は？</summary><p>Google Meetで約30分、予約は1時間枠です。現在の管理方法と気になることを一つお聞かせください。匿名の案件例で相談できます。希望日時が空いていないときは公式LINEで日程を調整できます。</p></details></div></div></div></div></section>
+  <section class="closing" aria-labelledby="closing-title"><div class="wrap"><p class="kicker"><i></i>CDM BASE</p><h2 id="closing-title">あの人がつないでくれた、<br>その先へ。</h2><a class="btn gold" href="#price">プランを選んで申し込む <b aria-hidden="true">↗</b></a><a class="quiet light-link" href="#booking">まずは無料で相談する <span aria-hidden="true">→</span></a></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="brand"><svg class="brand-logo" viewBox="0 0 4444 1452" role="img" aria-label="CDM BASE 紹介を、仕組みに。"><use href="../assets/brand/cdm-base.svg#logo"/></svg></div>
-    提供：合同会社CDM（代表社員 岩男大輝）　<a href="../index.html" style="text-decoration:underline">合同会社CDMのサイト</a>　<a href="../privacy.html" style="text-decoration:underline">プライバシーポリシー</a><br>
-    価格は税別です。11月30日までと12月1日からで新規申込のプラン・料金が異なります。画面はデモ環境のもので、表示データはすべて架空です。<br>
-    © 合同会社CDM
-  </div>
-</footer>
-
-<dialog id="fdlg" aria-labelledby="fd-name">
-  <button class="fd-close" type="button" aria-label="閉じる">×</button>
-  <div class="fd-body">
-    <div class="fd-txt">
-      <div class="fd-ic" id="fd-ic"></div>
-      <h3 id="fd-name"></h3>
-      <ul id="fd-pts"></ul>
-      <div class="fd-custom"><b>御社に合わせてカスタマイズできます。</b><br>項目の名前・ステータス・報酬の計算方法は、お仕事のやり方に合わせて初期設定します。</div>
-      <div class="btns" style="margin-top:22px"><a class="btn sm" href="../meeting/">この機能を画面で見る</a><button class="btn ghost" type="button" id="fd-next">次の機能</button></div>
-    </div>
-    <div class="fd-img" id="fd-img"></div>
-  </div>
-</dialog>
-
-<script>
-
-// 機能の詳細
-var F=[{"icon": "👥", "name": "人脈登録", "pts": ["お客さん・紹介元の名前、LINEの名前、電話、メール、メモを登録できます。", "「誰の紹介か」もあわせて残せるので、あとから思い出せます。", "名前を入れるだけで、LINEの名前・電話・メール・進んでいる案件まで1画面に出ます。"], "img": null}, {"icon": "🌳", "name": "紹介ツリー", "pts": ["誰から誰を紹介されたかを、木の形でたどれます。", "「紹介でつながった人」「紹介してくれた人」「一番深い紹介は何段か」「紹介が一番多い人」を数字で確認できます。", "名前を押すと、その方の詳細が開きます。お礼と報告の漏れを防げます。"], "img": "../assets/lp/tree.jpg"}, {"icon": "📅", "name": "アポ記録", "pts": ["アポ（商談）の履歴を記録できます。", "アポ数、成約率、失注数のほか、「紹介が出たアポ」「紹介経由の成約率」を月ごとに確認できます。", "先月との比較つきなので、紹介が増えているかが分かります。"], "img": "../assets/lp/kpi.jpg"}, {"icon": "📁", "name": "案件管理", "pts": ["顧客ごとの案件を、ステータスと次の対応つきで管理できます。", "売上・粗利・入金予定の月も案件ごとに残せます。", "検索や、リスト・テーブル・ステータス別の表示切り替えで、探す手間がかかりません。"], "img": null}, {"icon": "🎯", "name": "成果・目標", "pts": ["目標を決めて、今の成果と見比べられます。", "数字は営業の記録から自動で集計されるので、集計表を作り直す必要がありません。"], "img": null}, {"icon": "💴", "name": "入金管理", "pts": ["未入金の件数と金額が、一番上に出ます。", "予定日を過ぎたものは赤で目立つので、入金の遅れにすぐ気づけます。", "入金済みの案件は折りたたまれて、画面がすっきりします。"], "img": "../assets/lp/chart.jpg"}, {"icon": "✅", "name": "タスク", "pts": ["次の連絡や、紹介者への報告を、期限つきのやることとして残せます。", "期限が近いもの・過ぎたものが上に出ます。", "人が増えたら、担当者ごとに自分の分だけを表示できます。"], "img": null}, {"icon": "🎙", "name": "商談記録", "pts": ["商談の文字起こしから、AI要約・次アクション・営業評価をつくります。", "録画のURLや、文字起こしのGoogleドキュメントのURLも一緒に残せます。", "スマホからも記録できます。"], "img": "../assets/lp/meeting.jpg"}, {"icon": "🤝", "name": "代理店管理", "pts": ["紹介者や代理店ごとに、1件いくら・売上の何％といった決め方で手数料を計算します。", "紹介者ごとの画面で、状況と紹介料を確かめられます。"], "img": null}, {"icon": "🔐", "name": "担当者管理", "pts": ["担当者ごとに、自分の分のデータだけを表示します。", "全体の表示と担当者の管理は、管理者だけが使えます。", "データは担当者IDごとに分けて保管されます。"], "img": null}, {"icon": "🛠", "name": "管理設定", "pts": ["項目の名前、ステータス、報酬の計算方法を、今のやり方に合わせて設定できます。", "初期設定は、こちらで代行します。"], "img": null}, {"icon": "📊", "name": "ダッシュボード", "pts": ["アポ数、成約率、失注数、紹介率などの営業KPIを、先月との比較つきで確認できます。", "売上・粗利の予定を、月ごとの棒グラフと表で見渡せます。", "要対応の案件と、今日のタスクも同じ画面に出ます。"], "img": "../assets/lp/kpi.jpg"}];
-var dlg=document.getElementById('fdlg'),fi=0;
-function fopen(i){fi=i;var f=F[i];document.getElementById('fd-ic').textContent=f.icon;document.getElementById('fd-name').textContent=f.name;
-  document.getElementById('fd-pts').innerHTML=f.pts.map(function(p){return '<li>'+p+'</li>'}).join('');
-  var im=document.getElementById('fd-img');im.innerHTML=f.img?'<img src="'+f.img+'" alt="'+f.name+'の画面（架空データ）">':'';
-  dlg.querySelector('.fd-body').classList.toggle('noimg',!f.img);
-  if(!dlg.open){dlg.showModal()}}
-document.querySelectorAll('.fi').forEach(function(b){b.addEventListener('click',function(){fopen(+b.dataset.f)})});
-dlg.querySelector('.fd-close').addEventListener('click',function(){dlg.close()});
-dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-document.getElementById('fd-next').addEventListener('click',function(){fopen((fi+1)%F.length)});
-
-// ナビの境界線
-var hd=document.getElementById('hd');
-addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>8)},{passive:true});
-// 出現
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-// ヒーロー画面：スクロールで手前に起き上がる
-var hs=document.getElementById('heroShot');
-function tilt(){var r=hs.getBoundingClientRect(),vh=innerHeight;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.75)));hs.style.setProperty('--p',p)}
-addEventListener('scroll',tilt,{passive:true});addEventListener('resize',tilt);tilt();
-// チェック
-document.querySelectorAll('.check').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');b.setAttribute('aria-pressed',String(b.classList.contains('on')))})});
-// ローンチ記念の残り日数（2026-11-30 23:59 日本時間まで）
-(function(){var end=new Date('2026-11-30T23:59:59+09:00'),n=Math.ceil((end-new Date())/864e5),el=document.getElementById('launch');
-if(n<=0){el.style.display='none'}else if(n<=30){el.textContent+='｜あと'+n+'日'}})();
-</script>
-</body>
-</html>
+<footer id="company"><div class="wrap footer-inner"><div><a class="brand" href="#top"><img src="./media/mark.svg" width="26" height="30" alt="">CDM <span>BASE</span></a><p>提供・掲載責任　合同会社CDM<br>掲載内容の確認日　2026年12月4日</p></div><nav aria-label="フッター"><a href="https://cdm-lifesupport.com/company.html">会社概要</a><a href="https://cdm-lifesupport.com/privacy.html">プライバシーポリシー</a><a href="#apply">お申し込み</a></nav></div></footer>
+<dialog id="zoom" aria-labelledby="zoom-title"><div class="zoom-top"><h2 id="zoom-title">製品画面の拡大</h2><form method="dialog"><button aria-label="拡大画面を閉じる">閉じる <span aria-hidden="true">×</span></button></form></div><div class="zoom-scroll"><img alt="" id="zoom-img"></div><p>公開デモの架空データです。<a id="original" target="_blank" rel="noopener">画像を別のタブで開く ↗</a></p></dialog>
+</body></html>

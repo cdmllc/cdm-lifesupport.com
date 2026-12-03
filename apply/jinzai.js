@@ -44,6 +44,7 @@ const FORMS = {
       { title: 'ご希望の条件', fields: [
         { type:'checks', name:'industry', label:'希望の業界', opts:INDUSTRY, full:true },
         { type:'checks', name:'job', label:'希望の職種', opts:JOB, full:true },
+        { type:'checks', name:'ngJob', label:'やりたくない職種（NG）', opts:JOB.filter(x=>x!=='こだわらない'), full:true },
         { type:'number', name:'salary', label:'希望の初任給（月給）', unit:'万円以上', ph:'例）23', min:10, max:100, step:0.5 },
         { type:'select', name:'size', label:'会社の規模', opts:['大手企業','中堅・中小企業','ベンチャー・スタートアップ','こだわらない'] },
         { type:'text', name:'area', label:'希望の勤務地', ph:'例）東京23区、首都圏ならどこでも' },
@@ -90,6 +91,7 @@ const FORMS = {
       { title: 'ご希望の条件', fields: [
         { type:'checks', name:'industry', label:'希望の業界', opts:INDUSTRY, full:true },
         { type:'checks', name:'job', label:'希望の職種', opts:JOB, full:true },
+        { type:'checks', name:'ngJob', label:'やりたくない職種（NG）', opts:JOB.filter(x=>x!=='こだわらない'), full:true },
         { type:'number', name:'salary', label:'希望の年収（最低ライン）', unit:'万円以上', ph:'例）450', min:0, max:5000, step:10 },
         { type:'number', name:'salaryIdeal', label:'希望の年収（理想）', unit:'万円', ph:'例）550', min:0, max:5000, step:10 },
         { type:'select', name:'type', label:'希望の雇用形態', opts:['正社員','契約社員','派遣社員','業務委託','こだわらない'] },

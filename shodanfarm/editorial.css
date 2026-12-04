@@ -332,7 +332,7 @@ footer details { font-size: 13px; }
   .cover-metric strong { font-size: 60px; }
   .cover-detail { max-width: max-content; }
   .section-head > p:not(.eyebrow) { font-size: 15px; }
-  .results h2 span { display: block; }
+  .results h2 span { display: inline-block; }
   .results-grid { gap: 28px; }
   .stat-chart, .case-column { padding-top: 14px; }
   .timeline ol, .roles { grid-template-columns: 1fr; gap: 14px; }

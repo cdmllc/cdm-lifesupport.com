@@ -96,3 +96,12 @@
   .apo-offer .actions .btn,.apo-answer .btn{width:100%}
   .apo-terms>div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
+
+.apo-for{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.apo-for p{margin:0;padding:22px 26px 22px 58px;position:relative;border:1px solid var(--line);border-radius:20px;font-size:clamp(16px,1.5vw,19px);font-weight:700}
+.apo-for p::before{content:"";position:absolute;left:24px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/14px no-repeat}
+.apo-value{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:28px;background:var(--ink-2)}
+.apo-value h2{font-size:clamp(36px,5vw,64px)}
+.apo-value .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:1000px){.apo-value{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.apo-for{grid-template-columns:minmax(0,1fr)}.apo-value .actions .btn{width:100%}}

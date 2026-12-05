@@ -1,4 +1,4 @@
-/* システム開発の4つの仕事。選択は標準のラジオボタンで、再生だけをスクリプトが担当する。 */
+/* システム開発の4つの仕事。選択は標準のラジオボタンで、動きと一周再生を個別に操作できる。 */
 .cycle-opening {
   --paper:#06192e;--type:#f6fbff;--copy:#d3e2ee;--spot:#91dcff;
   display:block;background:radial-gradient(ellipse at 79% 44%,#082240 0%,#06192e 59%,#061729 100%);
@@ -16,8 +16,10 @@
 .cycle-opening .cycle-map {position:relative;display:grid;place-items:center;min-height:0;aspect-ratio:auto;overflow:visible;background:none;padding:0}
 .cycle-wheel {width:min(100%,520px);aspect-ratio:1;isolation:isolate;position:relative;container-type:inline-size}
 .cycle-material {position:absolute;inset:0;overflow:hidden;mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 75%)}
+.cycle-ribbon {position:absolute;inset:0}
 .cycle-material img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
 .cycle-orbit {position:absolute;inset:3.8%;border-radius:50%;background:repeating-conic-gradient(from 2deg,#7dc6ed8c 0deg .6deg,transparent .6deg 5deg);mask-image:radial-gradient(closest-side,transparent 98.7%,#000 99%);pointer-events:none}
+.cycle-current {position:absolute;inset:5.6%;border-radius:50%;pointer-events:none;background:conic-gradient(from 10deg,transparent 0 38deg,#2795de80 62deg,#86eaff 84deg,#fff 87deg,transparent 88deg 226deg,#59c9ffad 252deg,#c7f8ff 260deg,transparent 261deg);mask-image:radial-gradient(closest-side,transparent 98%,#000 98.7%)}
 .cycle-beacon {--angle:var(--cycle-angle,-45deg);position:absolute;inset:4.9%;border-radius:50%;transform:rotate(var(--angle));pointer-events:none}
 .cycle-beacon::before {content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -50deg,transparent 0deg,#55caff 42deg,#fff 50deg,transparent 51deg);mask-image:radial-gradient(closest-side,transparent 98%,black 98.5%)}
 .cycle-beacon::after {content:"";position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 9px 3px #71d4ff}
@@ -29,9 +31,34 @@
 .arrow-right {right:10%;top:50%;transform:translate(50%,-50%) rotate(135deg)}
 .arrow-bottom {left:50%;bottom:10%;transform:translate(-50%,50%) rotate(225deg)}
 .arrow-left {left:10%;top:50%;transform:translate(-50%,-50%) rotate(315deg)}
-.cycle-verb {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;color:white}
-.cycle-verb small {display:block;color:#a9d8f2;font-size:clamp(10px,2.65cqi,14px);letter-spacing:.09em;font-weight:700}
-.cycle-verb strong {display:block;color:#fff;font-size:clamp(17px,5.55cqi,31px);line-height:1.45;letter-spacing:-.05em}
+.cycle-verb {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;color:white;pointer-events:none}
+.cycle-verb small {display:block;color:#aee3ff;font-size:clamp(10px,2.85cqi,15px);line-height:1.55;font-weight:700;letter-spacing:.045em}
+.cycle-verb strong {display:block;color:#fff;font-size:clamp(14px,4.85cqi,26px);line-height:1.3;letter-spacing:-.055em;text-shadow:0 2px 10px #05172c}
+.cycle-scene {position:relative;width:5.45em;height:3.6em;margin:0 auto .28em;font-size:clamp(10px,3.45cqi,18px);filter:drop-shadow(0 .2em .38em #001326);perspective:16em}
+.cycle-scene i,.cycle-scene b {display:block;position:absolute}
+.cycle-calendar,.cycle-browser,.cycle-poster,.cycle-board {position:absolute;box-sizing:border-box;box-shadow:inset 1px 1px 0 #f4fdff,0 .16em 0 #4984ae,0 .38em .7em #00132880;border:.07em solid #9cd7fb;border-radius:.3em}
+.cycle-calendar {inset:.28em .64em .26em .48em;background:linear-gradient(#4e97de,#185caa 28%,#eefaff 29%,#b3d7f2);transform:rotate(-8deg) rotateY(-10deg)}
+.cycle-calendar::before {content:"";position:absolute;top:-.36em;left:18%;width:.22em;height:.62em;border-radius:.15em;background:#c6eaff;box-shadow:2.26em 0 0 #c6eaff}
+.cycle-calendar i {top:43%;left:13%;width:.48em;height:.39em;border-radius:.08em;background:#5888ae;box-shadow:.82em 0 #5888ae,1.64em 0 #5888ae,2.46em 0 #5888ae,0 .68em #5888ae,.82em .68em #1678c6,1.64em .68em #5888ae}
+.cycle-confirm {position:absolute;right:.22em;bottom:.06em;width:1.76em;height:1.76em;border-radius:50%;border:.10em solid #d8fbff;background:linear-gradient(145deg,#92eeff,#2bafe9 55%,#1773b1);box-shadow:0 .1em .28em #002a50}
+.cycle-confirm::after {content:"";position:absolute;left:24%;top:27%;width:48%;height:29%;box-sizing:border-box;border-left:.18em solid #052d52;border-bottom:.18em solid #052d52;transform:rotate(-45deg)}
+.cycle-browser,.cycle-board {inset:.32em .18em .28em;overflow:hidden;background:linear-gradient(135deg,#e2f7ff,#aacfe9);transform:rotate(-5deg) rotateY(-10deg)}
+.cycle-browser::before,.cycle-board::before {content:"";position:absolute;inset:0 0 auto;height:20%;background:linear-gradient(100deg,#739cc4,#d6eaf8)}
+.cycle-browser::after {content:"";position:absolute;left:.3em;top:.21em;width:.14em;height:.14em;border-radius:50%;background:#22557d;box-shadow:.24em 0 #447ba2,.48em 0 #447ba2}
+.cycle-masthead {left:6%;top:30%;width:88%;height:41%;background:linear-gradient(120deg,#153e6d 30%,#4ba9d0 85%);overflow:hidden}
+.cycle-masthead::before {content:"";position:absolute;top:25%;left:8%;width:26%;height:.15em;background:#cff4fc;box-shadow:0 .28em #8dc3de}
+.cycle-masthead::after {content:"";position:absolute;right:8%;bottom:-18%;width:33%;height:115%;background:linear-gradient(130deg,#9deaff,#3f92ba);clip-path:polygon(0 100%,12% 24%,41% 8%,45% 52%,70% 33%,88% 0,100% 100%)}
+.cycle-columns {bottom:11%;left:7%;width:25%;height:10%;background:#5182a7;box-shadow:1.5em 0 #5182a7,3em 0 #5182a7}
+.cycle-poster {inset:.06em 1.03em .06em .8em;background:linear-gradient(136deg,#d4ebff,#6eb4e9 57%,#213b89);transform:rotate(-8deg);overflow:hidden}
+.cycle-poster::before {content:"";position:absolute;left:11%;top:17%;width:34%;height:.18em;background:#193675;box-shadow:0 .36em #426999}
+.cycle-product {right:11%;top:16%;width:.96em;height:1.55em;border-radius:.23em;background:linear-gradient(110deg,#293f8c,#6576d9 42%,#b3cdff 53%,#4b63c2 80%);border:1px solid #daf1ff;transform:rotate(15deg)}
+.cycle-product::before {content:"";position:absolute;top:-.32em;left:20%;width:60%;height:.31em;background:#365398;border-radius:.1em}
+.cycle-cta {left:12%;bottom:14%;width:56%;height:16%;border:1px solid #daedff;border-radius:1em;background:#1f488b}
+.cycle-pointer {left:52%;bottom:.1em;width:1.1em;height:1.3em;background:#f4fcff;filter:drop-shadow(0 1px 0 #14386a);clip-path:polygon(0 0,100% 64%,56% 69%,69% 100%,49% 100%,38% 75%,16% 98%)}
+.cycle-board {display:flex;justify-content:space-evenly;align-items:flex-end;padding:0 .15em .32em;background:linear-gradient(140deg,#1b5279,#0c294b)}
+.cycle-board i {position:relative;width:26%;height:64%;background:#729fc855;border-top:.17em solid #a8dcff;border-radius:.11em}
+.cycle-board i::before {content:"";position:absolute;left:14%;top:16%;width:72%;height:.2em;background:#7da9cb;box-shadow:0 .34em #6998bb}
+.cycle-deal {width:1.08em;height:.48em;left:11%;bottom:.52em;border:.07em solid #b4faff;border-radius:.12em;background:#61daf1;box-shadow:0 0 .35em #62eaff88}
 .cycle-point {position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;max-width:47%;padding:4px clamp(6px,2.05cqi,12px);border:1px solid #a1c7e3;border-radius:3px;cursor:pointer;background:#0a233ceF;color:#fff;white-space:nowrap;line-height:1.35;box-shadow:0 4px 17px #00112388;font-size:clamp(12px,3.1cqi,17px);transition:background .2s,color .2s,box-shadow .2s}
 .cycle-point strong {font-weight:800;letter-spacing:-.035em}
 .cycle-number {font:700 .85em/1 var(--display);letter-spacing:.02em;color:#9acff1}
@@ -40,10 +67,12 @@
   color:#09263b;background:#e4f9ff;border-color:white;box-shadow:0 0 0 3px #66d8ff61,0 0 24px #5fd4ff77;
 }
 #cycle-gate:checked~.cycle-figure .point-gate .cycle-number,#cycle-site:checked~.cycle-figure .point-site .cycle-number,#cycle-lp:checked~.cycle-figure .point-lp .cycle-number,#cycle-base:checked~.cycle-figure .point-base .cycle-number {color:#21617e}
-#cycle-gate:focus-visible~.cycle-figure .point-gate,#cycle-site:focus-visible~.cycle-figure .point-site,#cycle-lp:focus-visible~.cycle-figure .point-lp,#cycle-base:focus-visible~.cycle-figure .point-base,.cycle-control a:focus-visible,.cycle-play:focus-visible {outline:3px solid #fff;outline-offset:4px}
+#cycle-gate:focus-visible~.cycle-figure .point-gate,#cycle-site:focus-visible~.cycle-figure .point-site,#cycle-lp:focus-visible~.cycle-figure .point-lp,#cycle-base:focus-visible~.cycle-figure .point-base,.cycle-control a:focus-visible,.cycle-play:focus-visible,.cycle-motion:focus-visible {outline:3px solid #fff;outline-offset:4px}
 .cycle-figure .cycle-caption {position:static;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;color:#c5ddec;background:none;font-size:12px;letter-spacing:0;text-align:center}
-.cycle-play {display:inline-flex;gap:.6em;align-items:center;border:1px solid #55819e;background:#0d2a42;color:white;min-height:36px;padding:4px 13px;border-radius:40px;font-size:12px;font-weight:700}
-.cycle-play[hidden] {display:none}
+.cycle-actions {display:flex;align-items:center;justify-content:center;gap:8px}
+.cycle-play,.cycle-motion {display:inline-flex;gap:.6em;align-items:center;border:1px solid #55819e;background:#0d2a42;color:white;min-height:36px;padding:4px 13px;border-radius:40px;font-size:12px;font-weight:700}
+.cycle-motion {background:transparent;border-color:transparent;color:#b5dbf0;padding-inline:7px}
+.cycle-play[hidden],.cycle-motion[hidden] {display:none}
 .cycle-panels {grid-area:2/1;align-self:end;min-width:0;margin:18px 0 clamp(24px,3vw,47px) clamp(25px,3.1vw,48px);border-top:1px solid #5586a3}
 .cycle-detail {padding-top:16px;color:#e1eef7}
 .cycle-detail-name {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;color:white}
@@ -56,13 +85,25 @@
 .cycle-link {display:inline-flex;align-items:center;gap:9px;min-height:40px;color:#fff;font-weight:700;text-underline-offset:4px;font-size:14px}
 .cycle-verb [data-cycle],.cycle-detail {display:none}
 #cycle-gate:checked~* [data-cycle="gate"],#cycle-site:checked~* [data-cycle="site"],#cycle-lp:checked~* [data-cycle="lp"],#cycle-base:checked~* [data-cycle="base"] {display:block}
-@media (hover:hover){.cycle-point:hover,.cycle-play:hover {background:#204663}.cycle-index:hover,.cycle-link:hover {color:#99e2ff}}
+@media (hover:hover){.cycle-point:hover,.cycle-play:hover,.cycle-motion:hover {background:#204663}.cycle-index:hover,.cycle-link:hover {color:#99e2ff}}
 @media (prefers-reduced-motion:no-preference) {
   .cycle-beacon {transition:transform .85s cubic-bezier(.25,.8,.32,1)}
   .cycle-detail,.cycle-verb [data-cycle]{animation:cycle-show .29s ease-out both}
   @keyframes cycle-show {from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
-  .cycle-control.is-playing .cycle-orbit {animation:cycle-turn 12s linear infinite}
+  .cycle-control[data-motion] .cycle-ribbon {animation:ribbon-tilt 7.2s ease-in-out infinite}
+  .cycle-control[data-motion] .cycle-ribbon img {animation:cycle-turn 14s linear infinite}
+  .cycle-control[data-motion] .cycle-current {animation:cycle-turn 4.8s linear infinite}
+  .cycle-control[data-motion] .cycle-confirm {animation:confirm-date 3.2s ease-in-out infinite}
+  .cycle-control[data-motion] .cycle-masthead {animation:reveal-page 3.8s ease-in-out infinite;transform-origin:left}
+  .cycle-control[data-motion] .cycle-pointer {animation:choose-offer 3s ease-in-out infinite}
+  .cycle-control[data-motion] .cycle-deal {animation:advance-deal 4s ease-in-out infinite}
+  .cycle-control[data-motion="paused"] :is(.cycle-ribbon,.cycle-ribbon img,.cycle-current,.cycle-confirm,.cycle-masthead,.cycle-pointer,.cycle-deal) {animation-play-state:paused}
   @keyframes cycle-turn {to{transform:rotate(360deg)}}
+  @keyframes ribbon-tilt {0%,100%{transform:perspective(820px) rotateX(11deg) rotateY(-9deg)}50%{transform:perspective(820px) rotateX(-6deg) rotateY(11deg)}}
+  @keyframes confirm-date {0%,55%,100%{transform:none}70%{transform:translateY(-.36em) scale(1.13)}83%{transform:translateY(.03em) scale(.98)}}
+  @keyframes reveal-page {0%,76%,100%{transform:scaleX(1)}30%{transform:scaleX(.4)}}
+  @keyframes choose-offer {0%,78%,100%{transform:translate(.35em,.12em)}45%,60%{transform:translate(-.58em,-.23em) scale(.9)}}
+  @keyframes advance-deal {0%,12%,100%{transform:translateX(0)}38%,47%{transform:translateX(1.46em)}73%,84%{transform:translateX(2.95em)}}
 }
 @media (max-width:900px) and (min-width:721px) {
   .cycle-control {grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
@@ -84,4 +125,4 @@
   .cycle-point {font-size:clamp(11px,3.4cqi,16px)}
   .cycle-index {font-size:13px;margin-top:2px}
 }
-@media (prefers-reduced-motion:reduce){.cycle-point{transition:none}}
+@media (prefers-reduced-motion:reduce){.cycle-point{transition:none}.cycle-motion{display:none}}

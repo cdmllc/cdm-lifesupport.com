@@ -26,6 +26,8 @@
 .booking{margin:16px 0 8px;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:#fff}
 .booking iframe{display:block;width:100%;height:680px;border:0}
 .done .hint{font-size:13px}
+.partner{margin-top:12px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:#fff;font-size:13.5px;line-height:1.75}
+.partner b{color:var(--accent)}
 .fhint{margin:-2px 0 8px;font-size:12.5px;color:var(--accent);line-height:1.6}
 .snote{margin:-4px 0 14px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:500;line-height:1.7}
 </style>
@@ -50,6 +52,7 @@
     <span class="kind">新卒の方</span>
     <h1>お仕事の希望条件アンケート</h1>
     <p>就職先のご希望をお聞かせください。5分ほどで入力できます。いただいた内容をもとに、合う求人をお探ししてご連絡します。分からない項目は空欄のままで大丈夫です。</p>
+    <p class="partner"><b>多数の人材紹介会社と連携しています</b><br>各社の求人をまとめてご案内し、気になった求人を扱う人材紹介会社へおつなぎします。窓口は当社ひとつなので、何社にも登録する手間はかかりません。</p>
     <p class="switch">中途（社会人）の方は<a href="chuto.html">こちら</a></p>
   </div>
 
@@ -60,7 +63,7 @@
     <section class="card">
       <div class="grid">
         <div class="f full">
-          <label class="agree"><input type="checkbox" id="consent" name="consent" required><span>入力した情報を、求人のご紹介とご連絡のために合同会社CDMが利用することに同意します（<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）</span></label>
+          <label class="agree"><input type="checkbox" id="consent" name="consent" required><span>入力した情報を、求人のご案内とご連絡のために合同会社CDMが利用すること、およびお選びいただいた求人を扱う提携の人材紹介会社へ提供することに同意します（<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）</span></label>
           <p class="err">同意をお願いします</p></div>
       </div>
     </section>
@@ -81,6 +84,6 @@
 
 <footer class="foot"><div class="in"><span>合同会社CDM 人材事業部</span><a href="/privacy.html">プライバシーポリシー</a></div></footer>
 <div class="toast" id="toast"></div>
-<script src="jinzai.js?v=20261205b"></script>
+<script src="jinzai.js?v=20261205c"></script>
 </body>
 </html>

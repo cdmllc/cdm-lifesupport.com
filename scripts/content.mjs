@@ -42,7 +42,7 @@ const serviceDetail = (title, tasks, prep, scenes) => section('こんなお悩�
 
 export const pages = {
 ...fieldPages,
-'index.html':page("合同会社CDM","仕組みと現場で営業を支援する、合同会社CDMの公式サイト。システム、営業代行、催事・量販店での販促支援を行っています。事業内容、支援事例、会社情報、相談窓口をご紹介します。",companyHero()+homeNews()+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)),null,{noCta:true}),
+'index.html':page("合同会社CDM","仕組みと現場で営業を支援する、合同会社CDMの公式サイト。システム、営業代行、催事・量販店での販促支援をご紹介します。アポ獲得代行「CDM GATE」とLP制作「CDM FRONT」の支援内容・料金もご覧いただけます。",companyHero()+homeNews()+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)),null,{noCta:true}),
 
 'about.html':page('CDMについて','システム・営業代行・販促支援。事業の成果に直結する現場を、実行と改善で支えるパートナーです。',
 section('成果が生まれる「現場」をつくる。',`<div class="prose">${paras(['どれだけ優れた商品やサービスでも、届ける仕組みがなければ顧客には届きません。','CDMは、業務管理・営業活動・販売現場という、事業の成果に直結する領域を支援しています。','情報が整理され、担当者が次の営業活動に移れる。','その一つひとつを改善し、企業が継続的に成果を生み出せる状態をつくることが、私たちの仕事です。'])}</div>`)+

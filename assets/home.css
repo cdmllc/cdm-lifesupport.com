@@ -94,7 +94,7 @@
 @media(prefers-reduced-motion:reduce){
   .story-tools button,.consult-primary{transition:none}
 }
-/* 会社トップの主役は、現場の街並みと切り替わる特集見出し。 */
+/* 会社トップの事業・サービス紹介。 */
 .series-hero.corporate-hero {padding:var(--header) 0 0;background:#fff}
 .company-show {--scene-height:clamp(452px,36.8vw,620px);position:relative;display:flex;flex-direction:column}
 .mast-title {position:absolute;z-index:2;top:calc(var(--scene-height) * .115);left:0;right:0;color:white;pointer-events:none}
@@ -122,15 +122,15 @@
 .scene-action {pointer-events:auto;display:inline-flex;align-items:center;gap:25px;min-height:44px;border-bottom:1px solid #93d4ff;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .scene-action span {font:500 20px system-ui;transition:transform .2s}.scene-action:hover span {transform:translateX(4px)}
 .corporate-hero .series-play {top:unset;right:clamp(12px,2.4vw,40px);bottom:clamp(12px,2vw,32px);border:1px solid #ffffffba;background:#0a3958dc;color:#fff;z-index:2}
-.corporate-hero .series-track {width:min(100% - 10vw,1240px);align-self:center;display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #cad9e3}
-.corporate-hero .series-tab {position:relative;align-items:center;gap:clamp(10px,1.3vw,20px);padding:clamp(13px,1.35vw,22px) clamp(8px,1.5vw,24px);border:0;color:#213b52;min-width:0}
+.corporate-hero .series-track {width:min(100% - 10vw,1240px);align-self:center;display:grid;gap:0;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #cad9e3}
+.corporate-hero .series-tab {position:relative;align-items:center;gap:clamp(7px,.8vw,13px);padding:clamp(11px,1.2vw,18px) clamp(6px,1vw,16px);border:0;color:#213b52;min-width:0}
 .corporate-hero .series-tab::before {content:none}
 .corporate-hero .series-tab::after {content:"";position:absolute;inset:auto 0 -1px;height:4px;background:#006cc0;transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .corporate-hero .series-tab[aria-selected=true]::after,.corporate-hero .series-tab:first-child:not([aria-selected])::after {transform:scaleX(1)}
 .corporate-hero .series-tab+.series-tab {border-left:1px solid #d5e1e9}
-.corporate-hero .series-tab strong {display:block;font-size:clamp(16px,1.6vw,24px);line-height:1.4;letter-spacing:.01em}
+.corporate-hero .series-tab strong {display:block;font-size:clamp(15px,1.3vw,21px);line-height:1.4;letter-spacing:.01em}
 .corporate-hero .series-tab small {display:block;font-size:clamp(11px,.92vw,14px);line-height:1.5;color:#43586a}
-.scene-thumb {display:block;width:clamp(50px,5.6vw,88px);aspect-ratio:1.55;overflow:hidden}
+.scene-thumb {display:block;flex:none;width:clamp(36px,3.9vw,62px);aspect-ratio:1.55;overflow:hidden}
 .scene-thumb img {width:100%;height:100%;display:block;object-fit:cover}
 .home-entrances .wrap {display:flex;justify-content:flex-end;gap:clamp(16px,3vw,45px);padding-block:9px}
 .home-entrances a,.home-news a {display:inline-flex;align-items:center;line-height:1.5;min-height:42px;color:#234257;text-decoration:none;font-size:14px;font-weight:700;gap:9px}
@@ -147,7 +147,8 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
   .scene-blade {clip-path:polygon(0 0,57% 0,46% 100%,0 100%)}
   .scene-copy {width:45%}
   .mast-title h1 {font-size:clamp(41px,5.5vw,50px)}
-  .scene-thumb {width:45px}
+  .scene-thumb {display:none}
+  .corporate-hero .series-tab {justify-content:center}
 }
 @media(max-width:650px){
   .company-show {--scene-height:clamp(496px,118vw,590px)}
@@ -167,7 +168,7 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
   .corporate-hero .series-track {width:100%;padding:0 8px}
   .corporate-hero .series-tab {min-height:60px;padding:7px 3px;justify-content:center;gap:0}
   .corporate-hero .series-tab strong {font-size:clamp(13px,3.45vw,18px)}
-  .corporate-hero .series-tab small {font-size:10px}
+  .corporate-hero .series-tab small {font-size:clamp(8px,2.2vw,11px);white-space:nowrap;letter-spacing:0}
   .scene-thumb {display:none}
   .home-entrances .wrap {justify-content:space-between;gap:4px;padding-block:2px}
   .home-entrances a {font-size:clamp(11px,3.1vw,14px);gap:3px}
@@ -178,8 +179,11 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
 }
 @media(prefers-reduced-motion:no-preference){
   .corporate-hero .is-entering .scene-copy {animation:scene-reveal .53s cubic-bezier(.16,1,.3,1) both}
-  .corporate-hero .is-entering .panorama img {animation:scene-camera 7.3s cubic-bezier(.16,.65,.36,1) both;animation-play-state:paused}
+  .corporate-hero .is-entering:not(:where(#stage-operations,#stage-lp)) .panorama img {animation:scene-camera 7.3s cubic-bezier(.16,.65,.36,1) both;animation-play-state:paused}
   .corporate-hero[data-playing] .is-entering .panorama img {animation-play-state:running}
+}
+@media(prefers-reduced-motion:reduce){
+  .corporate-hero .series-tab::after,.scene-action span {transition:none}
 }
 @keyframes scene-reveal {from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes scene-camera {from{transform:scale(1.065) translateX(-.65%)}to{transform:scale(1.005)}}

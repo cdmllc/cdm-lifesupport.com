@@ -86,7 +86,16 @@ assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
 assert(home.includes('id="cdm-base"') && home.includes('class="series-hero corporate-hero"'),'corporate home links to the product catalog');
 assert(home.includes('<h1 id="series-heading"><span>仕組みと現場で</span><span>営業を支援する</span></h1>'), '指定の会社コピー');
-assert.deepEqual([...home.matchAll(/data-series-select="([^"]+)"/g)].map(m=>m[1]), ['operations','sales','promotion'], '会社の事業順');
+assert.deepEqual([...home.matchAll(/data-series-select="([^"]+)"/g)].map(m=>m[1]), ['operations','sales','promotion','gate','lp'], 'トップは3事業、アポ獲得、LP制作の順');
+for (const [key, artwork, destination] of [
+  ['operations','crm','business-systems.html'], ['sales','meeting','sales.html'],
+  ['promotion','retail','promotion.html'], ['gate','appointment','gate'], ['lp','landing','lp.html']
+]) {
+  const start = home.indexOf(`id="stage-${key}"`);
+  const panel = home.slice(start, home.indexOf('class="scene-action"', start) + 180);
+  for (const size of ['small','wide']) assert(panel.includes(`hero-${artwork}-${size}.webp`), key + ' の写真・画面');
+  assert(/<img[^>]+alt="[^"]+"/.test(panel) && panel.includes(`href="${destination}"`), key + ' の画像説明とリンク');
+}
 assert(!home.match(/(?:神奈川県|平塚市)を拠点/), 'トップの代表紹介に拠点の前置きを入れない');
 assert(!documents.get('message.html').match(/(?:神奈川県|平塚市)を拠点/), '代表メッセージに拠点の前置きを入れない');
 const directory = documents.get('fieldwork.html');
@@ -98,7 +107,7 @@ for (const guide of guides) {
 }
 const catalog = documents.get('products.html');
 for (const id of ['series-guide','guide-gate','guide-front','guide-base']) assert(ids.get('products.html').has(id), `catalog: ${id} reachable`);
-assert(catalog.includes('class="series-hero catalog-hero"') && !home.includes('id="stage-gate"'),'product introduction has its own entry');
+assert(catalog.includes('class="series-hero catalog-hero"') && !home.includes('class="series-hero catalog-hero"'),'product introduction has its own entry');
 assert(documents.get('contact.html').includes('このフォームから直接送信はされません'),'form explains mail workflow');
 assert(documents.get('contact.html').includes('営業・勧誘・売り込みを目的としたお問い合わせはご遠慮ください。返信いたしません。'),'contact page declines sales pitches');
 for(const [file,html] of documents) assert(html.includes('class="menu-toggle"') && html.includes('aria-label="メインナビゲーション"'),`${file}: hamburger menu`);

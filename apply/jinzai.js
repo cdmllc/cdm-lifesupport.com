@@ -20,6 +20,14 @@ const INDUSTRY = ['IT・通信','メーカー','商社','金融・保険','不�
 const JOB = ['営業','事務・管理部門','企画・マーケティング','ITエンジニア','技術・研究開発','販売・接客','施工管理・建築','製造・工場','医療・介護','コンサルタント','クリエイティブ','こだわらない'];
 const PRIORITY = ['給与・年収','休日・休暇','残業の少なさ','勤務地','リモート・在宅','成長・スキル','安定性','社風・人間関係','福利厚生','仕事内容','会社の知名度'];
 const CONTACT = ['LINE','電話','メール'];
+const AREA = ['東京23区','東京都（23区外）','神奈川県','埼玉県','千葉県','茨城県・栃木県・群馬県','北海道・東北','甲信越・北陸','東海（愛知・静岡など）','関西（大阪・京都・兵庫など）','中国・四国','九州・沖縄','全国どこでも'];
+const WIDE = '広く選ぶほど、ご紹介できる求人が増えます。「ここでも通える」というエリアも選んでください。';
+const COMMUTE = ['30分以内','45分以内','1時間以内','1時間半以内','こだわらない'];
+const CAR = ['あり（MT）','あり（AT限定）','なし','取得予定'];
+const HOLIDAY = ['土日祝休み','週休2日（曜日は問わない）','シフト制でもよい','こだわらない'];
+const OVERTIME = ['ほぼなし（月10時間以内）','月20時間以内','月30時間以内','こだわらない'];
+const REMOTE = ['フルリモート希望','一部リモート希望','出社でもよい','こだわらない'];
+const SECTION_NOTE = '条件は広めに選ぶほど、ご紹介できる求人の選択肢が増えます。迷ったら「こだわらない」を選んでください。';
 const PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県','海外'];
 
 const FORMS = {
@@ -39,16 +47,23 @@ const FORMS = {
         { type:'text', name:'faculty', label:'学部・学科', ph:'例）経済学部 経済学科' },
         { type:'radio', name:'bunri', label:'文系・理系', opts:['文系','理系','その他'] },
         { type:'select', name:'gradYear', label:'卒業予定', opts:['2027年3月','2027年9月','2028年3月','2029年3月以降','既卒（卒業済み）','その他'] },
-        { type:'text', name:'license', label:'資格・語学', full:true, ph:'例）普通自動車免許、TOEIC 700点' },
+        { type:'radio', name:'car', label:'普通自動車免許', opts:CAR },
+        { type:'radio', name:'hasLicense', label:'資格（免許以外）', opts:['あり','なし'] },
+        { type:'text', name:'license', label:'持っている資格・語学', full:true, ph:'例）TOEIC 700点、日商簿記2級、MOS' },
       ]},
-      { title: 'ご希望の条件', fields: [
+      { title: 'ご希望の条件', note: SECTION_NOTE, fields: [
         { type:'checks', name:'industry', label:'希望の業界', opts:INDUSTRY, full:true },
         { type:'checks', name:'job', label:'希望の職種', opts:JOB, full:true },
         { type:'checks', name:'ngJob', label:'やりたくない職種（NG）', opts:JOB.filter(x=>x!=='こだわらない'), full:true },
         { type:'number', name:'salary', label:'希望の初任給（月給）', unit:'万円以上', ph:'例）23', min:10, max:100, step:0.5 },
         { type:'select', name:'size', label:'会社の規模', opts:['大手企業','中堅・中小企業','ベンチャー・スタートアップ','こだわらない'] },
-        { type:'text', name:'area', label:'希望の勤務地', ph:'例）東京23区、首都圏ならどこでも' },
+        { type:'checks', name:'areaList', label:'希望の勤務地（エリア）', opts:AREA, full:true, hint:WIDE },
+        { type:'select', name:'commute', label:'通勤時間（片道）', opts:COMMUTE, hint:'長めに許容できるほど、選べる会社が増えます' },
+        { type:'text', name:'area', label:'勤務地の補足', ph:'例）○○駅から1時間以内' },
         { type:'radio', name:'transfer', label:'転勤', opts:['転勤OK','転勤NG','どちらでも'] },
+        { type:'select', name:'holiday', label:'休日', opts:HOLIDAY },
+        { type:'select', name:'overtime', label:'残業', opts:OVERTIME },
+        { type:'select', name:'remote', label:'リモートワーク', opts:REMOTE },
         { type:'checks', name:'priority', label:'会社選びで大事にしたいこと（3つまで）', opts:PRIORITY, max:3, full:true },
       ]},
       { title: '就職活動の状況', fields: [
@@ -85,21 +100,26 @@ const FORMS = {
         { type:'select', name:'curType', label:'雇用形態', opts:['正社員','契約社員','派遣社員','アルバイト・パート','業務委託・フリーランス','その他'] },
         { type:'number', name:'curSalary', label:'今の年収', unit:'万円', ph:'例）420', min:0, max:5000, step:10 },
         { type:'number', name:'changes', label:'これまでの転職回数', unit:'回', min:0, max:30, step:1 },
-        { type:'text', name:'license', label:'資格・スキル', full:true, ph:'例）宅建、普通自動車免許、Excel（関数・ピボット）' },
+        { type:'radio', name:'car', label:'普通自動車免許', opts:CAR },
+        { type:'radio', name:'hasLicense', label:'資格（免許以外）', opts:['あり','なし'] },
+        { type:'text', name:'license', label:'持っている資格・スキル', full:true, ph:'例）宅建、日商簿記2級、Excel（関数・ピボット）' },
         { type:'textarea', name:'career', label:'これまでの仕事内容（かんたんに）', full:true, ph:'例）法人営業5年。新規開拓が中心で、年間目標を3年連続達成' },
       ]},
-      { title: 'ご希望の条件', fields: [
+      { title: 'ご希望の条件', note: SECTION_NOTE, fields: [
         { type:'checks', name:'industry', label:'希望の業界', opts:INDUSTRY, full:true },
         { type:'checks', name:'job', label:'希望の職種', opts:JOB, full:true },
         { type:'checks', name:'ngJob', label:'やりたくない職種（NG）', opts:JOB.filter(x=>x!=='こだわらない'), full:true },
+        { type:'radio', name:'newField', label:'未経験の仕事', opts:['未経験でも挑戦したい','経験を活かしたい','どちらでも'] },
         { type:'number', name:'salary', label:'希望の年収（最低ライン）', unit:'万円以上', ph:'例）450', min:0, max:5000, step:10 },
         { type:'number', name:'salaryIdeal', label:'希望の年収（理想）', unit:'万円', ph:'例）550', min:0, max:5000, step:10 },
         { type:'select', name:'type', label:'希望の雇用形態', opts:['正社員','契約社員','派遣社員','業務委託','こだわらない'] },
-        { type:'text', name:'area', label:'希望の勤務地', ph:'例）東京23区、自宅から1時間以内' },
+        { type:'checks', name:'areaList', label:'希望の勤務地（エリア）', opts:AREA, full:true, hint:WIDE },
+        { type:'select', name:'commute', label:'通勤時間（片道）', opts:COMMUTE, hint:'長めに許容できるほど、選べる会社が増えます' },
+        { type:'text', name:'area', label:'勤務地の補足', ph:'例）○○駅から1時間以内' },
         { type:'radio', name:'transfer', label:'転勤', opts:['転勤OK','転勤NG','どちらでも'] },
-        { type:'select', name:'remote', label:'リモートワーク', opts:['フルリモート希望','一部リモート希望','出社でもよい','こだわらない'] },
-        { type:'select', name:'holiday', label:'休日', opts:['土日祝休み','週休2日（曜日は問わない）','シフト制でもよい','こだわらない'] },
-        { type:'select', name:'overtime', label:'残業', opts:['ほぼなし（月10時間以内）','月20時間以内','月30時間以内','こだわらない'] },
+        { type:'select', name:'remote', label:'リモートワーク', opts:REMOTE },
+        { type:'select', name:'holiday', label:'休日', opts:HOLIDAY },
+        { type:'select', name:'overtime', label:'残業', opts:OVERTIME },
         { type:'checks', name:'priority', label:'会社選びで大事にしたいこと（3つまで）', opts:PRIORITY, max:3, full:true },
         { type:'select', name:'start', label:'入社したい時期', opts:['すぐにでも','1ヶ月以内','3ヶ月以内','半年以内','良いところがあれば'] },
         { type:'textarea', name:'reason', label:'転職を考えた理由', full:true, ph:'例）評価が年功序列で、成果が年収に反映されないため' },
@@ -121,16 +141,17 @@ const openedAt = Date.now();
 const $ = s => document.querySelector(s);
 const form = $('#form');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hint = f => f.hint ? `<p class="fhint">${esc(f.hint)}</p>` : '';
 const tag = f => f.req ? '<span class="req">必須</span>' : `<span class="opt">任意${f.type==='checks'?'・複数可':''}</span>`;
 
 function fieldHtml(f){
   const id = 'f_' + f.name, ph = f.ph ? ` placeholder="${esc(f.ph)}"` : '';
   const cls = `f${f.full || f.type==='checks' || f.type==='textarea' ? ' full' : ''}`;
   switch (f.type) {
-    case 'select': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label><select id="${id}" name="${f.name}"><option value="">選ばない</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
+    case 'select': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label>${hint(f)}<select id="${id}" name="${f.name}"><option value="">選ばない</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
     case 'radio': case 'checks': {
       const t = f.type==='radio' ? 'radio' : 'checkbox';
-      return `<div class="${cls}"><span class="lbl">${esc(f.label)}${tag(f)}</span><div class="choices sm" data-max="${f.max||''}">${f.opts.map(o=>`<label><input type="${t}" name="${f.name}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
+      return `<div class="${cls}"><span class="lbl">${esc(f.label)}${tag(f)}</span>${hint(f)}<div class="choices sm" data-max="${f.max||''}">${f.opts.map(o=>`<label><input type="${t}" name="${f.name}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
     }
     case 'textarea': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label><textarea id="${id}" name="${f.name}" maxlength="600"${ph}></textarea></div>`;
     case 'number': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label><div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="${id}" name="${f.name}" inputmode="decimal" min="${f.min??''}" max="${f.max??''}" step="${f.step??1}"${ph}><span>${esc(f.unit||'')}</span></div><p class="err">数字で入力してください</p></div>`;
@@ -141,7 +162,7 @@ function fieldHtml(f){
   }
 }
 
-form.insertAdjacentHTML('afterbegin', F.sections.map((s,i)=>`<section class="card"><h2><span class="no">${i+1}</span>${esc(s.title)}</h2><div class="grid">${s.fields.map(fieldHtml).join('')}</div></section>`).join(''));
+form.insertAdjacentHTML('afterbegin', F.sections.map((s,i)=>`<section class="card"><h2><span class="no">${i+1}</span>${esc(s.title)}</h2>${s.note?`<p class="snote">${esc(s.note)}</p>`:''}<div class="grid">${s.fields.map(fieldHtml).join('')}</div></section>`).join(''));
 
 const val = n => { const el = form.elements[n]; if (!el) return ''; if (el instanceof RadioNodeList) return (el.value || '').trim(); return (el.value || '').trim(); };
 const checked = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);

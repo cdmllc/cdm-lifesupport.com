@@ -20,6 +20,7 @@ const INDUSTRY = ['IT・通信','メーカー','商社','金融・保険','不�
 const JOB = ['営業','事務・管理部門','企画・マーケティング','ITエンジニア','技術・研究開発','販売・接客','施工管理・建築','製造・工場','医療・介護','コンサルタント','クリエイティブ','こだわらない'];
 const PRIORITY = ['給与・年収','休日・休暇','残業の少なさ','勤務地','リモート・在宅','成長・スキル','安定性','社風・人間関係','福利厚生','仕事内容','会社の知名度'];
 const CONTACT = ['LINE','電話','メール'];
+const STAFF = ['分からない','岩男大輝','入江悠斗','岩男光希','後藤颯汰'];
 const AREA = ['東京23区','東京都（23区外）','神奈川県','埼玉県','千葉県','茨城県・栃木県・群馬県','北海道・東北','甲信越・北陸','東海（愛知・静岡など）','関西（大阪・京都・兵庫など）','中国・四国','九州・沖縄','全国どこでも'];
 const WIDE = '広く選ぶほど、ご案内できる求人が増えます。「ここでも通える」というエリアも選んでください。';
 const COMMUTE = ['30分以内','45分以内','1時間以内','1時間半以内','こだわらない'];
@@ -74,6 +75,7 @@ const FORMS = {
         { type:'textarea', name:'worry', label:'就職活動で困っていること・相談したいこと', full:true },
       ]},
       { title: 'その他', fields: [
+        { type:'radio', name:'staff', label:'担当者', req:true, opts:STAFF, full:true, hint:'CDMの担当者を選んでください。分からなければ「分からない」' },
         { type:'text', name:'referrer', label:'ご紹介者', full:true, ph:'ご紹介でお越しの方は、紹介者のお名前' },
         { type:'textarea', name:'note', label:'そのほか', full:true },
       ]},
@@ -126,6 +128,7 @@ const FORMS = {
         { type:'textarea', name:'ng', label:'これだけは避けたいこと', full:true, ph:'例）飛び込み営業、夜勤' },
       ]},
       { title: 'その他', fields: [
+        { type:'radio', name:'staff', label:'担当者', req:true, opts:STAFF, full:true, hint:'CDMの担当者を選んでください。分からなければ「分からない」' },
         { type:'text', name:'referrer', label:'ご紹介者', full:true, ph:'ご紹介でお越しの方は、紹介者のお名前' },
         { type:'textarea', name:'note', label:'そのほか', full:true },
       ]},
@@ -151,7 +154,7 @@ function fieldHtml(f){
     case 'select': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label>${hint(f)}<select id="${id}" name="${f.name}"><option value="">選ばない</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`;
     case 'radio': case 'checks': {
       const t = f.type==='radio' ? 'radio' : 'checkbox';
-      return `<div class="${cls}"><span class="lbl">${esc(f.label)}${tag(f)}</span>${hint(f)}<div class="choices sm" data-max="${f.max||''}">${f.opts.map(o=>`<label><input type="${t}" name="${f.name}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
+      return `<div class="${cls}"><span class="lbl">${esc(f.label)}${tag(f)}</span>${hint(f)}<div class="choices sm" data-max="${f.max||''}">${f.opts.map(o=>`<label><input type="${t}" name="${f.name}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>${f.req?`<p class="err">${esc(f.label)}を選んでください</p>`:''}</div>`;
     }
     case 'textarea': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label><textarea id="${id}" name="${f.name}" maxlength="600"${ph}></textarea></div>`;
     case 'number': return `<div class="${cls}"><label for="${id}">${esc(f.label)}${tag(f)}</label><div class="row2" style="grid-template-columns:1fr auto;align-items:center"><input type="number" id="${id}" name="${f.name}" inputmode="decimal" min="${f.min??''}" max="${f.max??''}" step="${f.step??1}"${ph}><span>${esc(f.unit||'')}</span></div><p class="err">数字で入力してください</p></div>`;
@@ -184,7 +187,7 @@ form.addEventListener('input', save); form.addEventListener('change', save);
 function validate(){
   let first=null;
   form.querySelectorAll('.f').forEach(f=>f.classList.remove('invalid'));
-  const bad = el => { el.closest('.f').classList.add('invalid'); first=first||el; };
+  const bad = el => { if (el instanceof RadioNodeList) el = el[0]; el.closest('.f').classList.add('invalid'); first=first||el; };
   F.sections.flatMap(s=>s.fields).filter(f=>f.req).forEach(f=>{ if(!val(f.name)) bad(form.elements[f.name]); });
   if (val('tel') && !/^[0-9０-９+＋()（）\-－ー‐\s]{10,20}$/.test(val('tel'))) bad(form.elements.tel);
   if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) bad(form.elements.email);

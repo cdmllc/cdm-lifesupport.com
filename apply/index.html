@@ -119,10 +119,15 @@
         <h2><span class="no">STEP 2</span><span id="personHeading">申込者（ご本人）</span></h2>
         <p class="desc">ご契約者となる方の情報を、本人確認書類と同じ内容でご入力ください。</p>
         <div class="grid">
-          <div class="f"><label for="name">氏名<span class="req">必須</span></label>
-            <input type="text" id="name" name="name" required autocomplete="name" placeholder="例）山田 太郎"><p class="err">氏名を入力してください</p></div>
-          <div class="f"><label for="kana">フリガナ<span class="req">必須</span></label>
-            <input type="text" id="kana" name="kana" required data-type="kana" placeholder="例）ヤマダ タロウ"><p class="err">カタカナで入力してください</p></div>
+          <div class="f"><label for="lastName">姓<span class="req">必須</span></label>
+            <input type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="例）山田"><p class="err">姓を入力してください</p></div>
+          <div class="f"><label for="firstName">名<span class="req">必須</span></label>
+            <input type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="例）太郎"><p class="err">名を入力してください</p></div>
+          <div class="f"><label for="lastKana">セイ（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="lastKana" name="lastKana" required data-type="kana" placeholder="例）ヤマダ"><p class="err">カタカナで入力してください</p></div>
+          <div class="f"><label for="firstKana">メイ（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="firstKana" name="firstKana" required data-type="kana" placeholder="例）タロウ"><p class="err">カタカナで入力してください</p></div>
+          <input type="hidden" id="name" name="name"><input type="hidden" id="kana" name="kana">
           <div class="f"><label for="birth">生年月日<span class="req">必須</span></label>
             <input type="date" id="birth" name="birth" required autocomplete="bday" max="2100-12-31"><p class="err">生年月日を入力してください</p></div>
           <div class="f"><span class="lbl">性別<span class="req">必須</span></span>
@@ -149,11 +154,18 @@
           <div class="f"><label for="householdSize">現在の世帯人数<span class="opt">任意</span></label>
             <input type="number" id="householdSize" name="householdSize" min="1" inputmode="numeric" placeholder="例）2"></div>
           <div class="f"><label for="zip">現住所 郵便番号<span class="req">必須</span></label>
-            <div class="zip"><input type="text" id="zip" name="zip" required inputmode="numeric" autocomplete="postal-code" placeholder="1234567"><button type="button" class="btn-sm" data-zip="zip" data-to="address">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
-          <div class="f full"><label for="address">現住所<span class="req">必須</span></label>
-            <input type="text" id="address" name="address" required autocomplete="street-address" placeholder="都道府県から建物名・部屋番号まで"><p class="err">現住所を入力してください</p></div>
+            <div class="zip"><input type="text" id="zip" name="zip" required inputmode="numeric" autocomplete="postal-code" placeholder="1234567"><button type="button" class="btn-sm" data-zip="zip" data-addr="">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f"><label for="pref">都道府県<span class="req">必須</span></label>
+            <input type="text" id="pref" name="pref" required autocomplete="address-level1" placeholder="例）東京都"><p class="err">都道府県を入力してください</p></div>
+          <div class="f"><label for="city">市区町村<span class="req">必須</span></label>
+            <input type="text" id="city" name="city" required autocomplete="address-level2" placeholder="例）新宿区"><p class="err">市区町村を入力してください</p></div>
+          <div class="f"><label for="town">町名・丁目・番地<span class="req">必須</span></label>
+            <input type="text" id="town" name="town" required autocomplete="address-line1" placeholder="例）高田馬場1-6-4"><p class="err">町名・番地を入力してください</p></div>
+          <div class="f full"><label for="building">建物名・部屋番号<span class="opt">任意</span></label>
+            <input type="text" id="building" name="building" autocomplete="address-line2" placeholder="例）〇〇マンション 205号室"><p class="hint">建物名と部屋番号まで忘れずにご入力ください（一戸建ての方は空欄）</p></div>
+          <input type="hidden" id="address" name="address">
           <div class="f"><label for="residence">現在のお住まい<span class="req">必須</span></label>
-            <select id="residence" name="residence" required><option value="">選んでください</option><option>賃貸</option><option>持ち家（本人所有）</option><option>家族所有</option><option>社宅・寮</option><option>その他</option></select><p class="err">選んでください</p></div>
+            <select id="residence" name="residence" required><option value="">選んでください</option><option>賃貸マンション</option><option>賃貸アパート</option><option>賃貸一軒家</option><option>公営・公団</option><option>持ち家（本人所有）</option><option>持ち家（家族所有）</option><option>社宅</option><option>寮</option><option>下宿</option><option>その他</option></select><p class="err">選んでください</p></div>
           <div class="f"><label for="years">居住年数<span class="req">必須</span></label>
             <input type="text" id="years" name="years" required placeholder="例）3年2か月"><p class="err">居住年数を入力してください</p></div>
           <div class="f" data-rent hidden><label for="currentRent">現在の家賃（管理費込み）<span class="req">必須</span></label>
@@ -176,8 +188,17 @@
             <input type="text" id="company" name="company" required><p class="hint" data-haken hidden>派遣社員の方は、ここに派遣元（派遣会社）をご入力ください</p><p class="err">勤務先を入力してください</p></div>
           <div class="f" data-work><label for="companyKana">勤務先（フリガナ）<span class="req">必須</span></label>
             <input type="text" id="companyKana" name="companyKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
-          <div class="f full" data-work><label for="companyAddr">勤務先 所在地<span class="req">必須</span></label>
-            <input type="text" id="companyAddr" name="companyAddr" required><p class="err">所在地を入力してください</p></div>
+          <div class="f" data-work><label for="companyZip">勤務先 郵便番号<span class="opt">任意</span></label>
+            <div class="zip"><input type="text" id="companyZip" name="companyZip" inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="companyZip" data-addr="company">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f" data-work><label for="companyPref">都道府県<span class="req">必須</span></label>
+            <input type="text" id="companyPref" name="companyPref" required placeholder="例）東京都"><p class="err">都道府県を入力してください</p></div>
+          <div class="f" data-work><label for="companyCity">市区町村<span class="req">必須</span></label>
+            <input type="text" id="companyCity" name="companyCity" required placeholder="例）新宿区"><p class="err">市区町村を入力してください</p></div>
+          <div class="f" data-work><label for="companyTown">町名・丁目・番地<span class="req">必須</span></label>
+            <input type="text" id="companyTown" name="companyTown" required placeholder="例）高田馬場1-6-4"><p class="err">町名・番地を入力してください</p></div>
+          <div class="f full" data-work><label for="companyBuilding">建物名・部屋番号<span class="opt">任意</span></label>
+            <input type="text" id="companyBuilding" name="companyBuilding" placeholder="例）〇〇マンション 205号室"><p class="hint">建物名と部屋番号まで忘れずにご入力ください（一戸建ての方は空欄）</p></div>
+          <input type="hidden" id="companyAddr" name="companyAddr">
           <div class="f" data-work><label for="companyTel">勤務先 電話番号<span class="req">必須</span></label>
             <input type="tel" id="companyTel" name="companyTel" required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
           <div class="f" data-work><label for="industry">業種<span class="opt">任意</span></label>
@@ -233,20 +254,35 @@
         <h2><span class="no">STEP 4</span>緊急連絡先</h2>
         <p class="desc">原則として2親等以内のご親族の方をご入力ください（同居される方以外）。</p>
         <div class="grid">
-          <div class="f"><label for="ecName">氏名<span class="req">必須</span></label>
-            <input type="text" id="ecName" name="ecName" required><p class="err">氏名を入力してください</p></div>
-          <div class="f"><label for="ecKana">フリガナ<span class="req">必須</span></label>
-            <input type="text" id="ecKana" name="ecKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+          <div class="f"><label for="ecLastName">姓<span class="req">必須</span></label>
+            <input type="text" id="ecLastName" name="ecLastName" required placeholder="例）山田"><p class="err">姓を入力してください</p></div>
+          <div class="f"><label for="ecFirstName">名<span class="req">必須</span></label>
+            <input type="text" id="ecFirstName" name="ecFirstName" required placeholder="例）太郎"><p class="err">名を入力してください</p></div>
+          <div class="f"><label for="ecLastKana">セイ（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="ecLastKana" name="ecLastKana" required data-type="kana" placeholder="例）ヤマダ"><p class="err">カタカナで入力してください</p></div>
+          <div class="f"><label for="ecFirstKana">メイ（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="ecFirstKana" name="ecFirstKana" required data-type="kana" placeholder="例）タロウ"><p class="err">カタカナで入力してください</p></div>
+          <input type="hidden" id="ecName" name="ecName"><input type="hidden" id="ecKana" name="ecKana">
+          <div class="f"><span class="lbl">性別<span class="req">必須</span></span>
+            <div class="choices"><label><input type="radio" name="ecGender" value="男性" required>男性</label><label><input type="radio" name="ecGender" value="女性">女性</label></div>
+            <p class="err">選んでください</p></div>
           <div class="f"><label for="ecRelation">続柄<span class="req">必須</span></label>
             <select id="ecRelation" name="ecRelation" required><option value="">選んでください</option><option>父</option><option>母</option><option>兄弟姉妹</option><option>祖父母</option><option>子</option><option>配偶者</option><option>その他親族</option><option>その他</option></select><p class="err">選んでください</p></div>
-          <div class="f"><label for="ecBirth">生年月日<span class="opt">任意</span></label>
-            <input type="date" id="ecBirth" name="ecBirth"></div>
+          <div class="f"><label for="ecBirth">生年月日<span class="req">必須</span></label>
+            <input type="date" id="ecBirth" name="ecBirth" required max="2100-12-31"><p class="hint">保証会社の審査で必要です</p><p class="err">生年月日を入力してください</p></div>
           <div class="f"><label for="ecTel">電話番号<span class="req">必須</span></label>
             <input type="tel" id="ecTel" name="ecTel" required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
           <div class="f"><label for="ecZip">郵便番号<span class="req">必須</span></label>
-            <div class="zip"><input type="text" id="ecZip" name="ecZip" required inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="ecZip" data-to="ecAddress">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
-          <div class="f full"><label for="ecAddress">住所<span class="req">必須</span></label>
-            <input type="text" id="ecAddress" name="ecAddress" required><p class="err">住所を入力してください</p></div>
+            <div class="zip"><input type="text" id="ecZip" name="ecZip" required inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="ecZip" data-addr="ec">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f"><label for="ecPref">都道府県<span class="req">必須</span></label>
+            <input type="text" id="ecPref" name="ecPref" required placeholder="例）東京都"><p class="err">都道府県を入力してください</p></div>
+          <div class="f"><label for="ecCity">市区町村<span class="req">必須</span></label>
+            <input type="text" id="ecCity" name="ecCity" required placeholder="例）新宿区"><p class="err">市区町村を入力してください</p></div>
+          <div class="f"><label for="ecTown">町名・丁目・番地<span class="req">必須</span></label>
+            <input type="text" id="ecTown" name="ecTown" required placeholder="例）高田馬場1-6-4"><p class="err">町名・番地を入力してください</p></div>
+          <div class="f full"><label for="ecBuilding">建物名・部屋番号<span class="opt">任意</span></label>
+            <input type="text" id="ecBuilding" name="ecBuilding" placeholder="例）〇〇マンション 205号室"><p class="hint">建物名と部屋番号まで忘れずにご入力ください（一戸建ての方は空欄）</p></div>
+          <input type="hidden" id="ecAddress" name="ecAddress">
           <div class="f"><label for="ecWork">勤務先<span class="opt">任意</span></label>
             <input type="text" id="ecWork" name="ecWork"></div>
           <div class="f"><label for="ecWorkTel">勤務先 電話番号<span class="opt">任意</span></label>
@@ -260,14 +296,29 @@
         <div class="grid">
           <div class="f full"><span class="lbl">連帯保証人<span class="req">必須</span></span>
             <div class="choices"><label><input type="radio" name="guarantor" value="不要" required>不要・分からない</label><label><input type="radio" name="guarantor" value="あり">連帯保証人を立てる</label></div><p class="err">選んでください</p></div>
-          <div class="f" data-guar hidden><label for="gName">氏名<span class="req">必須</span></label><input type="text" id="gName" name="gName" required><p class="err">氏名を入力してください</p></div>
-          <div class="f" data-guar hidden><label for="gKana">フリガナ<span class="req">必須</span></label><input type="text" id="gKana" name="gKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gLastName">姓<span class="req">必須</span></label>
+            <input type="text" id="gLastName" name="gLastName" required placeholder="例）山田"><p class="err">姓を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gFirstName">名<span class="req">必須</span></label>
+            <input type="text" id="gFirstName" name="gFirstName" required placeholder="例）太郎"><p class="err">名を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gLastKana">セイ（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="gLastKana" name="gLastKana" required data-type="kana" placeholder="例）ヤマダ"><p class="err">カタカナで入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gFirstKana">メイ（フリガナ）<span class="req">必須</span></label>
+            <input type="text" id="gFirstKana" name="gFirstKana" required data-type="kana" placeholder="例）タロウ"><p class="err">カタカナで入力してください</p></div>
+          <input type="hidden" id="gName" name="gName"><input type="hidden" id="gKana" name="gKana">
           <div class="f" data-guar hidden><label for="gRelation">続柄<span class="req">必須</span></label><input type="text" id="gRelation" name="gRelation" required placeholder="例）父"><p class="err">続柄を入力してください</p></div>
           <div class="f" data-guar hidden><label for="gBirth">生年月日<span class="req">必須</span></label><input type="date" id="gBirth" name="gBirth" required><p class="err">生年月日を入力してください</p></div>
           <div class="f" data-guar hidden><label for="gTel">電話番号<span class="req">必須</span></label><input type="tel" id="gTel" name="gTel" required data-type="tel"><p class="err">電話番号を正しく入力してください</p></div>
           <div class="f" data-guar hidden><label for="gZip">郵便番号<span class="req">必須</span></label>
-            <div class="zip"><input type="text" id="gZip" name="gZip" required inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="gZip" data-to="gAddress">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
-          <div class="f full" data-guar hidden><label for="gAddress">住所<span class="req">必須</span></label><input type="text" id="gAddress" name="gAddress" required><p class="err">住所を入力してください</p></div>
+            <div class="zip"><input type="text" id="gZip" name="gZip" required inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" data-zip="gZip" data-addr="g">住所を自動入力</button></div><p class="err">郵便番号を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gPref">都道府県<span class="req">必須</span></label>
+            <input type="text" id="gPref" name="gPref" required placeholder="例）東京都"><p class="err">都道府県を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gCity">市区町村<span class="req">必須</span></label>
+            <input type="text" id="gCity" name="gCity" required placeholder="例）新宿区"><p class="err">市区町村を入力してください</p></div>
+          <div class="f" data-guar hidden><label for="gTown">町名・丁目・番地<span class="req">必須</span></label>
+            <input type="text" id="gTown" name="gTown" required placeholder="例）高田馬場1-6-4"><p class="err">町名・番地を入力してください</p></div>
+          <div class="f full" data-guar hidden><label for="gBuilding">建物名・部屋番号<span class="opt">任意</span></label>
+            <input type="text" id="gBuilding" name="gBuilding" placeholder="例）〇〇マンション 205号室"><p class="hint">建物名と部屋番号まで忘れずにご入力ください（一戸建ての方は空欄）</p></div>
+          <input type="hidden" id="gAddress" name="gAddress">
           <div class="f" data-guar hidden><label for="gResidence">お住まい<span class="req">必須</span></label>
             <select id="gResidence" name="gResidence" required><option value="">選んでください</option><option>持ち家</option><option>賃貸</option><option>家族所有</option><option>その他</option></select><p class="err">選んでください</p></div>
           <div class="f" data-guar hidden><label for="gWork">勤務先<span class="req">必須</span></label><input type="text" id="gWork" name="gWork" required placeholder="年金受給の方は「年金」"><p class="err">勤務先を入力してください</p></div>
@@ -391,8 +442,10 @@
     <p class="ptitle"><span class="pword">同居される方</span> <span class="pno"></span></p>
     <button type="button" class="btn-sm rm" style="padding:4px 10px">削除</button>
     <div class="grid">
-      <div class="f"><label>氏名<span class="req">必須</span></label><input type="text" data-c="name" required><p class="err">氏名を入力してください</p></div>
-      <div class="f"><label>フリガナ<span class="req">必須</span></label><input type="text" data-c="kana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+      <div class="f"><label>姓<span class="req">必須</span></label><input type="text" data-c="lastName" required><p class="err">姓を入力してください</p></div>
+      <div class="f"><label>名<span class="req">必須</span></label><input type="text" data-c="firstName" required><p class="err">名を入力してください</p></div>
+      <div class="f"><label>セイ（フリガナ）<span class="req">必須</span></label><input type="text" data-c="lastKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
+      <div class="f"><label>メイ（フリガナ）<span class="req">必須</span></label><input type="text" data-c="firstKana" required data-type="kana"><p class="err">カタカナで入力してください</p></div>
       <div class="f"><label>続柄<span class="req">必須</span></label><input type="text" data-c="relation" required placeholder="例）妻、子"><p class="err">続柄を入力してください</p></div>
       <div class="f"><label>生年月日<span class="req">必須</span></label><input type="date" data-c="birth" required><p class="err">生年月日を入力してください</p></div>
       <div class="f"><label>性別<span class="req">必須</span></label><select data-c="gender" required><option value="">選んでください</option><option>男性</option><option>女性</option><option>回答しない</option></select><p class="err">選んでください</p></div>
@@ -455,7 +508,7 @@ function applyConditions(){
   $$("[data-work]").forEach(el=>el.hidden = noWork);
   $$("[data-school]").forEach(el=>el.hidden = job!=="学生");
   $$("[data-foreign]").forEach(el=>el.hidden = form.nationality.value !== "日本以外");
-  $$("[data-rent]").forEach(el=>el.hidden = form.residence.value !== "賃貸");
+  $$("[data-rent]").forEach(el=>el.hidden = !/^賃貸|公営/.test(form.residence.value));
   $$("[data-car]").forEach(el=>el.hidden = !/駐車場|バイク/.test(form.parking.value));
   $$("[data-guar]").forEach(el=>el.hidden = form.guarantor.value !== "あり");
   $$("[data-newjob]").forEach(el=>el.hidden = !/内定済み/.test(form.jobChange.value));
@@ -485,7 +538,24 @@ function addCohab(data){
 function cohabWord(){ return form.occupants.value === "申込者以外が入居" ? "入居される方" : "同居される方"; }
 function renumber(){ $$("#cohabitants .person").forEach((p,i)=>{ p.querySelector(".pno").textContent = i+1; p.querySelector(".pword").textContent = cohabWord(); }); }
 $("#addCohab").onclick = () => { addCohab(); saveDraft(); };
-function getCohabs(){ return $$("#cohabitants .person").map(p=>Object.fromEntries($$("[data-c]",p).map(i=>[i.dataset.c,i.value.trim()]))); }
+function getCohabs(){ return $$("#cohabitants .person").map(p=>{ const c = Object.fromEntries($$("[data-c]",p).map(i=>[i.dataset.c,i.value.trim()])); c.name = joinName(c.lastName, c.firstName); c.kana = joinName(c.lastKana, c.firstKana); return c; }); }
+/* 姓名・住所を、まとめた欄（メール・受付一覧用）にも入れる */
+const NAME_SETS = [["lastName","firstName","name"],["lastKana","firstKana","kana"],["ecLastName","ecFirstName","ecName"],["ecLastKana","ecFirstKana","ecKana"],["gLastName","gFirstName","gName"],["gLastKana","gFirstKana","gKana"]];
+const ADDR_SETS = [["pref","city","town","building","address"],["ecPref","ecCity","ecTown","ecBuilding","ecAddress"],["gPref","gCity","gTown","gBuilding","gAddress"],["companyPref","companyCity","companyTown","companyBuilding","companyAddr"]];
+function joinName(a,b){ return [a,b].map(v=>(v||"").trim()).filter(Boolean).join(" "); }
+function compose(){
+  const v = k => (form.elements[k] ? form.elements[k].value.trim() : "");
+  NAME_SETS.forEach(([a,b,to])=>{ if (form.elements[to]) form.elements[to].value = joinName(v(a), v(b)); });
+  ADDR_SETS.forEach(([p,c,t,b,to])=>{ if (!form.elements[to]) return; const base = v(p)+v(c)+v(t); form.elements[to].value = base && v(b) ? base+" "+v(b) : base; });
+}
+// 以前の形（1つの欄）で保存した下書きを、分けた欄に移す
+function migrateDraft(d){
+  const sp = s => { const a = String(s||"").trim().split(/[\s\u3000]+/); return [a[0]||"", a.slice(1).join(" ")]; };
+  NAME_SETS.forEach(([a,b,to])=>{ if (d[to] && !d[a] && !d[b]) { const [x,y] = sp(d[to]); d[a]=x; d[b]=y; } });
+  ADDR_SETS.forEach(([p,c,t,b,to])=>{ if (d[to] && !d[p] && !d[c] && !d[t]) d[t] = d[to]; });
+  (d.cohabitants||[]).forEach(c=>{ if (c.name && !c.lastName){ [c.lastName,c.firstName] = sp(c.name); } if (c.kana && !c.lastKana){ [c.lastKana,c.firstKana] = sp(c.kana); } });
+  return d;
+}
 
 /* ---------- 入力チェック ---------- */
 const kanaRe = /^[ァ-ヶー\s　・]+$/;
@@ -530,7 +600,7 @@ function toHalf(s){ return s.replace(/[０-９]/g, c=>String.fromCharCode(c.char
 // 全角数字は半角に、ひらがなはカタカナに
 form.addEventListener("blur", e=>{
   const i = e.target;
-  if (i.dataset && (i.dataset.type||"").startsWith("tel") || ["zip","ecZip","corpZip"].includes(i.id)) i.value = toHalf(i.value).replace(/[ー－‐]/g,"-");
+  if (i.dataset && (i.dataset.type||"").startsWith("tel") || ["zip","ecZip","corpZip","gZip","companyZip"].includes(i.id)) i.value = toHalf(i.value).replace(/[ー－‐]/g,"-");
   if (i.dataset && i.dataset.type==="kana") i.value = i.value.replace(/[ぁ-ゖ]/g, c=>String.fromCharCode(c.charCodeAt(0)+0x60));
 }, true);
 
@@ -542,7 +612,11 @@ $$("[data-zip]").forEach(b=>b.onclick = async ()=>{
     const r = await fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip).then(r=>r.json());
     const a = r.results && r.results[0];
     if (!a) return toast("住所が見つかりませんでした");
-    const to = $("#"+b.dataset.to); to.value = a.address1+a.address2+a.address3; to.focus(); saveDraft();
+    const pre = b.dataset.addr || "";
+    const id = x => pre ? pre+x : x.toLowerCase();
+    if (b.dataset.to){ const to = $("#"+b.dataset.to); to.value = a.address1+a.address2+a.address3; to.focus(); }
+    else { $("#"+id("Pref")).value = a.address1; $("#"+id("City")).value = a.address2; const t = $("#"+id("Town")); t.value = a.address3; t.focus(); t.setSelectionRange(t.value.length, t.value.length); $$(".f", b.closest(".grid")).forEach(f=>{ if (f.classList.contains("invalid")) checkField(f); }); }
+    saveDraft();
   }catch(e){ toast("自動入力できませんでした。手入力をお願いします"); }
 });
 
@@ -583,6 +657,7 @@ async function prepareFile(file){
 /* ---------- 下書き保存（この端末内のみ） ---------- */
 let saveTimer;
 function collect(){
+  compose();
   const d = {};
   $$("input,select,textarea", form).forEach(i=>{
     if (!i.name || i.type==="file" || i.name==="website") return;
@@ -612,7 +687,7 @@ async function restoreDraft(){
   if (raw && Date.now()-raw.t > CONFIG.DRAFT_DAYS*864e5){ await clearDraft(); raw = null; }
   const params = new URLSearchParams(location.search);
   if (raw){
-    const d = raw.data;
+    const d = migrateDraft(raw.data||{});
     $$("input,select,textarea", form).forEach(i=>{
       if (!i.name || i.type==="file" || !(i.name in d)) return;
       if (i.type==="radio") i.checked = d[i.name]===i.value;
@@ -656,8 +731,8 @@ const LABELS = [
   ["物件", 0, [["property","物件名"],["room","部屋番号"],["moveIn","入居希望日（変更できます）"],["applicantType","申込区分"],["agent","担当者名"],["parking","駐車場・駐輪場"],["carInfo","車両"]]],
   ["法人情報", 0, [["corpName","法人名"],["corpKana","法人名（フリガナ）"],["corpZip","郵便番号"],["corpAddr","本店所在地"],["corpTel","代表電話番号"],["corpRep","代表者名"],["corpIndustry","業種"],["corpFounded","設立年"],["corpCapital","資本金"],["corpEmployees","従業員数"],["corpRevenue","年商"],["corpContact","ご担当者"],["corpContactTel","ご担当者 連絡先"]], "corp"],
   ["申込者", 1, [["name","氏名"],["kana","フリガナ"],["birth","生年月日"],["gender","性別"],["marital","婚姻状況"],["nationality","国籍"],["country","国名"],["visa","在留資格"],["visaExpiry","在留期限"],["japanese","日本語での会話"],["tel","携帯電話番号"],["email","メールアドレス"],["homeTel","固定電話番号"],["householdSize","現在の世帯人数"],["zip","郵便番号"],["address","現住所"],["residence","現在のお住まい"],["years","居住年数"],["currentRent","現在の家賃（円）"],["reason","お引越しの理由"]]],
-  ["ご職業・収入", 2, [["job","ご職業"],["company","勤務先・屋号"],["companyKana","勤務先（フリガナ）"],["companyAddr","勤務先 所在地"],["companyTel","勤務先 電話番号"],["industry","業種"],["dept","部署・役職"],["joined","入社年月"],["employees","従業員数"],["hakenSaki","派遣先"],["hakenSakiTel","派遣先 電話番号"],["hakenSakiAddr","派遣先 所在地"],["insurance","健康保険の種類"],["school","学校名・学年"],["graduation","卒業予定年月"],["income","年収（万円）"],["otherIncome","その他の収入・仕送り"],["savings","預貯金額"],["payer","家賃のお支払い者"],["payerName","お支払いされる方"],["payerRelation","続柄"],["payerTel","電話番号"],["payerWork","勤務先"],["payerIncome","年収（万円）"],["jobChange","転職・就職の予定"],["newJob","新しい勤務先・入社予定日"]]],
-  ["緊急連絡先", 3, [["ecName","氏名"],["ecKana","フリガナ"],["ecRelation","続柄"],["ecBirth","生年月日"],["ecTel","電話番号"],["ecZip","郵便番号"],["ecAddress","住所"],["ecWork","勤務先"],["ecWorkTel","勤務先 電話番号"]]],
+  ["ご職業・収入", 2, [["job","ご職業"],["company","勤務先・屋号"],["companyKana","勤務先（フリガナ）"],["companyZip","勤務先 郵便番号"],["companyAddr","勤務先 所在地"],["companyTel","勤務先 電話番号"],["industry","業種"],["dept","部署・役職"],["joined","入社年月"],["employees","従業員数"],["hakenSaki","派遣先"],["hakenSakiTel","派遣先 電話番号"],["hakenSakiAddr","派遣先 所在地"],["insurance","健康保険の種類"],["school","学校名・学年"],["graduation","卒業予定年月"],["income","年収（万円）"],["otherIncome","その他の収入・仕送り"],["savings","預貯金額"],["payer","家賃のお支払い者"],["payerName","お支払いされる方"],["payerRelation","続柄"],["payerTel","電話番号"],["payerWork","勤務先"],["payerIncome","年収（万円）"],["jobChange","転職・就職の予定"],["newJob","新しい勤務先・入社予定日"]]],
+  ["緊急連絡先", 3, [["ecName","氏名"],["ecKana","フリガナ"],["ecGender","性別"],["ecRelation","続柄"],["ecBirth","生年月日"],["ecTel","電話番号"],["ecZip","郵便番号"],["ecAddress","住所"],["ecWork","勤務先"],["ecWorkTel","勤務先 電話番号"]]],
   ["連帯保証人", 3, [["guarantor","連帯保証人"],["gName","氏名"],["gKana","フリガナ"],["gRelation","続柄"],["gBirth","生年月日"],["gTel","電話番号"],["gZip","郵便番号"],["gAddress","住所"],["gResidence","お住まい"],["gWork","勤務先"],["gWorkTel","勤務先 電話番号"],["gJoined","入社年月"],["gIncome","年収（万円）"]]],
   ["入居者・その他", 3, [["occupants","ご入居人数"],["pet","ペット"],["petDetail","ペットの詳細"],["smoking","喫煙"],["instrument","楽器の演奏"],["contactTime","連絡のつきやすい時間帯"],["note","備考"]]],
 ];

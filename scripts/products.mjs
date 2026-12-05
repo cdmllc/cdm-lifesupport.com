@@ -39,7 +39,7 @@ export const products = [
   {
     key:'apomakase', number:'04', label:'APPOINTMENT SETTING', name:'アポまかせ（アポ獲得代行）', url:'apomakase.html',
     summary:'相手探し・声かけ・日程調整まで、アポ取りをまるごと代行。社長は予定に入ったアポに行くだけ。最低保証は月5アポ。',
-    price:'1アポ1,500円〜', tax:'月20アポ獲得時の目安。初期費用0円。詳しくは無料相談で。', bodyFile:'apomakase.html',
+    price:'1アポ1,500円〜', tax:'初期費用0円。詳しくは無料相談で。', bodyFile:'apomakase.html',
     heading:'社長は、会うだけ。',
     lead:'アポ獲得の代行サービス「アポまかせ」。会うべき相手との予定が、社長のカレンダーに入っていきます。',
     description:'社長は、会うだけ。アポ獲得の代行サービス「アポまかせ」。相手探し・声かけ・日程調整までCDMが代行。1アポ1,500円から、最低保証は月5アポ、初期費用0円。'

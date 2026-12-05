@@ -68,8 +68,21 @@ for (const file of ['case-sales.html','case-crm.html#gym-story','case-promotion.
 assert(documents.get('index.html').includes('href="products.html"'),'product catalog is reachable from TOP');
 assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,5,'all five offers appear in the catalog');
 assert.equal(products.length,5,'five confirmed products');
+const systemHub = documents.get('business-systems.html');
+assert(ids.get('business-systems.html').has('capabilities'),'システム開発には目的を選べる場所がある');
+assert.match(home,/<a class="scene-action" href="business-systems.html">システム開発でできることを見る/, 'トップのシステムから総合ページへ進める');
+assert.match(documents.get('business.html'),/<a class="text-link" href="business-systems.html">システム開発でできることを見る/, '事業一覧から総合ページへ進める');
+const systemRoutes = [...systemHub.matchAll(/<a class="(?:hub-card [^"]+|hub-manual)" href="([^"]+)"/g)].map(match=>match[1]);
+const salesHub = documents.get('sales.html');
+const salesOptions = salesHub.match(/<nav class="sales-options"[^>]*>([\s\S]*?)<\/nav>/)[1];
+assert.deepEqual([...salesOptions.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),['gate','lp.html','systems.html','manual.html'],'営業代行から工程別に対応サービスへ進める');
+assert(ids.get('sales.html').has('capabilities') && salesHub.includes('href="#price"'),'営業代行の一括相談と工程別の入口がある');
 for(const product of products){
   const detail=documents.get(product.url);
+  const route=product.url.replace(/^gate\.html$/,'gate');
+  assert(systemRoutes.includes(route),product.key+' の目的カードから商品ページへ進める');
+  if (product.key!=='website') assert(detail.includes('href="sales.html#capabilities"'),product.key+' から営業代行のサービス一覧に戻れる');
+  assert(detail.includes('href="business-systems.html#capabilities"'),product.key+' から目的を選び直せる');
   assert(detail?.includes(product.name),`${product.key}: detail page`);
   assert(documents.get('products.html').includes(`href="${product.url.replace(/^gate\.html$/,'gate')}"`),`${product.key}: catalog detail link`);
   assert(detail.includes(`service=${encodeURIComponent(product.name.replace(/&nbsp;/g,' '))}`),`${product.key}: preselected on-site consultation`);
@@ -86,10 +99,10 @@ assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
 assert(home.includes('id="cdm-base"') && home.includes('class="series-hero corporate-hero"'),'corporate home links to the product catalog');
 assert(home.includes('<h1 id="series-heading"><span>仕組みと現場で</span><span>営業を支援する</span></h1>'), '指定の会社コピー');
-assert.deepEqual([...home.matchAll(/data-series-select="([^"]+)"/g)].map(m=>m[1]), ['operations','sales','promotion','gate','lp'], 'トップは3事業、アポ獲得、LP制作の順');
+assert.deepEqual([...home.matchAll(/data-series-select="([^"]+)"/g)].map(m=>m[1]), ['operations','sales','promotion'], 'トップはシステム・営業代行・催事の3事業');
 for (const [key, artwork, destination] of [
   ['operations','crm','business-systems.html'], ['sales','meeting','sales.html'],
-  ['promotion','retail','promotion.html'], ['gate','appointment','gate'], ['lp','landing','lp.html']
+  ['promotion','retail','promotion.html']
 ]) {
   const start = home.indexOf(`id="stage-${key}"`);
   const panel = home.slice(start, home.indexOf('class="scene-action"', start) + 180);

@@ -62,10 +62,10 @@ section('営業を楽しみ、信頼を積み重ねる。',`<div class="prose">$
 section('現場を動かす、5つの力。',rows(strengths),{tone:'dark'})+
 section('3つの事業を、同じ現場目線で。',split('部分だけでなく、つながりを見る。',paras(['営業の成果は、アプローチだけで決まりません。提案の進め方、販売現場の体制、対応状況を把握する情報にも左右されます。','CDMは営業・販促・業務管理を、実際の担当者が動きやすいかという視点で考えます。']),list(['営業活動と、商談後の進捗共有をつなぐ','販売スタッフの動きと、現場の振り返りをつなぐ','案件・タスクと、次に取るべき行動をつなぐ']))+related([['business.html','事業内容'],['quality.html','品質管理'],['flow.html','支援の流れ']]))),
 
-'business.html':page("事業内容","システム、営業代行、催事・量販店での販促支援。新規のお客様に出会うところから、その後の案件管理まで支援します。",fragment("business.html"),"business",{"demo":true}),
+'business.html':page("事業内容","システム、営業代行、催事・量販店での販促支援。新規のお客様に出会うところから、その後の案件管理まで支援します。",fragment("business.html"),"business"),
 
-'business-systems.html':page('システム事業','顧客、案件、次の対応。自社開発の業務システムを通じて、営業担当が日々の動きを把握し、紹介者にも経過を返せる仕組みを支えます。',fragment('business-systems.html')+fieldEntry('operations'),'business'),
-'sales.html':page("営業代行","商材を理解し、営業の仕組みをつくり、まずはCDMが運用します。実際の商談で得た知見を整理し、御社のチームに引き継ぎます。",fragment("sales.html")+fieldEntry("sales"),"business"),
+'business-systems.html':page('システム開発','商談をつくる。商品の魅力を伝える。顧客とのつながりを育てる。営業のどこを整えたいかに合わせて、CDMのサービスを選べます。',fragment('business-systems.html')+fieldEntry('operations'),'business',{serviceHub:true}),
+'sales.html':page("営業代行","商材を理解し、営業の仕組みをつくり、まずはCDMが運用します。実際の商談で得た知見を整理し、御社のチームに引き継ぎます。",fragment("sales-services.html")+fragment("sales.html")+fieldEntry("sales"),"business",{serviceHub:true}),
 
 'promotion.html':page('催事・量販店での販促支援','量販店・商業施設・催事会場で、商品やサービスの魅力を届ける。接客から商談、現場運営まで支援します。',
 serviceDetail('販促支援',[

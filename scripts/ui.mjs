@@ -12,7 +12,7 @@ export const related = items => `<nav class="related" aria-label="関連ペー�
 export const page = (title, lead, body, group = 'about', extra = {}) => ({title, lead, body, group, ...extra});
 
 export const services = [
-  {url:'business-systems.html', number:'01', label:'BUSINESS SYSTEMS', title:'システム', text:'紹介をいただいたあと、誰が、いつ、紹介元へ経過を返すか。CDM&nbsp;BASEで紹介営業の流れを整えます。', tags:['CDM&nbsp;BASE','紹介・案件管理','入金管理']},
+  {url:'business-systems.html', number:'01', label:'BUSINESS SYSTEMS', title:'システム', text:'顧客と案件を管理するCDM BASE、LP・ホームページを制作するCDM FRONT、商談のアポを獲得するCDM GATEを提供しています。', tags:['顧客・案件管理','Web制作','アポ獲得']},
   {url:'sales.html', number:'02', label:'SALES OUTSOURCING', title:'営業代行', text:'新規顧客開拓からアポイント獲得、商談、クロージングまで。企業の営業活動を実行と改善の両面から支援します。', tags:['新規開拓','アポイント獲得','商談・クロージング']},
   {url:'promotion.html', number:'03', label:'SALES PROMOTION', title:'販促支援', text:'量販店や催事会場で、商品・サービスの魅力を届けます。接客、商談、スタッフ育成、現場運営まで支援します。', tags:['量販店','催事会場','販売・現場運営']}
 ];

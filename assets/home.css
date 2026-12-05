@@ -109,7 +109,6 @@
 .panorama img {object-fit:cover;object-position:53% 52%}
 /* 画面を写した端末は、見出しと斜線から離した領域に全体を収める。 */
 .corporate-hero .device-scene {inset:0;background:radial-gradient(ellipse at 75% 36%,#f4fbff 0,#c2deee 36%,#81abc3 76%)}
-#stage-lp .device-scene {background:radial-gradient(ellipse at 76% 35%,#fff7ed 0,#f0d7c3 38%,#c7a58d 76%)}
 .device-scene picture {position:absolute;inset:7% 2.2% 9% 51.8%;width:auto;height:auto}
 .device-scene img {object-fit:contain;object-position:center;filter:drop-shadow(0 9px 8px rgb(17 38 53 / .20))}
 .scene-thumb.device-thumb img {object-fit:contain}
@@ -128,7 +127,7 @@
 .scene-action {pointer-events:auto;display:inline-flex;align-items:center;gap:25px;min-height:44px;border-bottom:1px solid #93d4ff;color:#fff;text-decoration:none;font-size:14px;font-weight:700}
 .scene-action span {font:500 20px system-ui;transition:transform .2s}.scene-action:hover span {transform:translateX(4px)}
 .corporate-hero .series-play {top:unset;right:clamp(12px,2.4vw,40px);bottom:clamp(12px,2vw,32px);border:1px solid #ffffffba;background:#0a3958dc;color:#fff;z-index:2}
-.corporate-hero .series-track {width:min(100% - 10vw,1240px);align-self:center;display:grid;gap:0;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #cad9e3}
+.corporate-hero .series-track {width:min(100% - 10vw,1240px);align-self:center;display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #cad9e3}
 .corporate-hero .series-tab {position:relative;align-items:center;gap:clamp(7px,.8vw,13px);padding:clamp(11px,1.2vw,18px) clamp(6px,1vw,16px);border:0;color:#213b52;min-width:0}
 .corporate-hero .series-tab::before {content:none}
 .corporate-hero .series-tab::after {content:"";position:absolute;inset:auto 0 -1px;height:4px;background:#006cc0;transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -177,7 +176,7 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
   .corporate-hero .series-track {width:100%;padding:0 8px}
   .corporate-hero .series-tab {min-height:60px;padding:7px 3px;justify-content:center;gap:0}
   .corporate-hero .series-tab strong {font-size:clamp(13px,3.45vw,18px)}
-  .corporate-hero .series-tab small {font-size:clamp(8px,2.2vw,11px);white-space:nowrap;letter-spacing:0}
+  .corporate-hero .series-tab small {font-size:clamp(10px,2.6vw,12px);white-space:nowrap;letter-spacing:0}
   .scene-thumb {display:none}
   .home-entrances .wrap {justify-content:space-between;gap:4px;padding-block:2px}
   .home-entrances a {font-size:clamp(11px,3.1vw,14px);gap:3px}
@@ -188,7 +187,7 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
 }
 @media(prefers-reduced-motion:no-preference){
   .corporate-hero .is-entering .scene-copy {animation:scene-reveal .53s cubic-bezier(.16,1,.3,1) both}
-  .corporate-hero .is-entering:not(:where(#stage-operations,#stage-lp)) .panorama img {animation:scene-camera 7.3s cubic-bezier(.16,.65,.36,1) both;animation-play-state:paused}
+  .corporate-hero .is-entering:not(#stage-operations) .panorama img {animation:scene-camera 7.3s cubic-bezier(.16,.65,.36,1) both;animation-play-state:paused}
   .corporate-hero[data-playing] .is-entering .panorama img {animation-play-state:running}
 }
 @media(prefers-reduced-motion:reduce){

@@ -9,7 +9,7 @@ const jump = (url, label) => `<a href="${url}">${label} ${arrow}</a>`;
 function fieldCard(field, detailed) {
   return `<article class="field-card" id="field-${field.key}">
     <div class="field-art" data-media-frame><img src="assets/company/${field.art}-small.webp" alt="" width="800" height="460" loading="lazy" decoding="async"></div>
-    <div class="field-card-body"><h3>${field.name}</h3>${detailed ? `<p>${field.intro}</p>` : ''}
+    <div class="field-card-body"><h3>${jump(field.url,field.key === 'promotion' ? '催事・量販店の販促支援' : field.name)}</h3>${detailed ? `<p>${field.intro}</p>` : ''}
     <ul>${fieldGuides(field).map(g=>`<li>${jump(guideUrl(g),g.name)}</li>`).join('')}</ul></div></article>`;
 }
 

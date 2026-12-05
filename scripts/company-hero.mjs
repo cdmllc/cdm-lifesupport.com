@@ -2,34 +2,22 @@ import {news} from './ui.mjs';
 
 const scenes = [
   {
-    key:'operations', art:'crm', device:true, name:'システム', short:'顧客・案件管理',
+    key:'operations', art:'crm', device:true, name:'システム', short:'開発・制作・集客',
     alt:'CDM BASEの案件管理画面。公開デモの架空の案件を、担当者や進捗とともに一覧表示しています。',
-    text:'誰からの紹介で、次に誰が動くのか。CDM BASEは、顧客と商談の状況をひとつの画面にまとめます。',
-    url:'business-systems.html', action:'システム事業を見る'
+    text:'顧客・案件の管理、LP・ホームページ制作、アポ獲得。営業に必要な仕組みを、目的から選べます。',
+    url:'business-systems.html', action:'システム開発でできることを見る'
   },
   {
     key:'sales', art:'meeting', name:'営業代行', short:'新規開拓・商談',
     alt:'テーブルに商談資料を広げ、向かい合って握手を交わす二人。',
     text:'誰が、なぜその商品を選ぶのか。新規開拓から商談までCDMが担い、現場で得た伝え方を御社のチームに引き継ぎます。',
-    url:'sales.html', action:'営業代行の仕事を見る'
+    url:'sales.html', action:'営業代行で頼めることを見る'
   },
   {
-    key:'promotion', art:'retail', name:'販促支援', short:'催事・量販店',
+    key:'promotion', art:'retail', name:'催事', short:'量販店・店頭販促',
     alt:'商業施設の催事ブースで、スタッフが来場者を迎え、商品を案内する様子を描いたイラスト。',
     text:'催事会場や量販店で、お客様への声かけから商談、スタッフの育成まで。売り場に立つ人と、当日の運営を支えます。',
     url:'promotion.html', action:'催事・量販店での仕事を見る'
-  },
-  {
-    key:'gate', art:'appointment', name:'アポ獲得', short:'CDM GATE',
-    alt:'アポイントの日程を管理する卓上カレンダーと、連絡に使うヘッドセット。',
-    text:'会いたい相手の条件をお聞かせください。CDM GATEが、相手探し、声かけ、商談の日程調整までを代行します。',
-    url:'gate.html', action:'アポ獲得の内容・料金を見る'
-  },
-  {
-    key:'lp', art:'landing', device:true, name:'LP制作', short:'CDM FRONT',
-    alt:'CDM BASEの販売ページを、パソコンとスマートフォンで開いた制作例。',
-    text:'商品を知り、納得して、申し込むまでを1ページに。CDM FRONTが、パソコンでもスマートフォンでも読みやすいLPを制作します。',
-    url:'lp.html', action:'LP制作の内容・料金を見る'
   }
 ];
 function sceneImage(scene, size) {

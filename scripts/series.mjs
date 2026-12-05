@@ -57,5 +57,8 @@ export function productHero(file, page, title) {
   if (!item) return `<div class="page-hero"><h1>${title}</h1><p>${page.lead}</p></div>`;
   const [key, name, type, links] = item;
   const art = key === 'manual' ? 'assets/products/manual.jpg' : `assets/series/${key}.webp`;
-  return `<div class="page-hero service-cover"><div><p class="cover-brand">${name}${name.startsWith('CDM') ? `<small>${type}</small>` : ''}</p><h1>${coverHeadings[file] || title}</h1><p class="cover-lead">${page.lead}</p><div class="cover-links">${links.map(([url,label]) => link(url,label)).join('')}</div></div><figure class="cover-figure" data-media-frame><img src="${art}" width="${key === 'manual' ? 880 : 1250}" height="${key === 'manual' ? 780 : 925}" alt="" decoding="async"><figcaption>${type}</figcaption></figure></div>`;
+  const image = file === 'lp.html'
+    ? '<picture class="lp-example"><source media="(max-width:650px)" srcset="assets/company/hero-landing-small.webp?v=2"><img src="assets/company/hero-landing-wide.webp?v=2" width="1500" height="860" alt="制作例。CDM BASEの紹介ページをパソコンとスマートフォンで開いた画面。" decoding="async"></picture>'
+    : `<img src="${art}" width="${key === 'manual' ? 880 : 1250}" height="${key === 'manual' ? 780 : 925}" alt="" decoding="async">`;
+  return `<div class="page-hero service-cover"><div><p class="cover-brand">${name}${name.startsWith('CDM') ? `<small>${type}</small>` : ''}</p><h1>${coverHeadings[file] || title}</h1><p class="cover-lead">${page.lead}</p><div class="cover-links">${links.map(([url,label]) => link(url,label)).join('')}</div></div><figure class="cover-figure" data-media-frame>${image}<figcaption>${type}</figcaption></figure></div>`;
 }

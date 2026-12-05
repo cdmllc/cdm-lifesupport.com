@@ -1,0 +1,47 @@
+/* 仕事の索引と、商談前に参照できる実務ガイド。 */
+.work-directory {padding:clamp(42px,5.6vw,84px) 0;background:#f1f6fa;color:#112a41}
+.work-heading {display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:clamp(22px,2.75vw,40px)}
+.work-heading h2 {margin:0;font-size:clamp(30px,3.7vw,58px);letter-spacing:-.045em;line-height:1.32}
+.work-heading>a,.work-links a {display:inline-flex;align-items:center;justify-content:space-between;gap:13px;color:#005ba8;font-weight:700;font-size:14px;min-height:42px}
+.work-heading>a:hover,.work-links a:hover {text-decoration:underline}
+.field-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
+.field-card {background:#fff;border-bottom:3px solid #aac4d8}
+.field-art {position:relative;overflow:hidden;background:#dae8f0;aspect-ratio:2.7}
+.field-art img,.work-figure img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.field-art[aria-busy=true]::after {content:"";position:absolute;inset:0;background:linear-gradient(100deg,#dee9ee 20%,#f1f7fa 40%,#dee9ee 60%);background-size:200% 100%;animation:field-loading 1.4s linear infinite}
+@keyframes field-loading {to{background-position:-200% 0}}
+.field-card-body {padding:clamp(17px,2vw,30px)}
+.field-card-body h3 {margin:0 0 10px;font-size:clamp(24px,2.25vw,36px);line-height:1.4}
+.field-card-body p {margin:0 0 14px;font-size:14px;line-height:1.8;color:#465f74}
+.field-card ul {list-style:none;margin:0;padding:0}
+.field-card li {margin:0;border-top:1px solid #d8e3ec}
+.field-card li a {display:flex;justify-content:space-between;align-items:center;gap:5px;padding:11px 1px;color:#173b5b;text-decoration:none;font-size:clamp(13px,1.07vw,16px);line-height:1.55}
+.field-card li a span,.work-links a span,.work-heading>a span {font-family:system-ui;color:#1679c0}
+.field-card li a:hover {text-decoration:underline;color:#0068b9}
+.work-article {padding:clamp(24px,4vw,58px) 0 clamp(40px,6vw,90px);color:#18354b}
+.work-overview {display:grid;grid-template-columns:.88fr 1.12fr;align-items:center;background:#eaf2f8}
+.work-figure {height:100%;min-height:220px;overflow:hidden}
+.work-overview>div:last-child {padding:clamp(20px,3.35vw,52px)}
+.work-category {font-weight:700;font-size:13px;color:#00559e}
+.work-article h2 {font-size:clamp(24px,2.8vw,43px);line-height:1.45;margin:0 0 15px}
+.work-overview p:last-child,.work-tool>p {line-height:1.95;max-width:50em}
+.work-tool {max-width:920px;margin:clamp(35px,5vw,75px) auto}
+.work-tool table {width:100%;border-collapse:collapse;background:#fff;text-align:left;margin:21px 0;font-size:clamp(14px,1.2vw,17px);line-height:1.7}
+.work-tool thead {background:#124d80;color:white}
+.work-tool th,.work-tool td {padding:14px clamp(10px,1.6vw,24px);vertical-align:top;border-bottom:1px solid #c9dbe9}
+.work-tool tbody th {width:32%;color:#164971;background:#eef5fa}
+.work-links {display:flex;gap:4px 32px;flex-wrap:wrap;border-top:1px solid #cddae4;padding:16px 0}
+@media(max-width:760px){
+  .field-cards {grid-template-columns:1fr}
+  .field-card {display:grid;grid-template-columns:minmax(72px,.36fr) minmax(0,1fr)}
+  .field-art {height:100%;aspect-ratio:auto}
+  .field-art img {object-position:57% 50%}
+  .field-card-body {padding:14px}
+  .field-card li a {min-height:43px;padding:7px 0}
+  .work-heading {align-items:start;flex-direction:column;gap:4px}
+  .work-overview {grid-template-columns:1fr}
+  .work-figure {height:clamp(160px,39vw,240px);min-height:0}
+  .work-overview>div:last-child {padding:20px}
+  .work-tool th,.work-tool td {padding:11px 9px}
+}
+@media(prefers-reduced-motion:reduce){.field-art[aria-busy=true]::after{animation:none}}

@@ -24,7 +24,9 @@ if (track) {
     if (counter.textContent !== label) counter.textContent = label;
     buttons[0].setAttribute('aria-disabled', String(index === 0));
     buttons[1].setAttribute('aria-disabled', String(index === slides.length - 1));
-    slides.forEach((slide,i) => { slide.querySelector('a').tabIndex = i === active ? 0 : -1; });
+    slides.forEach((slide, i) => {
+      for (const link of slide.querySelectorAll('a')) link.tabIndex = i === active ? 0 : -1;
+    });
   }
 
   function go(index) {

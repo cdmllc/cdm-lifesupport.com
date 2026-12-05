@@ -72,6 +72,7 @@ if (series) {
   function setPlaying(value) {
     playing = value;
     manualAnimation = false;
+    series.toggleAttribute('data-playing', value);
     play.setAttribute('aria-label', value ? '動きと自動切り替えを停止' : '動きと自動切り替えを再開');
     play.firstElementChild.textContent = value ? 'Ⅱ' : '▶';
     schedule();
@@ -156,5 +157,6 @@ if (series) {
     stage.style.removeProperty('--art-x');
     stage.style.removeProperty('--art-y');
   });
+  series.toggleAttribute('data-playing', playing);
   select(0);
 }

@@ -1,12 +1,14 @@
 import {readFileSync} from 'node:fs';
 import {page,section,paras,list,split,rows,columns,related,link,btn,arrow,serviceCards,services,strengths,values,caseCards,cases,newsRows,news,faq,faqItems,numbers,messageExcerpt,flow,radar} from './ui.mjs';
-import {seriesHero} from './series.mjs';
+import {catalogHero} from './series.mjs';
+import {companyHero, homeNews} from './company-hero.mjs';
+import {fieldPages, fieldEntry, directory} from './fieldwork.mjs';
 import {productList,productPages,productRail} from './products.mjs';
 // 2026-11-14の新デザイン化で本番を直接手直ししたページは、本文を scripts/body/ の部品から読む
 const fragment = file => readFileSync(new URL(`./body/${file}`, import.meta.url), 'utf8');
 
 const consult = (type, service = '') => `contact.html?type=${encodeURIComponent(type)}${service ? `&service=${encodeURIComponent(service.replace(/&nbsp;/g,' '))}` : ''}`;
-const businessLinks = [['sales.html','営業代行'],['promotion.html','催事・量販店の販促支援'],['business.html#systems-business','業務システム']];
+const businessLinks = [['business-systems.html','システム'],['sales.html','営業代行'],['promotion.html','販促支援（催事・量販店）']];
 const recruitLinks = [['recruit.html','採用情報'],['careers.html','働く環境・キャリア'],['jobs.html','募集要項']];
 const jobs = `<div class="job-grid">
 <article><span class="small-label">INTERNSHIP</span><h3>営業インターン</h3><p>営業の基礎を身につけ、就職活動で語れる実践経験を積みたい学生の方へ。顧客へのアプローチから提案まで、習熟度に応じて挑戦できます。</p><dl><dt>業務</dt><dd>新規開拓・アポイント獲得・営業活動の補助</dd><dt>働き方</dt><dd>フルリモート可</dd><dt>報酬</dt><dd>成果報酬制</dd><dt>ステップアップ</dt><dd>商談・クローザー業務への挑戦</dd></dl>${link(consult('採用について'),'インターンについて相談')}</article>
@@ -39,11 +41,12 @@ const contactForm = `${noSales}<div class="type-grid">${['事業のご相談','�
 const serviceDetail = (title, tasks, prep, scenes) => section('こんなお悩みを、現場から解決へ',columns(scenes),{tone:'soft'})+section('ご相談いただける業務',rows(tasks))+section('開始前に整理すること',split('目的・役割・条件を揃える',paras(['どこまでを担当し、何を成果として確認するか。実行前に認識を揃えることが、動きやすい現場につながります。','一律の方法を当てはめるのではなく、商材・対象顧客・現在の体制に合わせて支援内容を組み立てます。']),list(prep)))+section('ご相談から改善まで',rows(flow.slice(0,3)),{tone:'soft'})+section('関連ページ',related([['flow.html','支援の流れ'],['quality.html','品質管理'],['faq.html','よくあるご質問'],[consult('事業のご相談'),`${title}について相談`]]));
 
 export const pages = {
-'index.html':page("合同会社CDM","営業代行、催事・量販店での販促支援、業務システムの提供を行う合同会社CDMの公式サイト。事業内容、支援事例、会社情報、相談窓口をご紹介します。",seriesHero('company')+fragment("index.html"),null,{noCta:true}),
+...fieldPages,
+'index.html':page("合同会社CDM","仕組みと現場で営業を支援する、合同会社CDMの公式サイト。システム、営業代行、催事・量販店での販促支援を行っています。事業内容、支援事例、会社情報、相談窓口をご紹介します。",companyHero()+homeNews()+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)),null,{noCta:true}),
 
-'about.html':page('CDMについて','営業・販促・業務管理。事業の成果に直結する現場を、実行と改善で支えるパートナーです。',
-section('成果が生まれる「現場」をつくる。',`<div class="prose">${paras(['どれだけ優れた商品やサービスでも、届ける仕組みがなければ顧客には届きません。','CDMは、営業活動・販売現場・業務管理という、事業の成果に直結する領域を支援しています。','人が動く。営業が動く。情報が整理される。','その一つひとつを改善し、企業が継続的に成果を生み出せる状態をつくることが、私たちの仕事です。'])}</div>`)+
-section('売る・届ける・管理する。',columns([['売る｜営業代行','見込み顧客との接点をつくり、課題を聞き、提案へつなぐ。営業の各工程を実際に動かします。'],['届ける｜販促支援','量販店・催事会場で商品やサービスをわかりやすく伝え、納得して選べる販売現場を支えます。'],['管理する｜システム販売','顧客、案件、入金、タスクを整理。必要な情報を確認し、次の対応を決めやすくします。']])+related(businessLinks),{tone:'soft'})+
+'about.html':page('CDMについて','システム・営業代行・販促支援。事業の成果に直結する現場を、実行と改善で支えるパートナーです。',
+section('成果が生まれる「現場」をつくる。',`<div class="prose">${paras(['どれだけ優れた商品やサービスでも、届ける仕組みがなければ顧客には届きません。','CDMは、業務管理・営業活動・販売現場という、事業の成果に直結する領域を支援しています。','情報が整理され、担当者が次の営業活動に移れる。','その一つひとつを改善し、企業が継続的に成果を生み出せる状態をつくることが、私たちの仕事です。'])}</div>`)+
+section('三つの事業で、営業を支える。',columns([['整える｜システム','顧客、案件、入金、タスクを整理。必要な情報を確認し、次の対応を決めやすくします。'],['売る｜営業代行','見込み顧客との接点をつくり、課題を聞き、提案へつなぐ。営業の各工程を実際に動かします。'],['届ける｜販促支援','量販店・催事会場で商品やサービスをわかりやすく伝え、納得して選べる販売現場を支えます。']])+related(businessLinks),{tone:'soft'})+
 section('提案から、実行と改善へ。',rows([['現状を知る','課題だけでなく、現在の業務、担当者、顧客接点、管理方法を確認します。'],['役割を決める','必要な工程と担当範囲を整理し、目標、条件、共有方法をすり合わせます。'],['動かして、整える','現場で実行し、状況を確認。続けやすい方法へ改善していきます。']])+related([['philosophy.html','理念・行動指針'],['message.html','代表メッセージ'],['company.html','会社概要']]))),
 
 'philosophy.html':page('理念・行動指針','成果が生まれ続ける現場をつくる。CDMが大切にする考え方と、日々の行動の基準をご紹介します。',
@@ -59,9 +62,10 @@ section('営業を楽しみ、信頼を積み重ねる。',`<div class="prose">$
 section('現場を動かす、5つの力。',rows(strengths),{tone:'dark'})+
 section('3つの事業を、同じ現場目線で。',split('部分だけでなく、つながりを見る。',paras(['営業の成果は、アプローチだけで決まりません。提案の進め方、販売現場の体制、対応状況を把握する情報にも左右されます。','CDMは営業・販促・業務管理を、実際の担当者が動きやすいかという視点で考えます。']),list(['営業活動と、商談後の進捗共有をつなぐ','販売スタッフの動きと、現場の振り返りをつなぐ','案件・タスクと、次に取るべき行動をつなぐ']))+related([['business.html','事業内容'],['quality.html','品質管理'],['flow.html','支援の流れ']]))),
 
-'business.html':page("事業内容","営業代行、催事・量販店での販促支援、業務システム。新規のお客様に出会うところから、その後の案件管理まで支援します。",fragment("business.html"),"business",{"demo":true}),
+'business.html':page("事業内容","システム、営業代行、催事・量販店での販促支援。新規のお客様に出会うところから、その後の案件管理まで支援します。",fragment("business.html"),"business",{"demo":true}),
 
-'sales.html':page("営業代行","商材を理解し、営業の仕組みをつくり、まずはCDMが運用します。実際の商談で得た知見を整理し、御社のチームに引き継ぎます。",fragment("sales.html"),"business"),
+'business-systems.html':page('システム事業','顧客、案件、次の対応。自社開発の業務システムを通じて、営業担当が日々の動きを把握し、紹介者にも経過を返せる仕組みを支えます。',fragment('business-systems.html')+fieldEntry('operations'),'business'),
+'sales.html':page("営業代行","商材を理解し、営業の仕組みをつくり、まずはCDMが運用します。実際の商談で得た知見を整理し、御社のチームに引き継ぎます。",fragment("sales.html")+fieldEntry("sales"),"business"),
 
 'promotion.html':page('催事・量販店での販促支援','量販店・商業施設・催事会場で、商品やサービスの魅力を届ける。接客から商談、現場運営まで支援します。',
 serviceDetail('販促支援',[
@@ -71,7 +75,7 @@ serviceDetail('販促支援',[
 ['スタッフ育成・現場運営','商材理解、接客の進め方、役割分担、当日の情報共有など、現場が動くための体制を整えます。'],
 ['販売状況の共有・改善','現場での反応と販売状況を振り返り、説明方法や運営を見直します。']
 ],['会場の所在地・開催日・稼働時間','商品・サービスと販売条件','必要人数と担当する役割','会場の運営ルール・研修要件','報告方法・日給等の条件'],[['量販店で販売を支えたい','常設・期間限定の店頭業務など、販売場所と必要な役割を確認して支援を検討します。'],['催事を運営したい','会場でのお声がけから商談・運営まで、開催条件と体制に合わせてご相談いただけます。'],['スタッフの対応を揃えたい','説明すべき内容と業務の流れを整理し、スタッフ間の共有・育成につなげます。']])+
-section('現場経験を、商材に合わせて活かす。',`<div class="prose">${paras(['通信関連を含む販売現場での経験を活かし、お客様との会話、条件の説明、商談へのつなぎ方を考えます。','特定の商材だけを前提とするのではなく、商品の内容、会場条件、必要な知識を確認したうえで対応可否をご案内します。'])}${link('case-promotion.html','販促支援の取り組みを見る')}</div>`,{tone:'soft'}),'business'),
+section('現場経験を、商材に合わせて活かす。',`<div class="prose">${paras(['通信関連を含む販売現場での経験を活かし、お客様との会話、条件の説明、商談へのつなぎ方を考えます。','特定の商材だけを前提とするのではなく、商品の内容、会場条件、必要な知識を確認したうえで対応可否をご案内します。'])}${link('case-promotion.html','販促支援の取り組みを見る')}</div>`,{tone:'soft'})+fieldEntry('promotion'),'business'),
 
 'systems.html':page('システム販売','自社開発の「CDM&nbsp;BASE」を提供。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、一件の紹介を次の紹介につなげます。',
 section('一件の紹介を、次の紹介につなげる。',split('紹介してくれた人に、「その後」を返す仕組み。',paras(['紹介してくれた人へのお礼や経過の報告が遅れると、その人からの次の紹介は出にくくなります。顧客情報は表計算シート、紹介はLINE、次の連絡は頭の中、と分かれていると、ここが一番漏れます。','CDM&nbsp;BASEは、紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぐ道具と、月1回の相談（希望者）で、紹介が続く仕組みを一緒につくるサービスです。CDM自身が、営業・ライフラインの仕事で2026年9月から使いながら改善しています。']),`<div class="screen-media" data-media-frame><img src="assets/base-dashboard.jpg" width="1600" height="1426" alt="CDM BASEのダッシュボード画面（架空データのデモ）" loading="lazy"></div><button class="text-link" data-open-demo type="button">画面をもっと見る${arrow}</button><p class="note">画面は架空データのデモです。</p>`))+
@@ -82,11 +86,11 @@ section('料金',`<div class="crm-plans"><article><p class="small-label">MONTHLY
 section('まずは30分、画面を見てみませんか。',`<div class="product-contact"><div><p>オンラインで実際の画面を触っていただきながら、今の管理のしかたを伺い、抜けている所を一緒に見つけます。面談だけでも大丈夫です。</p><p>日程調整ページから、空いている30分・60分の枠を選んでご予約ください。</p></div><div class="product-contact-actions">${btn('meeting/','30分の画面見学を予約')}${btn(consult('事業のご相談','CDM&nbsp;BASE（紹介営業）'),'フォームで問い合わせる',true)}</div></div>${related([['base/','CDM&nbsp;BASEの詳細'],['case-crm.html','紹介営業の活用イメージ'],['products.html','商品・料金一覧']])}`,{tone:'soft'}),'business',{demo:true}),
 
 'products.html':page('商品・料金','個人事業主・小規模法人向け。CRM、ホームページ、LP、アポ獲得代行、業務マニュアルの内容と料金をご案内します。',
-seriesHero('products')+section('5商品の内容と料金',productList()+`<p class="note">CDM BASEの初期費用・支払総額は<a href="base/apply/">お申し込み画面</a>で確認できます。制作の追加作業は、着手前にお見積もりします。</p>`,{id:'series-guide',intro:'まず必要なものを一緒に整理します。掲載の基本範囲を超える場合は、内容を伺ってからお見積もりします。'})+
+catalogHero()+section('5商品の内容と料金',productList()+`<p class="note">CDM BASEの初期費用・支払総額は<a href="base/apply/">お申し込み画面</a>で確認できます。制作の追加作業は、着手前にお見積もりします。</p>`,{id:'series-guide',intro:'まず必要なものを一緒に整理します。掲載の基本範囲を超える場合は、内容を伺ってからお見積もりします。'})+
 section('ご相談から納品まで',rows([['商品・課題を選ぶ','現在の管理方法や、作りたいものを大まかにお知らせください。どの商品が合うか分からない段階でもご相談いただけます。'],['仕様と条件を確認','対象業務、納品範囲、素材、利用環境、費用、納期を確認します。CDM BASEのミニ・ライトは、<a href="base/">製品の実画面と料金</a>を確認し、そのままお申し込みいただけます。紹介営業フルサポートは個別にご相談ください。'],['お見積もり・お申込み','制作・業務支援はお問い合わせフォームからご連絡ください。ご相談内容に合わせて、お見積もりをご案内します。'],['制作・受入確認','表示・動作・記載内容を確認し、合意した範囲内の修正を経て納品します。']])+btn(consult('事業のご相談'),'商品について相談する'),{tone:'soft'}),'products'),
 ...productPages,
 
-'cases.html':page("支援事例","営業・販促・CRMで、どのような業務を支えるか。取り組みの内容と活用イメージをご紹介します。",fragment("cases.html"),"cases"),
+'cases.html':page("支援事例","システム・営業代行・販促支援で、どのような業務を支えるか。取り組みの内容と活用イメージをご紹介します。",fragment("cases.html"),"cases"),
 
 'case-promotion.html':page('量販店・催事会場での販促支援','接客から商談、クロージング、現場の振り返りまで。販売現場を動かす支援内容をご紹介します。',
 section('販売現場の課題',`<div class="prose">${paras(['開催場所やお客様の流れによって、接客や説明の進め方は変わります。人員の確保だけでなく、商材理解、役割分担、当日の情報共有が重要です。','CDMでは、通信関連を含む量販店・催事会場での経験をもとに、接客・商談・クロージングや現場運営を支援します。'])}</div>`)+
@@ -99,11 +103,11 @@ section('ご相談時に伺いたいこと',list(['会場の所在地と開催�
 
 'numbers.html':page('数字で見るCDM','2025年2月設立。システム販売・営業代行・販促支援の3領域から、現場と事業を支援します。',
 section('CDMの現在',numbers(),{tone:'accent-band'})+
-section('数字の先にある、仕事。',columns([['2025年2月に設立','営業の現場経験をもとにスタートした若い会社です。'],['3つの事業領域','売る・届ける・管理する。システム販売、営業代行、販促支援を通じて、現場の課題に向き合います。'],['積み重ねを大切に','会社の規模ではなく、一つひとつの仕事と信頼を積み重ねる姿勢を大切にしています。']])+related([['company.html','会社概要'],['history.html','沿革'],['business.html','事業内容']])),'company'),
+section('数字の先にある、仕事。',columns([['2025年2月に設立','営業の現場経験をもとにスタートした若い会社です。'],['3つの事業領域','システム、営業代行、販促支援を通じて、現場の課題に向き合います。'],['積み重ねを大切に','会社の規模ではなく、一つひとつの仕事と信頼を積み重ねる姿勢を大切にしています。']])+related([['company.html','会社概要'],['history.html','沿革'],['business.html','事業内容']])),'company'),
 
 'quality.html':page('品質管理・コンプライアンス','条件を明確にし、ルールを守り、状況を共有する。安心して継続できる現場づくりのために大切にしていること。',
 section('実行の前に、認識を揃える。',rows([['業務・契約条件の明確化','業務範囲、役割、報酬発生条件、契約期間、報告方法を事前に確認します。曖昧な条件のまま実行を始めないことを大切にします。'],['商材・運営ルールの確認','商品・サービスの説明内容、会場ルール、顧客対応上の注意点を確認し、担当者に共有します。'],['状況の報告・課題の共有','実施した活動と現場の課題を共有し、気づきや懸念があれば確認と改善につなげます。'],['情報の取り扱い','個人情報や業務情報は、必要な目的・範囲に限定して取り扱う方針です。取り扱い条件は案件ごとに確認します。'],['誠実な顧客対応','お客様の意向と理解を尊重し、誤解を招く説明や、実態と異なる成果の提示を避けます。']]))+
-section('営業・販促・システム、それぞれの確認。',columns([['営業代行','顧客情報の扱い、連絡方法、営業権限、商談・契約の確認手順、報告方法を揃えます。'],['販促支援','販売条件、会場ルール、担当業務、研修、当日の連絡・判断の体制を揃えます。'],['システム販売','機能範囲、利用権限、データの管理、保守・サポート、契約終了時の取り扱いを確認します。']]),{tone:'soft'})+
+section('事業ごとに確認すること',columns([['システム','機能範囲、利用権限、データの管理、保守・サポート、契約終了時の取り扱いを確認します。'],['営業代行','顧客情報の扱い、連絡方法、営業権限、商談・契約の確認手順、報告方法を揃えます。'],['販促支援','販売条件、会場ルール、担当業務、研修、当日の連絡・判断の体制を揃えます。']]),{tone:'soft'})+
 section('方針・ご相談',related([['privacy.html','プライバシーポリシー'],['flow.html','支援の流れ'],[consult('事業のご相談'),'業務条件について相談']])), 'business'),
 
 'flow.html':page('支援の流れ','お問い合わせから、ヒアリング・ご提案・支援開始・改善まで。合意した条件と役割に沿って進めます。',

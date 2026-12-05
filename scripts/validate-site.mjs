@@ -3,6 +3,7 @@ import {readFile,access,readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import {products} from './products.mjs';
+import {guides} from './fieldwork-data.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const stylesheet=await readFile(resolve(root,'assets/site.css'),'utf8');
 const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
@@ -12,7 +13,7 @@ const redirects={'apomakase.html':'gate'};
 const files=(await readdir(root)).filter(f=>f.endsWith('.html') && !(f in redirects));
 for(const [from,to] of Object.entries(redirects)){const r=await readFile(resolve(root,from),'utf8');assert(r.includes(`url=${to}`)&&r.includes('noindex'),`${from}: redirects to ${to}`);}
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
-assert.equal(files.length,37,'36 content pages and 404');
+assert.equal(files.length,37 + 2 + guides.length,'従来のページ、仕事一覧、各ガイドを収録');
 const ids=new Map();
 const titles=new Set();
 const destinations=new Map();
@@ -84,6 +85,17 @@ for(const amount of ['10,000円','1,000円']) assert(crm.includes(amount),`CDM B
 assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
 assert(home.includes('id="cdm-base"') && home.includes('class="series-hero corporate-hero"'),'corporate home links to the product catalog');
+assert(home.includes('<h1 id="series-heading"><span>仕組みと現場で</span><span>営業を支援する</span></h1>'), '指定の会社コピー');
+assert.deepEqual([...home.matchAll(/data-series-select="([^"]+)"/g)].map(m=>m[1]), ['operations','sales','promotion'], '会社の事業順');
+assert(!home.match(/(?:神奈川県|平塚市)を拠点/), 'トップの代表紹介に拠点の前置きを入れない');
+assert(!documents.get('message.html').match(/(?:神奈川県|平塚市)を拠点/), '代表メッセージに拠点の前置きを入れない');
+const directory = documents.get('fieldwork.html');
+for (const guide of guides) {
+  const file = 'work-' + guide.key + '.html';
+  assert(directory.includes(`href="${file}"`) && home.includes(`href="${file}"`), file + ' を一覧とトップから開ける');
+  const article = documents.get(file);
+  assert(article.includes(guide.title) && article.includes(guide.tool) && article.includes(guide.next) && article.includes('scope="row"'), file + ' に固有の解説と確認例がある');
+}
 const catalog = documents.get('products.html');
 for (const id of ['series-guide','guide-gate','guide-front','guide-base']) assert(ids.get('products.html').has(id), `catalog: ${id} reachable`);
 assert(catalog.includes('class="series-hero catalog-hero"') && !home.includes('id="stage-gate"'),'product introduction has its own entry');

@@ -30,7 +30,7 @@ for(const [file,html] of documents){
   assert.equal(pageIds.length,new Set(pageIds).size,`${file}: unique ids`); ids.set(file,new Set(pageIds));
   const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert(schema.some(s=>s['@type']==='Organization'),`${file}: organization schema`);
-  for(const match of html.matchAll(/\bsrc="([^"]+)"/g)) {
+  for(const match of html.matchAll(/(?:\bsrc|data-motion-src)="([^"]+)"/g)) {
     if (/^https?:\/\//.test(match[1])) continue;
     await access(resolve(root,match[1].split('?')[0]));
   }
@@ -60,7 +60,10 @@ for(const d of ['soudan/',...(await readdir(resolve(root,'soudan/articles'),{wit
 assert(!sitemap.includes('404.html'),'404 excluded from sitemap');
 assert(documents.get('404.html').includes('<base href="/">'),'404 links and assets resolve from root, even for an unknown nested URL');
 assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses supplied logo, not generated hero');
-assert.equal((documents.get('index.html').match(/class="service-number"/g)||[]).length,3,'all business numbers use the same structure');
+const home = documents.get('index.html');
+for (const id of ['service','select-sales','select-promotion','select-operations','field-cases','about-cdm','flow']) assert(ids.get('index.html').has(id), `TOP: ${id} reachable`);
+assert.equal((home.match(/class="story-slide"/g)||[]).length,3,'TOP includes the three support stories');
+for (const file of ['case-sales.html','case-crm.html#gym-story','case-promotion.html']) assert(home.includes(`href="${file}"`),`TOP links to ${file}`);
 assert(documents.get('index.html').includes('href="products.html"'),'product catalog is reachable from TOP');
 assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,5,'all five offers appear in the catalog');
 assert.equal(products.length,5,'five confirmed products');
@@ -80,7 +83,10 @@ const crm=documents.get('systems.html');
 for(const amount of ['10,000円','1,000円']) assert(crm.includes(amount),`CDM BASE pricing: ${amount}`);
 assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
-assert(documents.get('index.html').includes('id="cdm-base"') && documents.get('index.html').includes('href="base/"'),'TOP features CDM BASE');
+assert(home.includes('id="cdm-base"') && home.includes('class="series-hero corporate-hero"'),'corporate home links to the product catalog');
+const catalog = documents.get('products.html');
+for (const id of ['series-guide','guide-gate','guide-front','guide-base']) assert(ids.get('products.html').has(id), `catalog: ${id} reachable`);
+assert(catalog.includes('class="series-hero catalog-hero"') && !home.includes('id="stage-gate"'),'product introduction has its own entry');
 assert(documents.get('contact.html').includes('このフォームから直接送信はされません'),'form explains mail workflow');
 assert(documents.get('contact.html').includes('営業・勧誘・売り込みを目的としたお問い合わせはご遠慮ください。返信いたしません。'),'contact page declines sales pitches');
 for(const [file,html] of documents) assert(html.includes('class="menu-toggle"') && html.includes('aria-label="メインナビゲーション"'),`${file}: hamburger menu`);

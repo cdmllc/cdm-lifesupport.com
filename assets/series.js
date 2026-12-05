@@ -19,6 +19,7 @@ if (series) {
   function syncMotion() {
     const canMove = !motion.matches && !economical && visible && !document.hidden;
     frames.forEach((frame, i) => {
+      if (!frame) return;
       let film = frame.querySelector('video');
       if (!canMove || i !== active || !(playing || manualAnimation)) {
         if (film) {
@@ -55,7 +56,7 @@ if (series) {
 
   function select(index, animateOnce = false) {
     manualAnimation = animateOnce;
-    const film = frames[index].querySelector('video');
+    const film = frames[index]?.querySelector('video');
     if (active !== index && film?.readyState) film.currentTime = 0;
     active = index;
     tabs.forEach((tab, i) => {
@@ -76,7 +77,7 @@ if (series) {
     schedule();
   }
 
-  for (const frame of frames) {
+  for (const frame of frames.filter(Boolean)) {
     const img = frame.querySelector('img');
     if (!img.complete) {
       img.addEventListener('load', syncMotion, {once:true});
@@ -128,6 +129,23 @@ if (series) {
     }).observe(stage);
   }
   document.addEventListener('visibilitychange', schedule);
+  // 画像の横スワイプで切り替え、縦スクロールや拡大操作はブラウザーに任せる。
+  let swipe = null;
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary) { swipe = null; return; }
+    if (event.pointerType === 'mouse' || !event.target.closest('.series-crop')) return;
+    swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  });
+  stage.addEventListener('pointercancel', () => { swipe = null; });
+  stage.addEventListener('pointerup', event => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    setPlaying(false);
+    select((active + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length, true);
+  });
   stage.addEventListener('pointermove', event => {
     if (motion.matches || event.pointerType !== 'mouse') return;
     const bounds = stage.getBoundingClientRect();

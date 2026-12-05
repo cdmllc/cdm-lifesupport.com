@@ -62,7 +62,7 @@ export const products = [
 
 export const productRail = () => `<div class="product-rail">${products.map(item => `<a href="${item.url}"><span>${item.number}</span><strong>${item.name}</strong>${arrow}</a>`).join('')}</div>${link('products.html','商品・料金をすべて見る')}`;
 
-export const productList = () => `<div class="product-list">${products.map(item => `<article class="product-row"><div class="product-row-id"><span>${item.number}</span><span>${item.label}</span></div><div class="product-row-main"><h3><a href="${item.url}">${item.name}</a></h3><p>${item.summary}</p></div><div class="product-row-price"><strong>${item.price}</strong><span>${item.tax}</span>${link(item.url,'詳しく見る')}</div></article>`).join('')}</div>`;
+export const productList = () => `<div class="product-list">${products.map(item => `<article class="product-row" id="guide-${({crm:'base',website:'front'})[item.key]||item.key}"><div class="product-row-id"><span>${item.number}</span><span>${item.label}</span></div><div class="product-row-main"><h3><a href="${item.url}">${item.name}</a></h3><p>${item.summary}</p></div><div class="product-row-price"><strong>${item.price}</strong><span>${item.tax}</span>${link(item.url,'詳しく見る')}</div></article>`).join('')}</div>`;
 
 const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile) :
   section('このサービスで整えること',`<div class="prose">${paras([item.intro])}</div>`)+

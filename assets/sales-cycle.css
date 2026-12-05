@@ -8,7 +8,9 @@ html:not(.js-ready) {scroll-behavior:auto}
 .cycle-control {border:0;padding:0;margin:0;min-width:0;position:relative;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);grid-template-rows:auto 1fr;align-items:start}
 .cycle-control legend,.cycle-radio {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
 .cycle-control .opening-text {grid-area:1/1;padding:clamp(25px,3.1vw,48px) 0 0 clamp(25px,3.1vw,48px);align-self:start}
-.cycle-opening h1 {font-size:clamp(31px,10.8cqi,62px);line-height:1.23}
+.cycle-opening #cycle-title {font-size:clamp(31px,10.8cqi,62px);line-height:1.23}
+.cycle-opening #cycle-title{margin:0;color:var(--type);font-weight:900;letter-spacing:-.056em}
+.cycle-opening #cycle-title span{display:block}
 .cycle-opening .opening-label {margin-bottom:13px}
 .cycle-opening .opening-lead {margin-top:15px;line-height:1.85}
 .cycle-index {display:inline-flex;align-items:center;gap:.7em;min-height:40px;margin-top:8px;padding:0;color:#b6e5ff;background:none;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:700}
@@ -81,7 +83,7 @@ html:not(.js-ready) {scroll-behavior:auto}
 .cycle-detail {grid-area:1/1;transition-property:none;visibility:hidden;pointer-events:none;padding-top:16px;color:#e1eef7}
 .cycle-detail-name {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;color:white}
 .cycle-detail-name>span {color:#95d7f8;font:700 13px/1.4 var(--display);white-space:nowrap}
-.cycle-detail h2 {color:white;font-size:clamp(18px,1.8vw,26px);line-height:1.4;letter-spacing:-.04em}
+.cycle-detail h3 {color:white;font-size:clamp(18px,1.8vw,26px);line-height:1.4;letter-spacing:-.04em}
 .cycle-detail-name small {font-size:11px;color:#b2cfe0}
 .cycle-detail p {font-size:clamp(13px,1.03vw,15px);line-height:1.8;margin:9px 0 0}
 .cycle-detail .cycle-handoff {color:#d7e7f2;margin-top:7px}
@@ -120,7 +122,7 @@ html:not(.js-ready) {scroll-behavior:auto}
 @media (max-width:720px) {
   .cycle-control {display:flex;flex-direction:column;align-items:stretch}
   .cycle-control .opening-text {align-self:stretch;padding:21px 20px 0}
-  .cycle-opening h1 {font-size:clamp(30px,10cqi,44px)}
+  .cycle-opening #cycle-title {font-size:clamp(30px,10cqi,44px)}
   .cycle-opening .opening-label {margin-bottom:7px}
   .cycle-opening .opening-lead {margin-top:10px;line-height:1.72}
   .cycle-figure {order:1;padding:0 10px;align-self:stretch}

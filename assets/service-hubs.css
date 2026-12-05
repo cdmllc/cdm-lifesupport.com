@@ -53,8 +53,14 @@
 @media (prefers-reduced-motion: reduce) {
   .hub-card, .hub-card-link span {transition: none}
 }
-.hub-site .hub-card-art {background: #f4f5f7}
-.hub-site .hub-card-art img {object-fit: contain}
+.hub-gate .hub-card-art {background:#e4eff3}
+.hub-gate .hub-card-art img,.hub-front .hub-card-art img {object-fit:contain}
+.hub-front {grid-column:1/-1}
+.hub-front .hub-card-art {background:#eff1f6}
+.hub-front-links {display:flex;flex-wrap:wrap;gap:0 20px}
+.hub-front-links a {min-height:44px;text-underline-offset:.3em}
+@media (min-width:921px){.hub-front {grid-template-columns:minmax(0, .58fr) minmax(0,2.62fr)}}
+@media (min-width:651px) and (max-width:920px){.hub-front {grid-template-columns:minmax(0,.65fr) minmax(0,1fr);grid-template-rows:auto}}
 .hub-card-art[aria-busy=true]::after {content: ""; position: absolute; inset: 0; background: linear-gradient(100deg,#dce7ef 20%,#f1f7fb 45%,#dce7ef 70%); background-size: 220% 100%; animation: hub-load 1.4s ease infinite; pointer-events: none}
 @keyframes hub-load {from {background-position: 100% 0} to {background-position: -100% 0}}
 .hub-return {display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px; margin-top: 10px}
@@ -99,3 +105,5 @@
 .hub-try .btn.secondary::before {background:rgba(255,255,255,.14)}
 .hub-try .btn.secondary:hover {color:#fff}
 @media (max-width:760px) {.hub-try {grid-template-columns:1fr}}
+.hub-front .hub-card-art {background:#f0e8db}
+.hub-front .hub-card-art img {object-fit:contain}

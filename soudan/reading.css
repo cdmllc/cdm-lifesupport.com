@@ -1,0 +1,79 @@
+/* 相談室の共通ナビ。記事は同じ目次を画面幅に応じて使う。 */
+#nav > .company-nav {
+  display: none;
+}
+@media (max-width: 1120px) {
+  .nav.open {
+    max-height: calc(100vh - 112px);
+    max-height: calc(100dvh - 112px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 4px;
+  }
+  .nav.open > * {
+    flex: none;
+  }
+  .nav.open .drop {
+    display: block;
+  }
+  .nav.open .drop summary {
+    width: 100%;
+  }
+  .nav.open .drop ul {
+    min-width: 0;
+    padding: 0 0 6px;
+    animation: none;
+  }
+  .nav.open .drop li a {
+    min-height: 44px;
+    align-items: center;
+  }
+  #nav.open > .company-nav {
+    display: flex;
+    border-top: 1px solid #43453b;
+    margin-top: 4px;
+  }
+  .article-contents {
+    margin-top: 24px;
+    padding-inline: 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper);
+  }
+  .article-contents > summary {
+    min-height: 48px;
+    padding-block: 12px;
+    font-weight: 800;
+  }
+  .article-contents .toc {
+    display: block;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .article-contents .toc p {
+    display: none;
+  }
+  .article-contents .toc a {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+@media (max-width: 375px) {
+  .bigname {
+    font-size: 15vw;
+  }
+  .header-row {
+    width: calc(100% - 24px);
+    gap: 6px;
+  }
+  .header-row .brand {
+    gap: 5px;
+    font-size: 17px;
+  }
+  .header-row .cta {
+    padding-inline: 10px;
+  }
+  .header-row .menu-btn {
+    padding-inline: 8px;
+  }
+}

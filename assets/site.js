@@ -265,7 +265,8 @@ if (!reduceMotion) {
     if (!a || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+    const productPage = /\/(?:base\/|gate\/|front\/|website\.html|lp\.html)$/.test(url.pathname);
+    if (url.origin !== location.origin || productPage || (url.pathname === location.pathname && url.search === location.search)) return;
     event.preventDefault();
     veil.classList.add('is-leaving');
     setTimeout(() => {location.href = url.href;}, 420);

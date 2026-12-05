@@ -1,0 +1,19 @@
+/* 会社と三商品のロゴ表記に共通の書体を使う。図形は各ブランドのものを残す。 */
+:root {--cdm-wordmark:Georgia,"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif}
+.nav .header-brand-name,
+body:has(.connection-hero) .nav .header-brand-name,
+.connection-hero .connection-bar nav strong,
+header .brand:has(.brand-icon),
+header .brand:has(.brand-mark),
+.header .base-wordmark {
+  font-family:var(--cdm-wordmark);
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.15;
+}
+header .brand:has(.brand-icon),
+header .brand:has(.brand-mark),
+.header .base-wordmark {font-size:clamp(20px,2vw,30px)}
+.header .brand:has(.base-wordmark) {gap:8px;white-space:nowrap;text-decoration:none}
+.header .base-monogram {width:clamp(20px,2.3vw,34px);height:clamp(28px,3vw,43px)}
+

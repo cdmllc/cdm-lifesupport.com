@@ -1,5 +1,4 @@
 import {link} from './ui.mjs';
-import {salesCycle} from './sales-cycle.mjs';
 
 const covers = {
   'sales.html': {
@@ -12,15 +11,10 @@ const covers = {
     lead:'催事や量販店で、声かけ、商品説明、商談を担います。開催前の準備から当日のスタッフ配置、その後の振り返りまでご相談いただけます。',
     action:['#retail-scope','売り場で任せられること']
   },
-  'systems.html': {
-    mood:'base', label:'CDM BASE ／ 紹介営業の顧客管理', lines:['誰の紹介か。','次に誰が動くか。'],
-    lead:'紹介元、案件の進捗、次に連絡する日を一つに。商談が終わった後も、紹介してくれた方へ経過を返せるようにする顧客管理システムです。',
-    action:['#base-functions','機能を確認する'], more:['base/','登録なしで試す']
-  },
-  'gate.html': {
-    mood:'gate', label:'CDM GATE ／ アポ獲得代行', lines:['会いたい相手と、','商談の約束を。'],
-    lead:'会いたい相手と空いている日時を伺い、候補探し、声かけ、日程調整までを代行します。標準条件で月5アポを保証。届かない月は、届くまで続けます。',
-    action:['#apply','無料で相談する'], more:['#roles','任せられる範囲を見る']
+  'business-systems.html': {
+    mood:'base', label:'システム開発', lines:['営業の現場に、','使える仕組みを。'],
+    lead:'顧客管理はCDM BASE、ホームページ・LP制作はCDM FRONT。新しい商談を増やすところから任せたい方には、営業代行のCDM GATEがあります。',
+    action:['#capabilities','目的から商品を選ぶ'], related:[['gate/','CDM GATEを見る'],['base/','CDM BASEを見る']]
   },
   'website.html': {
     mood:'website', label:'CDM FRONT ／ ホームページ制作', lines:['会社の仕事が','伝わるサイトを。'],
@@ -62,12 +56,11 @@ const captions = {
 };
 
 export function serviceCover(file) {
-  if (file === 'business-systems.html') return salesCycle();
   const c = covers[file];
   if (!c) return '';
   return `<header class="service-opening opening-${c.mood}"><div class="opening-text">
     <p class="opening-label">${c.label}</p><h1>${c.lines.map(line=>`<span>${line}</span>`).join('')}</h1>
-    <p class="opening-lead">${c.lead}</p><div class="opening-actions">${link(...c.action,'opening-primary')}${c.more ? link(...c.more,'opening-secondary') : ''}</div></div>
+    <p class="opening-lead">${c.lead}</p><div class="opening-actions">${link(...c.action,'opening-primary')}${(c.related || (c.more ? [c.more] : [])).map(route=>link(...route,'opening-secondary')).join('')}</div></div>
     <figure class="opening-figure"><div class="opening-stage"${['sales','retail'].includes(c.mood) ? ' data-media-frame' : ''}>${coverArt[c.mood]()}</div><figcaption>${captions[c.mood]}</figcaption></figure></header>`;
 }
 

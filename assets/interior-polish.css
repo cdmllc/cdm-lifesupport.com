@@ -1,0 +1,504 @@
+/* 会社サイトの下層ページ。文字の組版と余白を共通にし、表紙の色と素材を各事業で変える。 */
+.interior-page {
+  --editorial-ink: #142c3d;
+  --editorial-text: #344a57;
+  --editorial-accent: #245d76;
+  --editorial-rule: #cdd9de;
+  --editorial-paper: #f1f5f5;
+  --editorial-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Shippori Mincho B1", serif;
+}
+.interior-page:is([data-section="about"],[data-section="company"]) {
+  --editorial-accent: #775236;
+  --editorial-rule: #d9d3c9;
+  --editorial-paper: #f4f2ed;
+}
+.interior-page:is([data-section="cases"],[data-section="recruit"]) {
+  --editorial-accent: #35675b;
+  --editorial-rule: #cdd9d3;
+  --editorial-paper: #eff4ef;
+}
+.interior-page[data-section="news"] {
+  --editorial-accent: #425676;
+  --editorial-rule: #d0d8e2;
+  --editorial-paper: #eff2f7;
+}
+
+/* パンくずは細い罫線、章内ナビは太い下線で現在地を表示する。 */
+.interior-page .breadcrumbs,
+.interior-page .page-top:has(.chapter-cover,.service-opening) .breadcrumbs { padding-block: .7rem; }
+.interior-page .breadcrumbs ol { gap: .3rem .55rem; color: #4c5c66; line-height: 1.65; }
+.interior-page .breadcrumbs li { gap: .55rem; }
+.interior-page .breadcrumbs li+li::before { width: .6rem; background: #a4b2b9; }
+.interior-page .breadcrumbs a,
+.interior-page .breadcrumbs [aria-current] { padding: .5rem 0; border: 0; border-radius: 0; background: transparent; color: inherit; }
+.interior-page .breadcrumbs [aria-current] { color: var(--editorial-ink); }
+.interior-page .breadcrumbs a:hover { color: var(--editorial-accent); text-decoration: underline; text-underline-offset: .22em; }
+.interior-page .section-nav {
+  align-items: stretch; gap: .15rem clamp(.45rem,1.3vw,1.25rem); padding: .45rem 0 0;
+  border-bottom: 1px solid var(--editorial-rule); scrollbar-width: thin; scrollbar-color: #adbdc4 transparent;
+}
+.interior-page .section-nav a {
+  display: inline-flex; align-items: center; min-height: 46px; padding: .5rem .3rem;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: #475862; background: transparent;
+}
+.interior-page .section-nav a:is([aria-current],:hover) { color: var(--editorial-accent); border-bottom-color: currentColor; }
+.interior-page .section-nav a:focus-visible { outline-offset: -3px; }
+
+/* 見開きの文字面と写真面。文字は常に表示し、動きは右側の素材だけに付ける。 */
+.interior-page .page-top :is(.chapter-cover,.service-opening) {
+  border: 1px solid var(--editorial-rule); border-radius: 5px;
+  background: var(--editorial-paper); isolation: isolate;
+}
+.interior-page .chapter-cover>div:first-child,
+.interior-page .page-top .opening-text { padding: clamp(26px,4.4vw,70px); }
+.interior-page .page-top :is(.chapter-cover,.service-opening) h1,
+.interior-page .page-hero h1 {
+  margin: 0; color: var(--editorial-ink); font-family: var(--editorial-serif);
+  font-weight: 700; letter-spacing: -.045em; line-height: 1.38;
+}
+.interior-page .chapter-cover h1 { font-size: clamp(30px,3.65vw,60px); }
+.interior-page .page-top .service-opening h1 { font-size: clamp(27px,9.4cqi,67px); }
+.interior-page :is(.chapter-lead,.opening-lead) {
+  color: var(--editorial-text); font-size: clamp(15px,1.12vw,17px); line-height: 1.95;
+}
+.interior-page .page-top :is(.opening-label,.case-cover-label,.chapter-jump) { color: var(--editorial-accent); }
+.interior-page .page-top .opening-primary {
+  min-height: 46px; padding-inline: 20px; border-radius: 3px; color: white; background: #14384c;
+}
+.interior-page .page-top .opening-secondary {
+  min-height: 44px; color: #1f5069; text-decoration-thickness: 1px!important;
+}
+.interior-page .chapter-art { min-height: clamp(225px,24vw,350px); }
+.interior-page :is(.chapter-art,.opening-figure) figcaption {
+  bottom: 12px; right: 12px; background: #102735df; border: 1px solid #ffffff4d;
+  padding: 4px 8px; color: #fff; line-height: 1.6;
+}
+.interior-page .chapter-identity .chapter-art {
+  padding: clamp(20px,3vw,48px); align-items: end; justify-items: start;
+  background: #0b2437 url("company/connection.jpg") 74% 52% / cover no-repeat;
+}
+.interior-page .chapter-identity .chapter-logo {
+  position: relative; width: 46%; max-width: 235px; max-height: 70%;
+  filter: brightness(0) invert(1); object-fit: contain; object-position: left bottom;
+}
+.interior-page .chapter-history .chapter-art {
+  background: repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#9caeb348 calc(12.5% - 1px) 12.5%),
+    linear-gradient(135deg,#e7ede9,#c9d8d9);
+}
+.interior-page .chapter-year { padding: 26px; color: #284656; }
+.interior-page .chapter-year strong { font-family: Georgia,serif; font-style: italic; font-weight: 500; font-size: clamp(55px,7.5vw,112px); }
+.interior-page .chapter-year small { color: #354c56; letter-spacing: .08em; }
+.interior-page .chapter-sectors .sector-strip { grid-template-columns: .8fr 1.25fr 1fr; gap: 2px; }
+.interior-page .chapter-sectors .sector-strip>div:first-child { background: #244e67; }
+.interior-page .chapter-sectors .sector-strip>div:first-child img { height: 82%; top: 9%; width: 160%; max-width: none; left: -30%; }
+.interior-page .chapter-person .chapter-art>img { object-position: center 27%; }
+.interior-page .page-top .opening-base .opening-stage {
+  background: radial-gradient(ellipse at 78% 12%,#497a8e 0%,#23485e 49%,#142c3a 100%);
+}
+.interior-page .page-top .base-sheet {
+  width: 78%; margin-block: 22px; border-width: 2px;
+  transform: perspective(950px) rotateY(-6deg) rotateZ(-2deg);
+  box-shadow: 5px 18px 34px #0a1c2a52,13px 8px 0 #b1d0db18;
+}
+.interior-page .page-top .opening-sales,.interior-page .page-top .opening-retail { background: #f3f1ec; }
+.interior-page .page-top .opening-manual { background: #f5f2eb; }
+.interior-page .page-top .opening-lp { background: #f1f2f6; }
+.interior-page .chapter-manual .chapter-art {
+  background: repeating-linear-gradient(0deg,transparent 0 22px,#c3cacc55 22px 23px),
+    linear-gradient(120deg,#e7ebe7,#dadfdc);
+}
+.interior-page .sample-devices { border: 1px solid var(--editorial-rule); border-radius: 5px; }
+.interior-page .sample-devices figcaption { color: var(--editorial-text); background: var(--editorial-paper); }
+
+/* 仕事ガイドは手元で使うチェックシートとしてまとめる。表紙には業務別の画像を添える。 */
+.interior-page .guide-cover {
+  position: relative;
+  --guide-scene: url("company/operations-small.webp");
+}
+.interior-page .guide-sales { --guide-scene: url("editorial/sales-720.webp"); }
+.interior-page .guide-promotion { --guide-scene: url("editorial/retail-720.webp"); }
+.interior-page .guide-cover::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 58%;
+  background: linear-gradient(#173b4c47,#173b4c47),var(--guide-scene) center / cover no-repeat;
+}
+.interior-page .guide-cover .guide-plate {
+  position: relative; width: auto; margin: clamp(16px,2.7vw,42px);
+  padding: clamp(17px,2vw,34px); border: 1px solid #b6c6c8; border-top: 3px solid #446b74;
+  background: #fbfcfa; border-radius: 1px; box-shadow: 4px 5px 0 #d5deddc9,6px 9px 20px #172c3d26;
+}
+.interior-page .work-overview.work-context {
+  border-left: 3px solid #587a88; background: var(--editorial-paper); color: var(--editorial-text);
+}
+.interior-page .work-tool thead { background: #284c5b; }
+.interior-page .work-tool tbody th { background: #edf2f1; color: #254754; }
+.interior-page .field-card { overflow: hidden; border: 1px solid var(--editorial-rule); border-radius: 5px; }
+.interior-page :is(.work-heading,.work-tool,.work-overview) h2 { color: var(--editorial-ink); }
+.interior-page .contact-routes {
+  background: repeating-linear-gradient(135deg,transparent 0 40px,#7bafb910 40px 41px),#214759;
+}
+.interior-page .contact-routes a { min-height: 48px; }
+.interior-page .contact-routes a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+/* 本文。情報の粒度が違う各章で同じ書体、読み幅、罫線を使う。 */
+.interior-page main>.section { padding-block: clamp(46px,6.25vw,96px); }
+.interior-page main>.section.soft { background: var(--editorial-paper); }
+.interior-page main>.section .wrap>h2 {
+  max-width: 27em; color: var(--editorial-ink); margin-bottom: clamp(24px,3.1vw,48px);
+  font-size: clamp(27px,3.1vw,46px); line-height: 1.5; font-weight: 700; letter-spacing: -.035em;
+}
+.interior-page :is(.section-intro,.prose) { max-width: 48em; }
+.interior-page :is(.prose,.company-data,.faq-list) :is(p,li,dd) { color: var(--editorial-text); line-height: 1.98; }
+.interior-page .prose p+p { margin-top: 1.15em; }
+.interior-page .prose h2,.interior-page .prose h3 { color: var(--editorial-ink); }
+.interior-page .columns article {
+  background: #fff; border: 1px solid var(--editorial-rule); border-top: 3px solid var(--editorial-accent);
+  border-radius: 3px; padding: clamp(20px,2.45vw,37px);
+}
+.interior-page .columns h3 { color: var(--editorial-ink); font-size: clamp(18px,1.55vw,24px); }
+.interior-page .numbered-row :is(.row-num,.number),.interior-page .company-data dt,.interior-page .timeline time { color: var(--editorial-accent); }
+.interior-page .numbered-row:hover h3 { transform: none; }
+.interior-page .company-data,.interior-page .faq-list,.interior-page .news-list { border-top: 2px solid var(--editorial-ink); }
+.interior-page .company-data>div,.interior-page .faq-list details,.interior-page .news-row { border-bottom-color: var(--editorial-rule); }
+.interior-page .company-data dd { overflow-wrap: anywhere; }
+.interior-page .owner-note-facts div { min-width: 0; }
+.interior-page .owner-note-facts dd { min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+.interior-page .related { gap: 4px 24px; }
+.interior-page .related a { min-height: 44px; line-height: 1.55; }
+.interior-page .faq-list summary:focus-visible { outline-offset: -3px; }
+.interior-page .faq-list details[open] { background: var(--editorial-paper); }
+.interior-page .faq-list details[open]>:is(summary,p) { padding-inline: clamp(12px,2vw,24px); }
+.interior-page .news-row time,.interior-page .article-meta { color: var(--editorial-accent); font-variant-numeric: tabular-nums; }
+.interior-page .news-category { border-color: var(--editorial-rule); color: var(--editorial-accent); letter-spacing: .04em; }
+.interior-page .article-meta { align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--editorial-rule); }
+.interior-page[data-section="policy"] .page-hero,
+.interior-page[data-section="error"] .page-hero {
+  padding-block: clamp(28px,4.8vw,76px);
+  border-block: 1px solid var(--editorial-rule);
+}
+.interior-page[data-section="policy"] .page-hero::after,.interior-page[data-section="error"] .page-hero::after { display: none; }
+.interior-page .page-hero h1 { margin-bottom: 12px; font-size: clamp(28px,4.5vw,70px); }
+.interior-page[data-section="policy"] .prose h2 { padding-top: 1.1em; border-top: 1px solid var(--editorial-rule); }
+
+@media (min-width: 901px) {
+  .interior-page main>.section .wrap:has(>h2:first-child+.prose:last-child) {
+    display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); gap: 0 clamp(36px,6vw,100px);
+    align-items: start;
+  }
+  .interior-page main>.section .wrap:has(>.prose)>h2 { font-size: clamp(25px,2.35vw,37px); }
+}
+@media (max-width: 720px) {
+  .interior-page .breadcrumbs,.interior-page .page-top:has(.chapter-cover,.service-opening) .breadcrumbs { padding-block: .35rem; }
+  .interior-page .chapter-cover>div:first-child,.interior-page .page-top .opening-text { padding: 22px clamp(17px,5.6vw,34px); }
+  .interior-page .chapter-cover h1 { font-size: clamp(27px,6.7vw,39px); }
+  .interior-page .page-top .service-opening h1 { font-size: clamp(23px,8.2cqi,41px); }
+  .interior-page :is(.chapter-lead,.opening-lead) { font-size: 15px; line-height: 1.8; }
+  .interior-page .chapter-art { min-height: 0; height: clamp(134px,39vw,230px); }
+  .interior-page .chapter-identity .chapter-art { background-position: 74% 45%; }
+  .interior-page .chapter-identity .chapter-logo { width: 31%; }
+  .interior-page .page-top .base-sheet { width: 64%; margin-block: 10px; }
+  .interior-page .guide-cover::before { inset: 44% 0 0; }
+  .interior-page .guide-cover>div:first-child { position: relative; background: var(--editorial-paper); }
+  .interior-page .guide-cover .guide-plate { margin: 17px clamp(20px,7vw,44px); padding: 14px 19px; }
+  .interior-page .section-nav a { min-height: 44px; }
+  .interior-page .page-top :is(.opening-actions,.case-cover-links) { gap: 3px 14px; }
+  .interior-page .page-top .opening-primary { min-height: 44px; padding-inline: 15px; }
+  .interior-page :is(.chapter-art,.opening-figure) figcaption { bottom: 6px; right: 6px; }
+  .interior-page main>.section .wrap>h2 { line-height: 1.52; }
+}
+@media (max-width: 420px) {
+  .interior-page .owner-note-grid { grid-template-columns: minmax(0,1fr); }
+  .interior-page .owner-note-photo { width: 92px; }
+}
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .interior-page .page-top :is(.chapter-sales,.chapter-retail,.chapter-person,.case-cover) .chapter-art>img,
+  .interior-page .page-top :is(.opening-retail,.opening-sales) .opening-stage>img { animation: editorial-lens 1.45s cubic-bezier(.18,.67,.22,1) both; }
+  @keyframes editorial-lens { from { transform: scale(1.055); } to { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interior-page .section-nav a,.interior-page .breadcrumbs li,.interior-page .page-top figure>img { animation: none; transition: none; }
+}
+
+/* 本文の索引・図版・工程表。写真、比較表、手順でそれぞれ読み進め方を変える。 */
+.interior-page {
+  --body-night: #122c38;
+  --body-sea: #326b73;
+  --body-tint: #e6eff0;
+}
+.interior-page main>.section .wrap>h2,
+.interior-page :is(.work-tool,.work-overview,.work-heading,.hub-choices) h2 {
+  font-family: var(--editorial-serif);
+  font-feature-settings: "palt";
+  text-wrap: pretty;
+}
+.interior-page .section-label { color: var(--editorial-accent); }
+.interior-page .section :is(.related,.type-grid) a:focus-visible,
+.interior-page :is(.field-card a,.work-links a,.case-photo-copy a):focus-visible {
+  outline: 3px solid #246980;
+  outline-offset: 3px;
+}
+.interior-page .section .related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr));
+  gap: 0 clamp(22px,3vw,48px);
+  margin-top: clamp(24px,3.5vw,52px);
+}
+.interior-page .section .related>a {
+  justify-content: space-between; padding: .95em 0;
+  border-block-start: 1px solid var(--editorial-rule);
+  color: var(--editorial-ink); text-decoration: none;
+}
+.interior-page .section .related>a:hover { border-color: var(--editorial-accent); color: var(--editorial-accent); }
+
+/* 二事業の入口。説明の文字面と、商材・商談を表す写真面を上下で分ける。 */
+.interior-page .service-grid:has(#systems-business) { gap: clamp(14px,2.6vw,40px); }
+.interior-page .service-grid:has(#systems-business) .service-card {
+  --service-photo: url("company/hero-crm-small.webp");
+  display: grid; align-content: start; grid-template-columns: minmax(0,1fr);
+  padding: 0 0 clamp(18px,2.4vw,38px);
+  border: 0; border-bottom: 2px solid var(--editorial-ink); border-radius: 0;
+  background: var(--editorial-paper); transform: none;
+}
+.interior-page .service-grid:has(#systems-business) .service-card+article { --service-photo: url("editorial/sales-720.webp"); }
+.interior-page .service-grid:has(#systems-business) .service-card::before {
+  position: static; display: block; aspect-ratio: 2.65;
+  background: var(--service-photo) center 50% / cover; opacity: 1;
+}
+.interior-page .service-grid:has(#systems-business) .service-card>* { margin-inline: clamp(16px,2.7vw,40px); }
+.interior-page .service-grid:has(#systems-business) .service-card h3 {
+  margin-top: clamp(19px,2.4vw,38px); margin-bottom: .3em;
+  font-size: clamp(27px,3.25vw,52px); font-weight: 800;
+}
+.interior-page .service-grid:has(#systems-business) .text-link { justify-self: start; width: fit-content; min-height: 44px; padding-top: 8px; }
+.interior-page .hub-choices { background: var(--editorial-paper); }
+.interior-page .hub-grid { gap: clamp(12px,1.7vw,24px); }
+.interior-page .hub-card,.interior-page .hub-manual { border: 0; border-radius: 2px; box-shadow: none; }
+.interior-page .hub-card-copy { border-block-end: 2px solid var(--editorial-ink); }
+.interior-page .hub-card h3 { font-size: clamp(19px,2vw,30px); }
+.interior-page .hub-manual { border-inline-start: 4px solid var(--editorial-accent); }
+.interior-page .sales-full {
+  border-radius: 3px;
+  background: linear-gradient(90deg,#102936 10%,#102936f2 52%,#102936c9),url("editorial/sales-720.webp") center 45% / cover;
+}
+.interior-page .sales-options { gap: 0 clamp(20px,4vw,58px); }
+.interior-page .sales-options a {
+  justify-content: center; min-height: 85px; padding-inline: 0;
+  border: 0; border-top: 1px solid #a4b5bc; border-radius: 0; background: none;
+}
+.interior-page .sales-options a:hover { border-color: #264b60; }
+
+/* 商品索引には既存の製品図版を添え、見るものと読んで選ぶものを分ける。 */
+.interior-page .product-list { border-top: 2px solid var(--editorial-ink); }
+.interior-page .product-row {
+  --catalog-photo: url("products/manual.jpg");
+  --catalog-ground: #eee9db;
+  display: grid; grid-template-columns: minmax(100px,.55fr) minmax(0,1.5fr) minmax(140px,.71fr);
+  gap: clamp(16px,3.3vw,48px); padding: clamp(18px,2.5vw,38px) 0;
+}
+.interior-page .product-row:has(a[href="gate/"]) { --catalog-photo: url("series/gate.webp"); --catalog-ground: #dae8e9; }
+.interior-page .product-row:has(a[href="front/"]) { --catalog-photo: url("series/front.webp"); --catalog-ground: #ece5db; }
+.interior-page .product-row:has(a[href="base/"]) { --catalog-photo: url("series/base.webp"); --catalog-ground: #e2ebef; }
+.interior-page .product-row-id {
+  position: relative; isolation: isolate; overflow: hidden;
+  grid-template-columns: minmax(0,1fr); align-content: end;
+  gap: 0; min-height: clamp(102px,10.5vw,156px); padding: 6px 9px;
+  color: #fff; background: var(--catalog-ground) var(--catalog-photo) center / cover no-repeat;
+}
+.interior-page .product-row-id::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(transparent 40%,#0a2433de);
+}
+.interior-page .product-row-id span:first-child { color: #fff; font-size: clamp(24px,2.55vw,40px); }
+.interior-page .product-row-id span+span { font-size: 10px; letter-spacing: .035em; line-height: 1.3; }
+.interior-page .product-row-main h3 { color: var(--editorial-ink); font-size: clamp(22px,2.45vw,37px); }
+.interior-page .product-row-price { grid-column: auto; }
+.interior-page .product-row-price .text-link { min-height: 44px; margin: 0; }
+.interior-page .product-detail-grid { gap: clamp(14px,2vw,32px); }
+.interior-page .product-detail-grid>div,.interior-page .price-cards>div:not(.plus) {
+  border: 0; border-top: 3px solid var(--editorial-accent);
+  border-radius: 0; background: var(--editorial-paper); padding: clamp(17px,2.5vw,38px);
+}
+.interior-page .product-detail-grid>div+div { background: #f2f0eb; border-top-color: #8d8270; }
+.interior-page .product-contact { background: var(--editorial-paper); border-radius: 2px; border-color: var(--editorial-rule); }
+.interior-page .content-list li::before { top: 1.6em; width: .42em; height: .42em; background: var(--editorial-accent); }
+
+/* 工程や対応範囲。ひとつの番号に見出しと説明を結び付ける。 */
+.interior-page .numbered-rows { border-top: 2px solid var(--editorial-ink); }
+.interior-page .numbered-row {
+  grid-template-columns: clamp(45px,5vw,75px) minmax(0,1fr);
+  align-items: start; gap: 4px clamp(12px,2vw,32px); padding: clamp(19px,2.2vw,34px) 0;
+}
+.interior-page .numbered-row .row-number {
+  display: block; grid-row: 1 / 3; align-self: start;
+  color: var(--editorial-accent); font: italic 500 clamp(26px,3.1vw,48px)/1 Georgia,serif;
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.06em;
+}
+.interior-page .numbered-row h3 { margin: 0; font-size: clamp(19px,1.75vw,27px); line-height: 1.5; }
+.interior-page .numbered-row p { grid-column: 2; max-width: 46em; line-height: 1.85; }
+.interior-page .numbered-row::before { display: none; }
+.interior-page .columns { gap: 0 clamp(20px,3vw,46px); }
+.interior-page .columns article {
+  min-width: 0; padding: 19px 0; border: 0; border-top: 2px solid var(--editorial-accent);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+.interior-page .columns h3 { margin: 0 0 .55em; font-size: clamp(20px,1.9vw,30px); }
+.interior-page .columns p { line-height: 1.9; }
+.interior-page .statement {
+  max-width: 16em; background: none; color: var(--editorial-ink);
+  font-family: var(--editorial-serif); font-size: clamp(34px,5.5vw,84px); line-height: 1.36;
+}
+.interior-page main>.section.dark:has(.statement) { background: #1c323c; }
+.interior-page main>.section.dark:has(.statement) :is(.statement,h2) { color: #fff; }
+.interior-page main>.section.dark:has(.statement) .statement+p { color: #deeaed; }
+@media (min-width: 920px) {
+  .interior-page main>.section>.wrap:has(>.numbered-rows,>.company-data,>.timeline,>.faq-list) {
+    display: grid; grid-template-columns: minmax(0,.67fr) minmax(0,1.33fr);
+    align-items: start; column-gap: clamp(42px,6vw,94px);
+  }
+  .interior-page main>.section>.wrap:has(>.numbered-rows,>.company-data,>.timeline,>.faq-list)>* { grid-column: 2; }
+  .interior-page main>.section>.wrap:has(>.numbered-rows,>.company-data,>.timeline,>.faq-list)>h2 {
+    grid-column: 1; grid-row: 1 / span 5; position: sticky; top: calc(var(--header) + 28px);
+    font-size: clamp(29px,3.05vw,48px); line-height: 1.42;
+  }
+}
+
+/* 事例一覧は、最初の事例を大きく、隣に2件を並べた写真の見開き。 */
+.interior-page .case-photo-grid { gap: clamp(16px,2vw,32px); }
+.interior-page .case-photo-grid .case-card { border: 0; border-radius: 2px; background: var(--editorial-paper); transform: none; }
+.interior-page .case-photo-copy { border-bottom: 2px solid var(--editorial-accent); }
+.interior-page .case-photo-copy h3 { line-height: 1.5; color: var(--editorial-ink); }
+.interior-page .case-photo-copy a { min-height: 44px; }
+.interior-page .case-consult-card { border-radius: 0; border-color: var(--editorial-rule); border-top: 3px solid var(--editorial-accent); }
+.interior-page[data-section="cases"] .numbers {
+  width: fit-content; min-width: min(100%,19rem); margin-top: 26px!important;
+  padding-inline: clamp(18px,3vw,45px); color: #fff; background: #173e3b; border: 0;
+}
+.interior-page[data-section="cases"] .numbers>div { padding-block: clamp(18px,2.5vw,38px); }
+.interior-page[data-section="cases"] .numbers :is(strong,span,p) { color: #fff; }
+@media (min-width: 850px) {
+  .interior-page .case-photo-grid { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  .interior-page .case-photo-grid .case-card:first-child { grid-row: span 2; }
+  .interior-page .case-photo-grid .case-card:first-child h3 { font-size: clamp(24px,2.7vw,42px); }
+  .interior-page .case-photo-grid .case-card:first-child .case-photo { flex: 1; min-height: 210px; aspect-ratio: auto; }
+  .interior-page .case-photo-grid .case-card:first-child .case-photo-copy { flex: 0 1 auto; }
+  .interior-page .case-photo-grid .case-card:not(:first-child) { display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1fr); }
+  .interior-page .case-photo-grid .case-card:not(:first-child) .case-photo { min-height: 165px; aspect-ratio: auto; }
+}
+
+/* 仕事ガイドの索引は書架、本文は現場で読む記入例として組む。 */
+.interior-page .work-directory { background: #e9efed; }
+.interior-page .field-cards { gap: clamp(12px,2vw,30px); align-items: start; }
+.interior-page .field-card { border: 0; border-bottom: 3px solid #416961; border-radius: 2px; }
+.interior-page .field-art { aspect-ratio: 2.45; }
+.interior-page .field-card-body { padding: clamp(17px,2vw,30px); }
+.interior-page .field-card-body h3 { font-family: var(--editorial-serif); }
+.interior-page .field-guides summary { line-height: 1.65; min-height: 44px; padding-top: 12px; color: #285750; }
+.interior-page .work-overview.work-context {
+  max-width: 920px; margin: 0 auto; border: 0; border-left: 4px solid var(--body-sea);
+  background: linear-gradient(100deg,#e5efee,#f4f6f4);
+}
+.interior-page .work-overview.work-context>div { padding: clamp(18px,3vw,46px); }
+.interior-page .work-tool {
+  margin-block: clamp(28px,4vw,62px); padding: clamp(17px,3.7vw,58px);
+  background: #fffcf4; border: 1px solid #d4cdb9; border-top: 4px solid #6e806b;
+  box-shadow: 4px 5px 0 #e5e4d9;
+}
+.interior-page .work-tool table { border: 1px solid #cad4c8; }
+.interior-page .work-tool thead { background: #294e45; }
+.interior-page .work-tool tbody th { background: #e6ede3; color: #27433d; }
+.interior-page .work-tool th,.interior-page .work-tool td { border-color: #cdd7ce; }
+.interior-page .work-tool>a { min-height: 44px; }
+.interior-page .work-links { max-width: 920px; justify-content: space-between; margin: auto; }
+
+/* 採用は募集条件を縦に比較できる募集票、会社情報・沿革は資料として読める組版。 */
+.interior-page .job-grid { gap: clamp(12px,2vw,30px); }
+.interior-page .job-grid article {
+  background: #f1f4ee; border: 0; border-top: 4px solid #376554;
+  border-radius: 0; padding: clamp(18px,2.6vw,40px);
+}
+.interior-page .job-grid article:nth-child(2) { background: #edf2f1; border-top-color: #487275; }
+.interior-page .job-grid article:nth-child(3) { background: #f2efe9; border-top-color: #8b7151; }
+.interior-page .job-grid .small-label { color: #37594c; }
+.interior-page .job-grid h3 { font-family: var(--editorial-serif); font-size: clamp(22px,2.25vw,34px); }
+.interior-page .job-grid dl { padding-bottom: 18px; }
+.interior-page .job-grid dt { color: #455f50; }
+.interior-page .job-grid .text-link { width: 100%; min-height: 44px; justify-content: space-between; padding-top: 10px; border-top: 1px solid #bfcfc3; }
+.interior-page .company-data>div { grid-template-columns: minmax(82px,.48fr) minmax(0,1fr); gap: 12px; padding: 18px 0; }
+.interior-page .timeline { padding-inline-start: 27px; }
+.interior-page .timeline::before { left: 5px; background: var(--editorial-rule); }
+.interior-page .timeline li { gap: 8px clamp(14px,2vw,32px); grid-template-columns: minmax(80px,.36fr) minmax(0,1fr); }
+.interior-page .timeline li::before { left: -27px; top: .6em; width: 11px; height: 11px; background: var(--editorial-accent); border-color: var(--editorial-accent); }
+.interior-page .timeline time { font: 500 clamp(22px,2.25vw,36px)/1.25 Georgia,serif; font-variant-numeric: lining-nums tabular-nums; }
+.interior-page .news-row time { font-size: clamp(15px,1.5vw,22px); letter-spacing: -.035em; }
+.interior-page .filter-bar button { min-height: 44px; border-radius: 2px; }
+.interior-page .news-category { border-radius: 0; }
+.interior-page .article-meta { gap: 1.4em; border-top: 2px solid var(--editorial-ink); padding-top: 14px; }
+
+/* FAQ と問い合わせでは、入力・選択エリアと担当窓口を明確に分ける。 */
+.interior-page .type-grid { gap: 1px; border: 1px solid var(--editorial-rule); background: var(--editorial-rule); }
+.interior-page .type-grid a {
+  min-height: 49px; border: 0; border-radius: 0; background: #fff; color: var(--editorial-ink);
+  padding: clamp(11px,1.6vw,24px);
+}
+.interior-page .type-grid a:is(:hover,:focus-visible) { color: #fff; background: #284e5e; }
+.interior-page .faq-list summary { color: var(--editorial-ink); padding-block: clamp(15px,1.8vw,28px); }
+.interior-page .faq-list svg { width: 30px; height: 30px; padding: 6px; }
+.interior-page .faq-list details[open] { border-inline-start: 3px solid var(--editorial-accent); }
+.interior-page .form-fields { padding-top: 22px; border-top: 2px solid var(--editorial-ink); }
+.interior-page .field :is(input,select,textarea) { border-radius: 3px; border-color: #99adb4; background-color: #fafcfc; }
+.interior-page .field :is(input,select,textarea):focus { border-color: var(--body-sea); outline: 2px solid var(--body-sea); outline-offset: 2px; }
+.interior-page .required { border-radius: 2px; background: #e6eeef; color: #35565e; }
+.interior-page .contact-aside {
+  border: 0; border-radius: 3px; padding: clamp(20px,2.7vw,42px);
+  color: #fff; background: var(--body-night); box-shadow: 5px 6px 0 #d6e3e5;
+}
+.interior-page .contact-aside h3 { color: #fff; font-family: var(--editorial-serif); font-size: clamp(21px,2vw,31px); }
+.interior-page .contact-aside :is(p,a) { color: #e2edef; overflow-wrap: anywhere; }
+.interior-page .contact-aside .btn.secondary { background: #fff; color: #153746; border-color: #fff; }
+.interior-page .contact-aside .btn.secondary::before { background: #e2edef; }
+.interior-page .review { border-radius: 3px; background: #f2f6f4; }
+.interior-page .review pre { color: var(--editorial-text); background: #fff; border: 1px solid var(--editorial-rule); }
+@media (max-width: 720px) {
+  .interior-page .service-grid:has(#systems-business) .service-card::before { aspect-ratio: 3.1; }
+  .interior-page .product-row { grid-template-columns: minmax(74px,.32fr) minmax(0,1fr); gap: 5px 14px; }
+  .interior-page .product-row-id { grid-column: 1; grid-row: 1 / span 2; align-self: start; min-height: 100px; }
+  .interior-page .product-row-main { grid-column: 2; }
+  .interior-page .product-row-main p { font-size: 14px; }
+  .interior-page .product-row-price { grid-column: 2; }
+  .interior-page .timeline li { grid-template-columns: 1fr; }
+  .interior-page .type-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .interior-page .type-grid a { gap: 4px; font-size: 14px; }
+  .interior-page .type-grid .arrow { width: 15px; flex: none; }
+  .interior-page .work-tool tbody th { width: 33%; }
+}
+
+/* 原稿・お知らせは長い本文を読める文字幅に絞り、日付・署名を独立させる。 */
+.interior-page .prose:has(.signature) {
+  padding: clamp(20px,3.5vw,56px);
+  background: #f6f3eb; border-inline-start: 3px solid #897158;
+}
+.interior-page .prose:has(.signature)>p:first-child { font-family: var(--editorial-serif); font-weight: 700; font-size: clamp(18px,1.65vw,25px); }
+.interior-page .prose .signature { width: fit-content; margin-inline-start: auto; padding-top: 12px; border-top: 1px solid #bdb09e; }
+.interior-page[data-section="news"] .article-meta { border-color: #597084; align-items: baseline; }
+.interior-page[data-section="news"] .article-meta time { color: var(--editorial-ink); font: 500 clamp(24px,2.6vw,40px)/1.15 Georgia,serif; }
+.interior-page[data-section="news"] .article-meta span { color: #43576e; font-size: 12px; letter-spacing: .08em; }
+.interior-page[data-section="policy"] .policy-date {
+  padding: .8em 1em; border-inline-start: 3px solid var(--editorial-accent); background: var(--editorial-paper);
+}
+@media (max-width: 720px) {
+  .interior-page .product-row-id span+span { display: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interior-page :is(.hub-card-art img,.case-photo img) { transition: transform .55s cubic-bezier(.22,.61,.36,1); }
+  .interior-page :is(.hub-card,.case-card):is(:hover,:focus-within) :is(.hub-card-art,.case-photo) img { transform: scale(1.045); }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+    .interior-page .numbered-row::after {
+      content: ""; position: absolute; inset: auto 0 -1px; height: 2px;
+      background: var(--editorial-accent); transform-origin: left;
+      animation: body-step-line linear both;
+      animation-timeline: view(); animation-range: entry 5% cover 48%;
+    }
+    @keyframes body-step-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

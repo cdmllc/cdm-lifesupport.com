@@ -56,3 +56,26 @@ if (track) {
   }).observe(track);
   showPosition();
 }
+
+// スクロール量に応じて背景だけを少し遅らせ、奥行きを残す。
+(() => {
+  const hero = document.querySelector('[data-opening]');
+  if (!hero) return;
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    const depth = media.matches ? 0 : Math.min(Math.max(-hero.getBoundingClientRect().top / hero.offsetHeight, 0), 1);
+    hero.style.setProperty('--scene-shift', (depth * 55).toFixed(2) + 'px');
+    hero.style.setProperty('--scene-scale', (1 + depth * .075).toFixed(3));
+  }
+  function moved() { if (!frame) frame = requestAnimationFrame(paint); }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      window.addEventListener('scroll', moved, {passive:true});
+      moved();
+    } else window.removeEventListener('scroll', moved);
+  });
+  observer.observe(hero);
+  media.addEventListener('change', moved);
+})();

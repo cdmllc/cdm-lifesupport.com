@@ -1,0 +1,44 @@
+/* 相談を決める最後の見開き。罫線と紙の折り目で本文からつなぐ。 */
+.contact-band {
+  isolation:isolate; overflow:hidden; position:relative; border-block:1px solid #afc3bc;
+  padding:clamp(54px,7.6vw,118px) 0; background:#e9efea; color:#183a46;
+}
+.contact-band::before {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background:linear-gradient(112deg,transparent 0 68%,#f8faf54a 68% 82%,transparent 82%),
+    radial-gradient(ellipse at 98% 0%,#bbd1cf 0%,transparent 60%);
+}
+.contact-band .wrap {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.62fr);align-items:center;gap:clamp(25px,6vw,96px)}
+.contact-band-copy {max-width:43em}
+.contact-band h2 {
+  font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:clamp(32px,4vw,62px); color:#173a47; line-height:1.5; letter-spacing:-.06em;
+}
+.contact-band p {color:#344e57;line-height:1.9}
+.contact-band .contact-time {margin:16px 0 0;display:inline-block;border-top:1px solid #a4b9b3;padding-top:8px;color:#254e59;font-size:14px;font-weight:700}
+.contact-band .no-sales-line {color:#486064;font-size:12px;line-height:1.75}
+.contact-band-actions {background:#f9fbf7;border:1px solid #adc3ba;border-top:3px solid #3c6470;gap:0;padding:clamp(15px,2.3vw,33px);box-shadow:5px 5px 0 #42626315;min-width:0}
+.contact-band-actions .btn {width:100%;min-width:0;min-height:51px;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:2px}
+.contact-band-actions .btn:first-child {color:#fff;background:#224c59;border-color:#224c59}
+.contact-band-actions .btn:first-child::before {background:#133744}
+.contact-band-actions .btn.secondary {color:#2a505b;background:none;border:0;border-bottom:1px solid #acbeb9;padding-inline:0;margin-top:5px}
+.contact-band-actions .btn.secondary::before {display:none}
+.contact-band .contact-band-line {justify-content:space-between;text-decoration:none;color:#2a505b;padding-right:1px}
+.contact-band-actions :is(.btn.secondary,.contact-band-line):hover {text-decoration:underline;text-underline-offset:.25em}
+.site-footer.compact-footer {background:#f8f8f2;border-top:1px solid #aabdb6;padding:clamp(26px,3.1vw,52px) 0 0;color:#25434b}
+.compact-footer .footer-top {padding-bottom:clamp(18px,2.6vw,38px);border-color:#b4c3bb}
+.compact-footer .brand-footer .brand-logo {width:clamp(112px,14vw,204px);height:auto;aspect-ratio:3.01;--logo-accent:#976044;color:#193d45}
+.compact-footer .footer-top p {font:700 clamp(17px,1.7vw,25px)/1.5 "Shippori Mincho B1","Yu Mincho",serif;color:#25434b}
+.compact-footer .footer-social a {border-radius:0;border:0;border-bottom:1px solid #91a6a0;color:#36545a;padding-inline:4px;margin-left:12px}
+.compact-footer .footer-map summary {min-height:58px}
+.compact-footer .footer-map summary::after {color:#3b615e}
+.compact-footer .footer-bottom {border-color:#c0ccc5}
+.compact-footer .footer-bottom :is(small,a) {color:#4b6265}
+@media (max-width:760px) {
+  .contact-band .wrap {grid-template-columns:1fr;gap:23px}
+  .contact-band .contact-band-actions {width:100%}
+  .contact-band h2 {font-size:clamp(28px,6.7vw,40px)}
+  .compact-footer .footer-tagline {display:flex}
+  .compact-footer .footer-social a {margin-left:4px}
+}
+

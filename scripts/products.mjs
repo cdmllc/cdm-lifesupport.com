@@ -9,7 +9,7 @@ const consult = service => `contact.html?type=${encodeURIComponent('事業のご
 // 2026-12-06 本人指示：サイトには金額を出さない（料金は商談で伝える）。下の price / tax は控えで、ページには表示しない。
 export const products = [
   {
-    key:'crm', number:'01', label:'CUSTOMER MANAGEMENT', name:'CDM&nbsp;BASE（紹介営業）', url:'systems.html',
+    key:'crm', number:'01', label:'CUSTOMER MANAGEMENT', name:'CDM&nbsp;BASE（紹介営業）', url:'base/',
     summary:'一件の紹介を、次の紹介につなげる。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、月1回の相談で紹介が続く仕組みをつくります。',
     price:'ライト 月10,000円（1名分込み）', tax:'初期費用50,000円、2人目から月1,000円／名（すべて税別）。月払いは最低3か月。'
   },
@@ -40,9 +40,9 @@ export const products = [
     caution:'効果・実績・比較表現は確認できる資料に基づいて掲載します。売上・成約率などの成果を保証するものではありません。'
   },
   {
-    key:'gate', number:'04', label:'APPOINTMENT SETTING', name:'CDM&nbsp;GATE（アポ獲得代行）', url:'gate.html',
+    key:'gate', number:'04', label:'APPOINTMENT SETTING', name:'CDM&nbsp;GATE（アポ獲得代行）', url:'gate/',
     summary:'相手探し・声かけ・日程調整まで、アポ取りをまるごと代行。社長は予定に入ったアポに行くだけ。標準条件では月5アポを保証します。',
-    price:'1アポ1,500円〜', tax:'初期費用0円。詳しくは無料相談で。', bodyFile:'gate.html',
+    price:'1アポ1,500円〜', tax:'初期費用0円。詳しくは無料相談で。',
     heading:'会いたい相手に、<br class="mobile-break">会いに行くだけ。',
     lead:'アポ獲得の代行サービス「CDM GATE」。探す・声をかける・日程を組む。その面倒は、ぜんぶCDMが。',
     description:'会いたい相手に、会いに行くだけ。アポ獲得の代行サービス「CDM GATE」。相手探し・声かけ・日程調整までCDMが代行。標準条件で月5アポを保証し、届かない月は届くまで続けます。まずは30分の無料相談から。'
@@ -63,7 +63,26 @@ export const products = [
 
 export const productRail = () => `<div class="product-rail">${products.map(item => `<a href="${item.url}"><span>${item.number}</span><strong>${item.name}</strong>${arrow}</a>`).join('')}</div>${link('products.html','商品・料金をすべて見る')}`;
 
-export const productList = () => `<div class="product-list">${products.map(item => `<article class="product-row" id="guide-${({crm:'base',website:'front'})[item.key]||item.key}"><div class="product-row-id"><span>${item.number}</span><span>${item.label}</span></div><div class="product-row-main"><h3><a href="${item.url}">${item.name}</a></h3><p>${item.summary}</p></div><div class="product-row-price">${link(item.url,'詳しく見る')}</div></article>`).join('')}</div>`;
+export function productList() {
+  const groups = [
+    {id:'gate', keys:['gate']},
+    {id:'front', keys:['website','lp']},
+    {id:'base', keys:['crm']},
+    {id:'manual', keys:['manual']}
+  ];
+  const rows = groups.map(({id,keys},index) => {
+    const items = keys.map(key=>products.find(item=>item.key===key));
+    const item = items[0];
+    const front = id==='front';
+    const heading = front ? '<a href="front/">CDM&nbsp;FRONT（ホームページ・LP制作）</a>' : `<a href="${item.url}">${item.name}</a>`;
+    const summary = front ? '会社の事業や相談先を案内するホームページと、一つの商品に関心を持った方を問い合わせへつなぐLPを制作します。' : item.summary;
+    const actions = front
+      ? link(items[0].url,'ホームページ制作を見る') + '<div id="guide-lp">'+link(items[1].url,'LP制作を見る')+'</div>'
+      : link(item.url,'詳しく見る');
+    return `<article class="product-row" id="guide-${id}"><div class="product-row-id"><span>0${index+1}</span><span>${front?'Web制作':item.label}</span></div><div class="product-row-main"><h3>${heading}</h3><p>${summary}</p></div><div class="product-row-price">${actions}</div></article>`;
+  });
+  return `<div class="product-list">${rows.join('')}</div>`;
+}
 
 const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile).replace('<!-- 運営者 -->', ownerNote('無料相談は代表の岩男が直接伺います。会いたい相手と今の営業の状況を聞いたうえで、どんな相手にどれくらい会えそうかをお伝えします。')) :
   section('このサービスで整えること',`<div class="prose">${paras([item.intro])}</div>`)+
@@ -72,8 +91,8 @@ const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(ite
   section('納品物と対象外',`<div class="product-detail-grid"><div><h3>納品物</h3>${list(item.deliverables)}</div><div><h3>基本プランに含まない内容</h3>${list(item.exclusions)}</div></div><p class="note">${item.caution}</p>`)+
   section('ご相談から納品まで',rows([['事前相談',`${item.prep.join('、')}を伺います。`],['範囲と条件の確認','仕様、作業範囲、費用、納期、納品方法をすり合わせます。'],['制作・確認','合意した内容に沿って制作し、表示・動作・記載内容を確認します。'],['修正・納品','合意した範囲内で修正し、最終確認後に納品します。']]),{tone:'soft'})+
   // HP・LPから CDM GATE（アポ獲得代行）へつなぐ欄。2026-12-05 本人「HPとLPの制作にも繋げたいね」
-  (item.cross ? section(item.cross.title,`<div class="product-contact"><div><p>${item.cross.text}</p></div><div class="product-contact-actions">${btn('gate.html','CDM&nbsp;GATEを見る',true)}</div></div>`,{tone:'soft'}) : '')+
+  (item.cross ? section(item.cross.title,`<div class="product-contact"><div><p>${item.cross.text}</p></div><div class="product-contact-actions">${btn('gate/','CDM&nbsp;GATEを見る',true)}</div></div>`,{tone:'soft'}) : '')+
   section('まずは、内容をお聞かせください。',`<div class="product-contact"><div><p>公式サイトのお問い合わせフォームから、${item.prep.join('、')}を分かる範囲でお知らせください。商品名を選んだ状態でフォームを開きます。</p><p>ご相談内容を確認し、対応範囲・費用・納期をご案内します。条件にご納得いただいてから制作を進めます。</p></div><div class="product-contact-actions">${btn(consult(item.name),`${item.name}を問い合わせる`)}</div></div><p class="note">制作にはAIを補助的に活用します。納品内容を確認し、掲載情報や業務上の事実はお客様にも最終確認をお願いします。</p>${related([['products.html','商品一覧'],['flow.html','ご相談の流れ']])}`),
   'products', {...(item.heading?{heading:item.heading}:{}), ...(item.description?{description:item.description}:{}), ...(item.key==='gate'?{share:'gate'}:{})});
 
-export const productPages = Object.fromEntries(products.filter(item => item.key !== 'crm').map(item => [item.url,detailPage(item)]));
+export const productPages = Object.fromEntries(products.filter(item => !['crm','gate'].includes(item.key)).map(item => [item.url,detailPage(item)]));

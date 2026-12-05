@@ -1,8 +1,8 @@
 // 仕事別の相談ガイド。確認例は、特定の顧客の実績や確約する納品物とは区別して示す。
 export const fields = [
-  { key:'operations', name:'システム', url:'business-systems.html', art:'operations', intro:'顧客・案件を管理するシステム、商品を紹介するLP、商談のアポ獲得まで。営業に必要な仕組みを整えます。' },
-  { key:'sales', name:'営業代行', url:'sales.html', art:'sales', intro:'商材を理解し、見込み客を探して商談へ。現場で得た提案の進め方を御社のチームに引き継ぎます。' },
-  { key:'promotion', name:'販促支援', url:'promotion.html', art:'promotion', intro:'量販店や催事会場でお客様に声をかけ、商品をご案内。スタッフの配置から開催後の振り返りまで支えます。' }
+  { key:'operations', name:'システム開発', url:'business-systems.html', art:'operations', intro:'顧客・案件を管理するシステム、商品を紹介するLPや会社ホームページまで。営業に必要な仕組みを整えます。' },
+  { key:'sales', name:'営業代行', enquiryService:'営業代行', url:'sales.html', art:'sales', intro:'商材を理解し、見込み客を探して商談へ。現場で得た提案の進め方を御社のチームに引き継ぎます。' },
+  { key:'promotion', name:'販促支援', enquiryService:'販促支援', url:'promotion.html', art:'promotion', intro:'量販店や催事会場でお客様に声をかけ、商品をご案内。スタッフの配置から開催後の振り返りまで支えます。' }
 ];
 
 export const guides = [
@@ -20,7 +20,7 @@ export const guides = [
     situation:'件数だけで進めると、約束は取れても当日の会話がかみ合わないことがあります。商品が役立つ場面を絞り、相手が何に関心を示したら商談へ進めるかを依頼側とすり合わせます。',
     tool:'商談に引き継ぐ前の確認例', columns:['項目','引き継ぐ内容'],
     rows:[['対象','業種・役割・利用場面のうち、今回の対象に当てはまる点。'],['関心','相手が聞きたいこと。資料送付の希望と、面談の希望を分けて記録。'],['約束','参加する方、日時、方法、当日に扱うテーマ。']],
-    next:'自社で商談を担当する場合は、用意してほしい情報を先にお知らせください。アポイント獲得のみをご検討の方は、商品ページで支援範囲も確認できます。', related:'sales-meetings', extra:['gate.html','アポ獲得代行 CDM GATEの内容']
+    next:'自社で商談を担当する場合は、用意してほしい情報を先にお知らせください。アポイント獲得のみをご検討の方は、商品ページで支援範囲も確認できます。', related:'sales-meetings', extra:['gate/','アポ獲得代行 CDM GATEの内容']
   },
   {
     key:'sales-meetings', field:'sales', name:'商談・クロージング', title:'商談の後、相手が何を判断できるか。',
@@ -76,7 +76,7 @@ export const guides = [
     situation:'紹介先とのやり取りが進むほど、最初におつなぎいただいた方への連絡が後回しになりがちです。紹介者と紹介先を別々に管理せず、その案件の経過と一緒に確認できるようにします。',
     tool:'紹介元への連絡の例', columns:['節目','伝える内容の例'],
     rows:[['ご紹介をいただいた時','ご紹介へのお礼と、これからどのように連絡するか。'],['初めてお話しできた時','接点が持てたことと、お礼。'],['一区切りついた時','共有できる範囲の結果と、次にご報告する予定。']],
-    next:'商談内容や連絡先をどこまで伝えてよいかは、相手との関係や同意に応じて決めます。CDM BASEでは紹介元と案件をひも付けて確認できます。', related:'pipeline-next', extra:['systems.html','CDM BASEの機能']
+    next:'商談内容や連絡先をどこまで伝えてよいかは、相手との関係や同意に応じて決めます。CDM BASEでは紹介元と案件をひも付けて確認できます。', related:'pipeline-next', extra:['base/','CDM BASEの機能']
   },
   {
     key:'pipeline-next', field:'operations', name:'案件の進捗と次の対応', title:'「提案中」のまま止まる案件を見つける。',

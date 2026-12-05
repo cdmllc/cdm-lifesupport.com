@@ -1,0 +1,155 @@
+/* 紹介の体験を、操作・商談・運用の順に読み進められるようにする。 */
+.experience .try-menu { border-bottom-color: #afc5da; }
+.experience .try-menu button { border-radius: 9px 9px 0 0; padding-inline: clamp(6px,1.5vw,23px); }
+.experience .try-menu button[aria-selected="true"] { background: #e8f2fb; color: #084d7b; }
+.follow-path { position: relative; border-color: #b4c9d9; }
+.follow-path details { position: relative; margin-left: 9px; padding-left: 20px; border-left: 1px solid #b4cbdb; border-bottom-color: #d5e1e8; }
+.follow-path details::before { content: ""; position: absolute; left: -5px; top: 20px; width: 9px; height: 9px; background: #fff; border: 2px solid #60809a; border-radius: 50%; }
+.follow-path details[open]::before { border-color: #076da6; background: #1685b6; box-shadow: 0 0 0 3px #def1ff; }
+.follow-path summary { color: #294250; }
+.follow-path details[open] summary { color: #075c89; }
+.follow-path details p { padding-right: 8px; color: #415768; }
+.follow-proof { padding: clamp(16px,3vw,43px); border: 1px solid #587b94; box-shadow: 0 15px 33px #1832481f; background: radial-gradient(ellipse at 85% 0,#365c75,#122e43 68%); }
+.follow-proof .hero-proof { display: block; border-radius: 7px; overflow: hidden; box-shadow: 0 14px 26px #071b2f66; }
+.follow-proof figcaption { color: #d5e6ef; margin-top: 11px; }
+.experience-next { padding: clamp(17px,2.3vw,30px); border: 1px solid #bdd0df; border-left: 4px solid #227aaf; background: linear-gradient(105deg,#edf6fb,#f6f8f7); border-radius: 2px 12px 12px 2px; }
+
+#integrations { background: #f1f5f7; padding-block: clamp(50px,6.2vw,90px); }
+#integrations::before,#founder::before,#features::before { display: none; }
+.integration-card { border-color: #cbd7de; border-top: 3px solid #246c9c; border-radius: 5px 5px 17px 17px; box-shadow: 0 12px 24px #1a3a4d09; }
+.integration-card.line-card { border-top-color: #2a7866; }
+.integration-card figure { margin-inline: clamp(14px,2vw,28px); }
+.integration-shot { border: 0; border-radius: 8px; background: radial-gradient(ellipse at 24% 110%,#7aafc5,#2c607b 65%,#1f4a64); }
+.line-card .integration-shot { background: radial-gradient(ellipse at 80% 10%,#71ac99,#336f65 65%,#23574f); }
+.line-card .service-icon { background: #ddefe8; color: #256c59; }
+.integration-next { padding: 20px 0 0; }
+
+#workflow { padding-block: clamp(55px,7.6vw,112px); isolation: isolate; background: #10283a; color: #f8faff; }
+#workflow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 102% 14%,#2d5b704d,transparent 58%),repeating-linear-gradient(90deg,transparent 0 101px,#b9e0f20a 102px,transparent 103px); }
+#workflow .kicker,#workflow .chapter-accent { color: #9fd7ee; }
+#workflow .intro-copy { color: #d4e4ed; }
+#workflow .kicker i { background: #9fd7ee; }
+#workflow .stage-tab { border-color: #5f7c8e; color: #d1e2ed; }
+#workflow .stage-num { color: #b4c9d7; }
+#workflow .stage-tab[aria-selected="true"] { color: white; border-color: #94d3ee; background: #93c9e222; box-shadow: inset 3px 0 #89c8e8; }
+#workflow .stage-tab[aria-selected="true"] :is(.stage-num,i) { color: #ace2ff; }
+#workflow :focus-visible { outline-color: #e7be74; }
+#workflow .story-panel { position: relative; overflow: hidden; color: #142b3b; background: #f1f5f5; border: 1px solid #b5cbd6; border-radius: 16px; box-shadow: 0 20px 48px #03151f55; }
+#workflow .example-count { color: #536b79; }
+#workflow .diagram { position: relative; isolation: isolate; overflow: hidden; margin-block: 20px; min-height: clamp(130px,13vw,178px); border: 1px solid #547995; border-radius: 8px; background: radial-gradient(ellipse at 95% 125%,#346174 0%,#153246 61%,#142d40); }
+#workflow .diagram::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .62; background: linear-gradient(90deg,#112d3ecc,transparent 56%,#1b3f51a6),url('./media/atlas-small.webp') center 47% / 70% auto no-repeat; }
+#workflow .diagram small { color: #e5f1fa; }
+#workflow .diagram strong { text-shadow: 0 2px 7px #082438; }
+#workflow .route span { color: #ffdfa4; }
+#workflow .story-record { border-color: #c1d2d9; }
+
+#features { padding-block: clamp(54px,7vw,108px); background: #e8f0f4; }
+.screen-panel { padding: clamp(14px,2.7vw,39px); background: #fafcfc; border: 1px solid #c7d7df; border-radius: 14px; box-shadow: 0 13px 25px #1b3c5110; }
+.screen-panel .screen-no { color: #176793; }
+.screen-panel figcaption { padding-right: clamp(0px,1.2vw,16px); }
+#support { background: #f8fafb; }
+.catalog { gap: clamp(18px,2.2vw,34px); }
+.catalog-group { border: 1px solid #cbd6dd; border-top: 2px solid #829eaf; padding: clamp(17px,2.2vw,32px); background: #fff; }
+.catalog-group::before { width: 28%; background: #39789b; }
+.catalog-label { color: #245b79; }
+.catalog dl > div { padding-block: 11px; border-color: #dce4e8; }
+.catalog-group:target { box-shadow: 0 0 0 2px #6eabc8; }
+#founder { padding-block: clamp(45px,5.5vw,85px); background: #e8eff2; }
+#founder .portrait { border-radius: 5px; box-shadow: 8px 8px 0 #bacbd2; }
+#founder .trust-facts { border-color: #94acb9; }
+
+#price { background: #f4f5f1; }
+.light-offer { border-radius: 18px; background: #fbfcfc; border: 1px solid #ccd7dc; box-shadow: 0 20px 52px #14314814; }
+.light-cost { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start; overflow: hidden; color: #f4fbff; background: #112f42; }
+.light-cost::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(142deg,#112f42 18%,#102e42eb 48%,#143346b3 74%,#15344780),url('./media/atlas-small.webp') right -90px bottom -38px / clamp(255px,72%,550px) auto no-repeat; }
+.light-cost::after { content: ""; height: clamp(20px,6vw,94px); flex: 1; }
+.light-cost h2 { max-width: 11em; font-size: clamp(30px,3.5vw,55px); line-height: 1.35; }
+.light-cost .monthly-line { color: #a6def3; white-space: normal; display: inline; font-size: 1em; }
+.light-cost .kicker,.light-cost :is(.tax-note,.cost-foot) { color: #c7e0ed; }
+.light-cost .kicker i { background: #9fd3e8; }
+.light-cost .offer-lede { max-width: 28em; line-height: 1.9; }
+.light-cost .primary { background: #c2ebfd; color: #103047; border-color: transparent; }
+.light-cost .primary:hover { background: #fff; }
+.light-story { background: #f7f9f8; border-left: 0; }
+.light-story h3 { line-height: 1.45; }
+.review-proof { display: block; position: relative; padding: 12px 15px 0; margin-top: 19px; height: clamp(120px,12vw,176px); border: 1px solid #b3c7d2; background: linear-gradient(145deg,#b6cdde,#7799ad); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+.review-proof img { width: 100%; height: auto; border: 1px solid #b2c2ca; border-radius: 4px; box-shadow: 0 5px 14px #1b394b33; }
+.review-proof > span { position: absolute; right: 9px; bottom: 9px; display: inline-flex; align-items: center; gap: 15px; padding: 4px 9px; border-radius: 4px; font-size: 12px; color: white; background: #15394de8; }
+.review-agenda li { padding-block: 7px; }
+.review-agenda li::before { top: 14px; }
+.review-agenda li:not(:last-child)::after { top: 23px; }
+.plan-alternatives { border-bottom: 1px solid #bacbd1; }
+.plan-alternatives summary { width: 100%; padding: 15px 0; color: #244b62; }
+
+#booking { padding-block: clamp(50px,7vw,106px); overflow: hidden; isolation: isolate; background: #192e39 url('./media/ridge.webp') 50% 56% / cover; }
+#booking::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(105deg,#0e2736f0 9%,#143443cd 50%,#263e4d55); }
+.booking-inner { grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: clamp(28px,9vw,135px); }
+.booking-inner h2 { color: #fff; font-size: clamp(34px,4.6vw,69px); line-height: 1.27; font-weight: 690; letter-spacing: -.056em; max-width: 10em; }
+.booking-inner .kicker { color: #c5e6f5; }
+.booking-inner .kicker i { background: #a5cfe4; }
+.booking-inner > div > p:not(.kicker) { color: #e5eff1; max-width: 34em; font-size: 15px; }
+.booking-actions { width: 100%; justify-items: stretch; padding: clamp(20px,2.7vw,38px); border-radius: 12px; background: #f2f3e9; color: #163549; box-shadow: 0 20px 44px #07151e50; }
+.consultation-duration { border-bottom: 1px dashed #8faaa9; display: grid; grid-template-columns: 1fr auto; justify-content: space-between; align-items: center; gap: 5px 12px; padding-bottom: 14px; }
+.consultation-duration span:first-child { font-size: 15px; font-weight: 680; }
+.consultation-duration span:last-child { grid-column: 1; grid-row: 2; font-size: 13px; color: #435966; }
+.consultation-duration strong { grid-column: 2; grid-row: 1 / 3; font: 480 clamp(35px,4vw,61px)/1 var(--sans); letter-spacing: -.07em; }
+.consultation-duration strong small { font: 650 13px/1 var(--sans); letter-spacing: 0; }
+.booking-actions .outline { background: #17415a; color: white; border: 0; justify-content: space-between; }
+.booking-actions .outline:hover { background: #235e7d; }
+.booking-actions .quiet { justify-self: start; color: #174a65; }
+#faq { background: #fbfcfa; }
+.faq-grid { gap: clamp(28px,6vw,90px); }
+.faq-grid > div:first-child { position: relative; isolation: isolate; overflow: hidden; background: #183648; padding: clamp(24px,3.4vw,50px); border-radius: 8px; min-height: clamp(200px,23vw,330px); color: #f8fbfc; }
+.faq-grid > div:first-child::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(145deg,#143649 12%,#17374ad9 42%,#15324914),url('./media/atlas-small.webp') 125% 135% / 77% auto no-repeat; }
+.faq-grid .kicker { color: #c5e6f3; }
+.faq-contact { display: inline-flex; gap: 9px; margin-top: 12px; padding: 4px 0; border-bottom: 1px solid #c4dce9; color: #f4f8fa; font-weight: 650; font-size: 14px; }
+.faq-contents details { border-color: #cbd9df; }
+.faq-contents summary { min-height: 62px; }
+.faq-contents summary::after { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border: 1px solid #acc5d0; border-radius: 50%; color: #1b5e83; font-size: 19px; }
+.faq-contents details[open] summary { color: #165f82; }
+.faq-menu button { min-height: 43px; }
+.closing { position: relative; overflow: hidden; background-position: center 50%; padding-block: clamp(65px,9.5vw,150px); }
+.closing::before { background: linear-gradient(95deg,#132e3be6, #173441b5 50%,#233c4721); }
+.closing h2 { max-width: 13em; font-size: clamp(32px,4.65vw,71px); line-height: 1.28; }
+
+@media (max-width: 750px) {
+  #workflow .stage-tab[aria-selected="true"] { box-shadow: none; }
+  .screen-panel { padding: 12px; }
+  .screen-panel figcaption { padding: 2px 6px 10px; }
+  .light-cost::after { height: 10px; }
+  .light-cost::before { background-position: center,right -105px bottom -80px; }
+  .light-story { border-top: 0; }
+  .booking-inner { grid-template-columns: 1fr; }
+  #booking { background-image: url('./media/ridge-mobile.webp'); }
+  .booking-actions { max-width: 480px; }
+  .faq-grid > div:first-child { min-height: 145px; }
+  .faq-grid > div:first-child::before { background-position: center,110% 56%; background-size: auto, 54% auto; }
+}
+@media (max-width: 480px) {
+  .experience .try-menu button { padding-inline: 4px; }
+  .review-proof { height: 127px; }
+  .light-offer { border-radius: 12px; }
+  .light-cost h2 { max-width: 100%; font-size: clamp(26px,7.1vw,34px); }
+  .light-cost,.light-story { padding: 23px clamp(16px,4.4vw,25px); }
+  .faq-menu { gap: 4px; }
+  .faq-menu button { padding: 8px 10px; }
+  .booking-actions { padding-inline: 17px; }
+  .booking-actions .outline { padding-inline: 13px; }
+  .closing .quiet { width: fit-content; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .review-proof img { transition: transform .4s ease-out; }
+  .review-proof:hover img { transform: translateY(-5px); }
+}
+
+/* 日程相談は予定表の罫線、最後のメッセージは山道の写真で場面を切り替える。 */
+#booking { background: radial-gradient(ellipse at 84% 105%,#365969,#142e40 67%); }
+#booking::before { background: linear-gradient(95deg,#102c3de6 3%,#1536449c 53%,transparent),repeating-linear-gradient(0deg,transparent 0 65px,#aac4d43d 66px,transparent 67px),repeating-linear-gradient(90deg,transparent 0 132px,#aac4d432 133px,transparent 134px); }
+.closing h2 > span { display: inline-block; max-width: 100%; }
+
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .booking-actions,.follow-proof { animation: base-panel-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    @keyframes base-panel-settle { from { transform: translateY(14px); } to { transform: none; } }
+  }
+}

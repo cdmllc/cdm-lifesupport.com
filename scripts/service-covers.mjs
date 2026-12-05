@@ -76,7 +76,7 @@ const sectionArt = {
   'business.html':'sectors', 'fieldwork.html':'sectors', 'about.html':'identity',
   'company.html':'identity', 'history.html':'history', 'numbers.html':'history',
   'philosophy.html':'identity', 'message.html':'person', 'strength.html':'sectors',
-  'cases.html':'sectors', 'case-sales.html':'sales', 'case-promotion.html':'retail', 'case-crm.html':'crm',
+  'cases.html':'sectors',
   'contact.html':'contact', 'quality.html':'manual', 'flow.html':'manual', 'faq.html':'manual',
   'partner.html':'sales', 'careers.html':'sales', 'recruit.html':'retail', 'jobs.html':'retail',
   'news.html':'identity', 'news-base.html':'crm', 'news-services.html':'sectors',
@@ -92,6 +92,17 @@ function sectionImage(kind) {
   return '<img class="chapter-logo" src="assets/brand/cdm-yoko.svg" width="437" height="145" alt="合同会社CDM">';
 }
 export function sectionCover(file, page, title) {
+  if (page.caseCover) {
+    const {label, headline, photo:scene, alt, caption, links} = page.caseCover;
+    const [small, large, height] = scene === 'retail' ? [720,1400,933] : [640,1200,scene === 'case-salon' ? 801 : 800];
+    const path = `assets/editorial/${scene}`;
+    return `<header class="chapter-cover case-cover"><div class="case-cover-copy">
+      <p class="case-cover-label">${label}</p><h1>${headline}</h1><p class="chapter-lead">${page.lead}</p>
+      <nav class="case-cover-links" aria-label="このページの支援内容">${links.map(([url,name]) => link(url,name)).join('')}</nav></div>
+      <figure class="chapter-art case-cover-photo" data-media-frame>
+        <img src="${path}-${small}.webp" srcset="${path}-${small}.webp ${small}w, ${path}-${large}.webp ${large}w" sizes="(max-width:720px) 92vw, (max-width:1320px) 46vw, 600px" width="${large}" height="${height}" decoding="async" fetchpriority="high" alt="${alt}">
+        <figcaption>${caption}</figcaption></figure></header>`;
+  }
   const kind = sectionArt[file];
   if (page.guideData) {
     const {guide, field} = page.guideData;

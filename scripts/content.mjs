@@ -8,6 +8,19 @@ import {productList,productPages,productRail} from './products.mjs';
 const fragment = file => readFileSync(new URL(`./body/${file}`, import.meta.url), 'utf8');
 
 const consult = (type, service = '') => `contact.html?type=${encodeURIComponent(type)}${service ? `&service=${encodeURIComponent(service.replace(/&nbsp;/g,' '))}` : ''}`;
+const caseEnquiry = service => consult('事業のご相談', service) + '#contact-form';
+const caseConcerns = [
+  {title:'管理の負担を減らしたい', text:'顧客・案件の情報や次の対応日を、まとめて管理したい方へ。', service:'CDM BASE（紹介営業）', label:'CDM BASEについて相談する'},
+  {title:'新しいお客様に届けたい', text:'見込み客の探し方、最初の声かけ、商談の進め方を相談したい方へ。', service:'営業代行', label:'営業代行について相談する'},
+  {title:'販売現場を強くしたい', text:'催事や量販店のスタッフ配置、当日の接客・商談を任せたい方へ。', service:'販促支援', label:'販促支援について相談する'}
+];
+const caseConsultation = section(link(caseEnquiry(), '自社の課題に合わせて相談する', 'case-consult-title'),
+  `<div class="case-consult-grid">${caseConcerns.map(({title,text,service,label}) => `
+    <a class="case-consult-card" href="${caseEnquiry(service)}">
+      <h3>${title}</h3><p>${text}</p><span>${label}${arrow}</span>
+    </a>`).join('')}</div>
+    ${related([['business-systems.html','システム開発の詳細'],['sales.html','営業代行の詳細'],['promotion.html','販促支援の詳細']])}`,
+  {id:'case-consultation',tone:'soft'});
 const businessLinks = [['business-systems.html','システム'],['sales.html','営業代行'],['promotion.html','販促支援（催事・量販店）']];
 const recruitLinks = [['recruit.html','採用情報'],['careers.html','働く環境・キャリア'],['jobs.html','募集要項']];
 const jobs = `<div class="job-grid">
@@ -90,16 +103,20 @@ catalogHero()+section('5商品の内容と料金',productList()+`<p class="note"
 section('ご相談から納品まで',rows([['商品・課題を選ぶ','現在の管理方法や、作りたいものを大まかにお知らせください。どの商品が合うか分からない段階でもご相談いただけます。'],['仕様と条件を確認','対象業務、納品範囲、素材、利用環境、費用、納期を確認します。CDM BASEのミニ・ライトは、<a href="base/">製品の実画面と料金</a>を確認し、そのままお申し込みいただけます。紹介営業フルサポートは個別にご相談ください。'],['お見積もり・お申込み','制作・業務支援はお問い合わせフォームからご連絡ください。ご相談内容に合わせて、お見積もりをご案内します。'],['制作・受入確認','表示・動作・記載内容を確認し、合意した範囲内の修正を経て納品します。']])+btn(consult('事業のご相談'),'商品について相談する'),{tone:'soft'}),'products'),
 ...productPages,
 
-'cases.html':page("支援事例","システム・営業代行・販促支援で、どのような業務を支えるか。取り組みの内容と活用イメージをご紹介します。",fragment("cases.html"),"cases"),
+'cases.html':page("支援事例","システム・営業代行・販促支援で、どのような業務を支えるか。取り組みの内容と活用イメージをご紹介します。",fragment("cases.html")+caseConsultation,"cases"),
 
-'case-promotion.html':page('量販店・催事会場での販促支援','接客から商談、クロージング、現場の振り返りまで。販売現場を動かす支援内容をご紹介します。',
+'case-promotion.html':page('量販店・催事会場での販促支援','CDMが会場と商材に合わせてスタッフの役割を決め、当日は声かけ・商品説明・商談を担当します。終了後はお客様の反応を振り返り、次の接客に活かします。',
 section('販売現場の課題',`<div class="prose">${paras(['開催場所やお客様の流れによって、接客や説明の進め方は変わります。人員の確保だけでなく、商材理解、役割分担、当日の情報共有が重要です。','CDMでは、通信関連を含む量販店・催事会場での経験をもとに、接客・商談・クロージングや現場運営を支援します。'])}</div>`)+
-section('支援する業務',rows([['準備','商品と販売条件、会場ルールを確認。担当する役割と当日の進め方を共有します。'],['実行','接客、お声がけ、商談、クロージングを、合意した範囲で担当します。'],['共有・改善','現場での反応や課題を共有し、説明の仕方や配置・動きを振り返ります。']]),{tone:'soft'})+
-section('ご相談時に伺いたいこと',list(['会場の所在地と開催日程','商材と販売条件、必要な研修','必要人数と担当する業務','会場での運営・管理の役割','報酬条件、成果の確認方法'])+related([['promotion.html','販促支援の詳細'],[consult('事業のご相談'),'販促支援を相談']]),{intro:'こちらは支援内容の紹介です。特定案件の成果や売上向上を保証するものではありません。'}),'cases'),
+section('支援する業務',rows([['準備','商品と販売条件、会場ルールを確認。担当する役割と当日の進め方を共有します。'],['実行','接客、お声がけ、商談、クロージングを、合意した範囲で担当します。'],['共有・改善','現場での反応や課題を共有し、説明の仕方や配置・動きを振り返ります。']]),{tone:'soft',id:'retail-work'})+
+section('ご相談時に伺いたいこと',list(['会場の所在地と開催日程','商材と販売条件、必要な研修','必要人数と担当する業務','会場での運営・管理の役割','報酬条件、成果の確認方法'])+related([['promotion.html','販促支援の詳細'],[caseEnquiry('販促支援'),'販促支援を相談']]),{intro:'こちらは支援内容の紹介です。特定案件の成果や売上向上を保証するものではありません。'}),'cases',{caseCover:{label:'販促支援 ／ 催事・量販店', headline:'催事の売り場で、<wbr>声かけから商談まで。', photo:'retail', alt:'量販店の催事ブースで商品を案内するスタッフ', caption:'催事売り場のイメージ（生成画像）', links:[['#retail-work','現場で担当する業務を見る']]}}),
 
-'case-sales.html':page("サロン開業の集客を支援した事例","脱サラしてサロン経営を始めた女性。集客に困っていた状態から、初月で10名の来店につながりました。",fragment("case-sales.html"),"cases",{"description":"ターゲット整理からアプローチ、商談化、進捗共有まで。新規開拓に必要な実行と改善の流れをご紹介します。"}),
+'case-sales.html':page('サロン開業の集客を支援した事例','開業直後のオーナーと、どんなお客様に何を伝えるかを整理。CDMが新規のお客様へのアプローチを支援し、開業初月に10名が来店しました。',fragment('case-sales.html'),'cases',{
+  caseCover:{label:'営業代行 ／ サロン開業', headline:'開業したサロンの、<wbr>新規集客を支援。', photo:'case-salon', alt:'鏡と施術用の椅子が並ぶサロンの店内', caption:'サロン店内のイメージ写真', links:[['#salon-work','集客支援の流れを見る']]}
+}),
 
-'case-crm.html':page("CDM&nbsp;BASEの導入事例","CDM&nbsp;BASEを導入した事業者の、成果が上がった取り組みをご紹介します。",fragment("case-crm.html"),"cases",{"demo":true,"description":"紹介を受けて商談が決まったあと、紹介元へ経過を返すまでの活用例です。"}),
+'case-crm.html':page('CDM&nbsp;BASEの導入事例','企業ではCDM BASEで案件ごとの次回対応日を見えるようにしました。ジムでは経営者と人脈を整理し、紹介者にお礼を伝える時期を一緒に決めました。',fragment('case-crm.html'),'cases',{
+  demo:true, caseCover:{label:'システム ／ CDM BASE導入事例', headline:'案件と紹介を、<wbr>CDM&nbsp;BASEで管理。', photo:'case-gym', alt:'ラックに並ぶパーソナルジムのダンベル', caption:'パーソナルジムのイメージ写真', links:[['#company-story','企業の案件管理'],['#gym-story','ジムの紹介営業']]}
+}),
 
 'numbers.html':page('数字で見るCDM','2025年2月設立。システム販売・営業代行・販促支援の3領域から、現場と事業を支援します。',
 section('CDMの現在',numbers(),{tone:'accent-band'})+

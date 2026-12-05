@@ -74,7 +74,7 @@ for (const [file, p] of Object.entries(pages)) {
   const heading = p.heading || escT(p.title);
   const cover = opening || (!showcase && sectionCover(file,p,heading));
   const cycleAssets = file === 'business-systems.html' ? `<link rel="stylesheet" href="assets/sales-cycle.css?v=${cycleVersion}"><script defer src="assets/sales-cycle.js?v=${cycleVersion}"></script>` : '';
-  const casePhotoAssets = ['cases.html','index.html'].includes(file) ? `<link rel="stylesheet" href="assets/case-photos.css?v=${photoVersion}">${file==='cases.html' ? `<script defer src="assets/media-state.js?v=${experienceVersion}"></script>` : ''}` : '';
+  const casePhotoAssets = (p.group==='cases' || file==='index.html') ? `<link rel="stylesheet" href="assets/case-photos.css?v=${photoVersion}">${file!=='index.html' ? `<script defer src="assets/media-state.js?v=${experienceVersion}"></script>` : ''}` : '';
   const group = groups.find(([g]) => g===p.group);
   const guideCrumb = p.guide ? [{name:'現場の仕事ガイド',url:`${site}/fieldwork.html`}] : [];
   const breadcrumbs = file==='index.html' ? [] : [{name:'TOP',url:`${site}/`},...(group && group[2]!==file ? [{name:group[1],url:`${site}/${group[2]}`}] : []),...guideCrumb,{name:p.title,url:canonical}];

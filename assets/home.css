@@ -107,6 +107,12 @@
 .corporate-hero .panorama {position:absolute;inset:0 0 0 30%;background:#c5dbe9;overflow:hidden}
 .panorama picture,.panorama img {display:block;width:100%;height:100%}
 .panorama img {object-fit:cover;object-position:53% 52%}
+/* 画面を写した端末は、見出しと斜線から離した領域に全体を収める。 */
+.corporate-hero .device-scene {inset:0;background:radial-gradient(ellipse at 75% 36%,#f4fbff 0,#c2deee 36%,#81abc3 76%)}
+#stage-lp .device-scene {background:radial-gradient(ellipse at 76% 35%,#fff7ed 0,#f0d7c3 38%,#c7a58d 76%)}
+.device-scene picture {position:absolute;inset:7% 2.2% 9% 51.8%;width:auto;height:auto}
+.device-scene img {object-fit:contain;object-position:center;filter:drop-shadow(0 9px 8px rgb(17 38 53 / .20))}
+.scene-thumb.device-thumb img {object-fit:contain}
 .scene-blade {position:absolute;inset:0;pointer-events:none;background:linear-gradient(127deg,#062d55 2%,#075da4 45%,#0c7ec8 63%);clip-path:polygon(0 0,53% 0,39% 100%,0 100%);overflow:hidden}
 .scene-blade::before,.scene-blade::after {content:"";position:absolute;pointer-events:none;transform:skewX(-24deg)}
 .scene-blade::before {top:-5%;left:33%;height:112%;width:8%;border-inline:1px solid rgb(207 239 255 / .18);background:linear-gradient(90deg,transparent,rgb(156 218 255 / .09))}
@@ -144,6 +150,7 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
 .story-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
 @media(min-width:651px) and (max-width:900px){
   .company-show {--scene-height:445px}
+  .device-scene picture {inset-inline:54.6% 1.8%}
   .scene-blade {clip-path:polygon(0 0,57% 0,46% 100%,0 100%)}
   .scene-copy {width:45%}
   .mast-title h1 {font-size:clamp(41px,5.5vw,50px)}
@@ -154,8 +161,10 @@ body:has(.corporate-hero) .site-header {background:rgb(255 255 255 / .98)}
   .company-show {--scene-height:clamp(496px,118vw,590px)}
   .mast-title {top:calc(var(--scene-height) * .45)}
   .mast-title h1 {font-size:clamp(33px,6.9vw,43px);line-height:1.14;letter-spacing:-.045em}
-  .corporate-hero .panorama {inset:0 0 48%;background:#c8deec}
+  .corporate-hero .panorama:not(.device-scene) {inset:0 0 48%;background:#c8deec}
   .panorama img {object-position:52% 53%}
+  .device-scene picture {inset:2.8% max(5%,51px) 61.8% 5%}
+  .device-scene img {object-position:center;filter:drop-shadow(0 4px 5px rgb(17 38 53 / .18))}
   .scene-blade {clip-path:polygon(0 36%,100% 48%,100% 100%,0 100%);background:linear-gradient(128deg,#042d52,#0968ac)}
   .scene-blade::before {left:73%;width:15%}.scene-blade::after {left:94%;width:6%}
   .scene-caption {bottom:13px}

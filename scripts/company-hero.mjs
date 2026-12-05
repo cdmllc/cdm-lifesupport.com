@@ -2,7 +2,7 @@ import {news} from './ui.mjs';
 
 const scenes = [
   {
-    key:'operations', art:'crm', name:'システム', short:'顧客・案件管理',
+    key:'operations', art:'crm', device:true, name:'システム', short:'顧客・案件管理',
     alt:'CDM BASEの案件管理画面。公開デモの架空の案件を、担当者や進捗とともに一覧表示しています。',
     text:'誰からの紹介で、次に誰が動くのか。CDM BASEは、顧客と商談の状況をひとつの画面にまとめます。',
     url:'business-systems.html', action:'システム事業を見る'
@@ -26,18 +26,21 @@ const scenes = [
     url:'gate.html', action:'アポ獲得の内容・料金を見る'
   },
   {
-    key:'lp', art:'landing', name:'LP制作', short:'CDM FRONT',
+    key:'lp', art:'landing', device:true, name:'LP制作', short:'CDM FRONT',
     alt:'CDM BASEの販売ページを、パソコンとスマートフォンで開いた制作例。',
     text:'商品を知り、納得して、申し込むまでを1ページに。CDM FRONTが、パソコンでもスマートフォンでも読みやすいLPを制作します。',
     url:'lp.html', action:'LP制作の内容・料金を見る'
   }
 ];
+function sceneImage(scene, size) {
+  return `assets/company/hero-${scene.art}-${size}.webp${scene.device ? '?v=2' : ''}`;
+}
 export function companyHero() {
   const panels = scenes.map((s,i) => `
     <div class="series-panel" id="stage-${s.key}" data-series-panel ${i?'hidden':''}>
-      <div class="series-crop panorama" data-media-frame><picture>
-        <source media="(max-width:650px)" srcset="assets/company/hero-${s.art}-small.webp">
-        <img src="assets/company/hero-${s.art}-wide.webp" width="1500" height="860" alt="${s.alt}" decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      <div class="series-crop panorama${s.device ? ' device-scene' : ''}" data-media-frame><picture>
+        <source media="(max-width:650px)" srcset="${sceneImage(s,'small')}">
+        <img src="${sceneImage(s,'wide')}" width="1500" height="860" alt="${s.alt}" decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
       </picture></div>
       <div class="scene-blade" aria-hidden="true"></div>
       <div class="scene-caption"><div class="wrap">
@@ -46,7 +49,7 @@ export function companyHero() {
         <a class="scene-action" href="${s.url}">${s.action}<span aria-hidden="true">→</span></a></div>
       </div></div>
     </div>`).join('');
-  const tabs=scenes.map(s=>`<a class="series-tab" id="select-${s.key}" data-series-select="${s.key}" href="${s.url}"><span class="scene-thumb"><img src="assets/company/hero-${s.art}-small.webp" width="100" height="64" alt=""></span><span><strong>${s.name}</strong><small>${s.short}</small></span></a>`).join('');
+  const tabs=scenes.map(s=>`<a class="series-tab" id="select-${s.key}" data-series-select="${s.key}" href="${s.url}"><span class="scene-thumb${s.device ? ' device-thumb' : ''}"><img src="${sceneImage(s,'small')}" width="100" height="64" alt=""></span><span><strong>${s.name}</strong><small>${s.short}</small></span></a>`).join('');
   return `<section class="series-hero corporate-hero" aria-labelledby="series-heading" data-series>
     <div class="company-show">
       <div class="mast-title"><div class="wrap"><p class="scene-label">合同会社CDM</p><h1 id="series-heading"><span>仕組みと現場で</span><span>営業を支援する</span></h1></div></div>

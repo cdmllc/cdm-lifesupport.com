@@ -22,7 +22,8 @@ export const products = [
     deliverables:['HTML/CSS/JavaScriptによる静的サイト一式と使用素材','簡易更新手順書','事前に合意した、対応可能な公開先1か所への設置支援'],
     exclusions:['追加ページ、全面的な構成変更、長文原稿の新規作成','独自フォーム、会員登録、決済・予約機能、CMS・WordPress、翻訳','ドメイン・サーバー・有料素材の実費、納品後の継続保守'],
     prep:['業種・屋号とサイトの目的','希望するページと掲載内容、参考イメージ','使用権のある原稿・ロゴ・写真の有無','公開先の有無と希望時期'],
-    caution:'掲載する会社情報・料金などの事実は、お客様に最終確認をお願いします。検索順位や問い合わせ件数を保証するものではありません。'
+    caution:'掲載する会社情報・料金などの事実は、お客様に最終確認をお願いします。検索順位や問い合わせ件数を保証するものではありません。',
+    cross:{title:'サイトの次は、<br class="mobile-break">見てほしい相手に会う。',text:'ホームページは、見てもらえて初めて働きます。会いたい相手を探してアポを組むところは、アポ獲得代行の「CDM&nbsp;GATE」に任せられます。会う前に調べられても伝わるサイトと組み合わせると、商談がスムーズになります。'}
   },
   {
     key:'lp', number:'03', label:'LANDING PAGE', name:'LP制作', url:'lp.html',
@@ -32,6 +33,7 @@ export const products = [
     intro:'新サービスの紹介、資料請求、イベント案内などに。誰に何を伝え、次に何をしてほしいかを整理してから制作します。',
     scope:['日本語のLP1ページ・8セクションまで','1デザイン案、パソコン・スマートフォン対応','ご提供情報をもとにした見出し・短い説明文の調整','既存の申込み先・問い合わせ先へのボタン設置','ページタイトル・説明文・見出しの基本設定','合意した構成内の修正2回'],
     deliverables:['HTML/CSS/JavaScriptによる静的LP一式と使用素材','簡単な編集手順','事前に合意した、対応可能な公開先1か所への設置支援'],
+    cross:{title:'LPを、会った相手に<br class="mobile-break">渡す1枚に。',text:'LPは、商談のあとに送る資料としても使えます。その商談の相手探しとアポ取りは、アポ獲得代行の「CDM&nbsp;GATE」に任せられます。'},
     exclusions:['9セクション目以降、追加ページ、長文セールスコピーの新規作成','撮影・取材、広告運用、アクセス解析運用、A/Bテスト','独自フォーム、決済・予約機能、CMS、サーバー・ドメイン等の実費'],
     prep:['商品・サービスと想定するお客様','LPの目的、掲載したい情報と申込み先','参考イメージ、原稿・画像の有無','公開先の有無と希望時期'],
     caution:'効果・実績・比較表現は確認できる資料に基づいて掲載します。売上・成約率などの成果を保証するものではありません。'
@@ -67,6 +69,8 @@ const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(ite
   section('料金と基本範囲',`<div class="product-plan"><div class="product-plan-price"><span class="small-label">基本料金</span><strong>${item.price}</strong><span>${item.tax}</span></div><div><h3>基本プランに含む内容</h3>${list(item.scope)}</div></div><p class="note">作業範囲・素材・公開環境などを購入前に確認し、正式な費用と納期をご案内します。範囲外の作業は着手前に別途お見積もりします。</p>`,{tone:'soft'})+
   section('納品物と対象外',`<div class="product-detail-grid"><div><h3>納品物</h3>${list(item.deliverables)}</div><div><h3>基本料金に含まない内容</h3>${list(item.exclusions)}</div></div><p class="note">${item.caution}</p>`)+
   section('ご相談から納品まで',rows([['事前相談',`${item.prep.join('、')}を伺います。`],['範囲と条件の確認','仕様、作業範囲、費用、納期、納品方法をすり合わせます。'],['制作・確認','合意した内容に沿って制作し、表示・動作・記載内容を確認します。'],['修正・納品','合意した範囲内で修正し、最終確認後に納品します。']]),{tone:'soft'})+
+  // HP・LPから CDM GATE（アポ獲得代行）へつなぐ欄。2026-12-05 本人「HPとLPの制作にも繋げたいね」
+  (item.cross ? section(item.cross.title,`<div class="product-contact"><div><p>${item.cross.text}</p></div><div class="product-contact-actions">${btn('gate.html','CDM&nbsp;GATEを見る',true)}</div></div>`,{tone:'soft'}) : '')+
   section('まずは、内容をお聞かせください。',`<div class="product-contact"><div><p>公式サイトのお問い合わせフォームから、${item.prep.join('、')}を分かる範囲でお知らせください。商品名を選んだ状態でフォームを開きます。</p><p>ご相談内容を確認し、対応範囲・費用・納期をご案内します。条件にご納得いただいてから制作を進めます。</p></div><div class="product-contact-actions">${btn(consult(item.name),`${item.name}を問い合わせる`)}</div></div><p class="note">制作にはAIを補助的に活用します。納品内容を確認し、掲載情報や業務上の事実はお客様にも最終確認をお願いします。</p>${related([['products.html','商品・料金一覧'],['flow.html','ご相談の流れ']])}`),
   'products', {...(item.heading?{heading:item.heading}:{}), ...(item.description?{description:item.description}:{})});
 

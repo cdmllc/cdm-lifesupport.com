@@ -311,6 +311,8 @@ if (form) {
   const service = query.get('service');
   if (types.includes(category)) form.elements.category.value = category;
   if ([...form.elements.service.options].some(option => option.value === service)) form.elements.service.value = service;
+  const preset = query.get('message');
+  if (preset && !form.elements.message.value) form.elements.message.value = preset.slice(0, 200);
   document.querySelectorAll('[data-contact-type]').forEach(a => a.addEventListener('click', () => {
     form.elements.category.value = a.dataset.contactType;
     if (a.dataset.contactType !== '事業のご相談') form.elements.service.value = '';

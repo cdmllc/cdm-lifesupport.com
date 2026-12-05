@@ -37,6 +37,14 @@ export const products = [
     caution:'効果・実績・比較表現は確認できる資料に基づいて掲載します。売上・成約率などの成果を保証するものではありません。'
   },
   {
+    key:'apomakase', number:'04', label:'APPOINTMENT SETTING', name:'アポまかせ（アポ獲得代行）', url:'apomakase.html',
+    summary:'相手探し・声かけ・日程調整まで、アポ取りの手間をまるごと代行。社長は決まったアポに行くだけ。月5アポ保証。',
+    price:'月30,000円', tax:'税込。年間一括なら200,000円（税込）。初期費用0円。', bodyFile:'apomakase.html',
+    heading:'社長の"面倒くさい"を、<br>まるごと代行。',
+    lead:'アポ獲得の代行サービス「アポまかせ」。相手探し・声かけ・日程調整まで、CDMがまとめて引き受けます。',
+    description:'アポ獲得の代行サービス「アポまかせ」。相手探し・声かけ・日程調整まで代行し、社長は決まったアポに行くだけ。月5アポ保証、月30,000円（税込）・初期費用0円・最低契約期間なし。'
+  },
+  {
     key:'manual', number:'05', label:'OPERATIONS GUIDE', name:'業務マニュアル作成', url:'manual.html',
     summary:'メモや既存資料を、引き継ぎや新人説明に使える手順書へ整理します。',
     price:'30,000円〜', tax:'分析30,000円＋成果物10,000円〜（税別）', bodyFile:'manual.html',
@@ -60,6 +68,6 @@ const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(ite
   section('納品物と対象外',`<div class="product-detail-grid"><div><h3>納品物</h3>${list(item.deliverables)}</div><div><h3>基本料金に含まない内容</h3>${list(item.exclusions)}</div></div><p class="note">${item.caution}</p>`)+
   section('ご相談から納品まで',rows([['事前相談',`${item.prep.join('、')}を伺います。`],['範囲と条件の確認','仕様、作業範囲、費用、納期、納品方法をすり合わせます。'],['制作・確認','合意した内容に沿って制作し、表示・動作・記載内容を確認します。'],['修正・納品','合意した範囲内で修正し、最終確認後に納品します。']]),{tone:'soft'})+
   section('まずは、内容をお聞かせください。',`<div class="product-contact"><div><p>公式サイトのお問い合わせフォームから、${item.prep.join('、')}を分かる範囲でお知らせください。商品名を選んだ状態でフォームを開きます。</p><p>ご相談内容を確認し、対応範囲・費用・納期をご案内します。条件にご納得いただいてから制作を進めます。</p></div><div class="product-contact-actions">${btn(consult(item.name),`${item.name}を問い合わせる`)}</div></div><p class="note">制作にはAIを補助的に活用します。納品内容を確認し、掲載情報や業務上の事実はお客様にも最終確認をお願いします。</p>${related([['products.html','商品・料金一覧'],['flow.html','ご相談の流れ']])}`),
-  'products');
+  'products', {...(item.heading?{heading:item.heading}:{}), ...(item.description?{description:item.description}:{})});
 
 export const productPages = Object.fromEntries(products.filter(item => item.key !== 'crm').map(item => [item.url,detailPage(item)]));

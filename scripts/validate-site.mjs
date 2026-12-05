@@ -9,7 +9,7 @@ const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
 assert(!/#07573c|#1766da|#0b4fab/i.test(stylesheet),'legacy green and vivid blue are not mixed into the new palette');
 const files=(await readdir(root)).filter(f=>f.endsWith('.html'));
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
-assert.equal(files.length,36,'35 content pages and 404');
+assert.equal(files.length,37,'36 content pages and 404');
 const ids=new Map();
 const titles=new Set();
 const destinations=new Map();
@@ -57,8 +57,8 @@ assert(documents.get('404.html').includes('<base href="/">'),'404 links and asse
 assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses supplied logo, not generated hero');
 assert.equal((documents.get('index.html').match(/class="service-number"/g)||[]).length,3,'all business numbers use the same structure');
 assert(documents.get('index.html').includes('href="products.html"'),'product catalog is reachable from TOP');
-assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,4,'all four offers appear in the catalog');
-assert.equal(products.length,4,'four confirmed products');
+assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,5,'all five offers appear in the catalog');
+assert.equal(products.length,5,'five confirmed products');
 for(const product of products){
   const detail=documents.get(product.url);
   assert(detail?.includes(product.name),`${product.key}: detail page`);

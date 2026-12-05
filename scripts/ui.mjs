@@ -62,7 +62,7 @@ export const faq = [
   ['問い合わせフォームから直接送信されますか？','入力内容を確認後、「メールアプリを開く」を押すと、ceo@cdm-lifesupport.com 宛てのメールを作成します。最後にメールアプリで送信してください。公式LINEからのご相談も可能です。オンラインでの相談をご希望の場合は、日程調整ページから日時を選んでご予約いただけます。']
 ];
 export const faqItems = (items = faq) => `<div class="faq-list">${items.map(([q,a]) => `<details><summary>${q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>${a}</p></details>`).join('')}</div>`;
-export const numbers = () => `<div class="numbers"><div><strong><b data-count="2025">2025</b><span>年</span></strong><p>2月設立</p></div><div><strong><b data-count="3">3</b><span>領域</span></strong><p>システム販売・営業代行・販促支援</p></div><div><strong><b data-count="4">4</b><span>商品</span></strong><p>CRM・ホームページ・LP・業務マニュアル</p></div></div>`;
+export const numbers = () => `<div class="numbers"><div><strong><b data-count="2025">2025</b><span>年</span></strong><p>2月設立</p></div><div><strong><b data-count="3">3</b><span>領域</span></strong><p>システム販売・営業代行・販促支援</p></div><div><strong><b data-count="5">5</b><span>商品</span></strong><p>CRM・ホームページ・LP・アポ獲得代行・業務マニュアル</p></div></div>`;
 // Pentagon of the five strengths. All axes are equal: it shows the set, not a score.
 export const radar = () => {
   const point = (i, r) => {const a = (-90 + i * 72) * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)].map(n => n.toFixed(1)).join(',');};

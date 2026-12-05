@@ -359,6 +359,8 @@ if (form) {
     const body = `合同会社CDM ご担当者様\n\n以下の内容で問い合わせいたします。\n\nお問い合わせ種別：${clean('category')}\nご相談サービス：${chosenService || '未指定'}\n会社名：${clean('company') || '未記入'}\nお名前：${name}\nメールアドレス：${email}\n電話番号：${clean('phone') || '未記入'}\n\nお問い合わせ内容：\n${message}\n\nプライバシーポリシーに同意しました。`;
     preview.textContent = `宛先：ceo@cdm-lifesupport.com\n件名：${subject}\n\n${body}`;
     mailLink.href = `mailto:ceo@cdm-lifesupport.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // そのまま送信するときは、メールの宛先や書き出しを省いて、入力内容だけを確認してもらう
+    if (endpoint) preview.textContent = body.replace('合同会社CDM ご担当者様\n\n以下の内容で問い合わせいたします。\n\n', '');
     payload = {category:clean('category'), service:chosenService, company:clean('company'), name, email, phone:clean('phone'), message, website:clean('website'), page:location.pathname};
     review.hidden = false;
     review.scrollIntoView({behavior:reduceMotion?'instant':'smooth', block:'start'});

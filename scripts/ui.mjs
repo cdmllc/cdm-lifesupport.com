@@ -1,7 +1,7 @@
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // お問い合わせの受付先（Google Apps Script のウェブアプリURL）。空のあいだは、これまでのメールアプリ方式で動く。
 // 受付スクリプトの控え：01_AI用/作業データ/20261206-会社HP問い合わせ受付/Code.gs
-export const contactEndpoint = '';
+export const contactEndpoint = 'https://script.google.com/macros/s/AKfycbwgPwq6pIUWMCYAHXiydp7NI4uUuoUGiTtkfIPYW3J4WhLEhCV0j1Q7PaE3AgYuXpG7/exec';
 export const directContact = Boolean(contactEndpoint);
 export const arrow = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
 export const link = (href, text, style = 'text-link') => `<a class="${style}" href="${href}">${text}${arrow}</a>`;

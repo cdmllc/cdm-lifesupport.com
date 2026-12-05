@@ -1,4 +1,4 @@
-/* アポまかせ（apomakase.html）専用。site.css・apple.css の上に重ねる */
+/* CDM GATE（gate.html）専用。site.css・apple.css の上に重ねる */
 .apo-top{padding-top:clamp(8px,2vw,24px)}
 .apo-offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
 .section.apo-top h2.apo-sub{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1.45}

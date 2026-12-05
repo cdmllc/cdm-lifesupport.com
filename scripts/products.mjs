@@ -37,12 +37,12 @@ export const products = [
     caution:'効果・実績・比較表現は確認できる資料に基づいて掲載します。売上・成約率などの成果を保証するものではありません。'
   },
   {
-    key:'apomakase', number:'04', label:'APPOINTMENT SETTING', name:'アポまかせ（アポ獲得代行）', url:'apomakase.html',
+    key:'gate', number:'04', label:'APPOINTMENT SETTING', name:'CDM&nbsp;GATE（アポ獲得代行）', url:'gate.html',
     summary:'相手探し・声かけ・日程調整まで、アポ取りをまるごと代行。社長は予定に入ったアポに行くだけ。最低保証は月5アポ。',
-    price:'1アポ1,500円〜', tax:'初期費用0円。詳しくは無料相談で。', bodyFile:'apomakase.html',
-    heading:'社長は、会うだけ。',
-    lead:'アポ獲得の代行サービス「アポまかせ」。会うべき相手との予定が、社長のカレンダーに入っていきます。',
-    description:'社長は、会うだけ。アポ獲得の代行サービス「アポまかせ」。相手探し・声かけ・日程調整までCDMが代行。1アポ1,500円から、最低保証は月5アポ、初期費用0円。'
+    price:'1アポ1,500円〜', tax:'初期費用0円。詳しくは無料相談で。', bodyFile:'gate.html',
+    heading:'会いたい相手に、<br class="mobile-break">会いに行くだけ。',
+    lead:'アポ獲得の代行サービス「CDM GATE」。探す・声をかける・日程を組む。その面倒は、ぜんぶCDMが。',
+    description:'会いたい相手に、会いに行くだけ。アポ獲得の代行サービス「CDM GATE」。相手探し・声かけ・日程調整までCDMが代行。1アポ1,500円から、最低保証は月5アポ、初期費用0円。'
   },
   {
     key:'manual', number:'05', label:'OPERATIONS GUIDE', name:'業務マニュアル作成', url:'manual.html',

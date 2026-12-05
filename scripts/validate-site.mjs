@@ -7,7 +7,10 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const stylesheet=await readFile(resolve(root,'assets/site.css'),'utf8');
 const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
 assert(!/#07573c|#1766da|#0b4fab/i.test(stylesheet),'legacy green and vivid blue are not mixed into the new palette');
-const files=(await readdir(root)).filter(f=>f.endsWith('.html'));
+// 旧URLの転送用ページ（中身は持たない）。2026-12-05 アポまかせ→CDM GATE の改名で追加
+const redirects={'apomakase.html':'gate'};
+const files=(await readdir(root)).filter(f=>f.endsWith('.html') && !(f in redirects));
+for(const [from,to] of Object.entries(redirects)){const r=await readFile(resolve(root,from),'utf8');assert(r.includes(`url=${to}`)&&r.includes('noindex'),`${from}: redirects to ${to}`);}
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
 assert.equal(files.length,37,'36 content pages and 404');
 const ids=new Map();
@@ -37,7 +40,9 @@ for(const [file,html] of documents){
   for(const match of html.matchAll(/\bhref="([^"]+)"/g)){
     const url=new URL(match[1],`https://cdm-lifesupport.com/${file}`);
     if(url.origin!=='https://cdm-lifesupport.com') continue;
-    const target=decodeURIComponent(url.pathname).slice(1)||'index.html';
+    let target=decodeURIComponent(url.pathname).slice(1)||'index.html';
+    // 拡張子なしのURL（/gate）は、GitHub Pages と同じく gate.html として確かめる
+    if(!target.endsWith('/') && !/\.[a-z0-9]+$/i.test(target)) target+='.html';
     await access(resolve(root,target)); checkedLinks++;
     if(target.endsWith('.html')){
       destinations.get(file).push(target);
@@ -62,7 +67,7 @@ assert.equal(products.length,5,'five confirmed products');
 for(const product of products){
   const detail=documents.get(product.url);
   assert(detail?.includes(product.name),`${product.key}: detail page`);
-  assert(documents.get('products.html').includes(`href="${product.url}"`),`${product.key}: catalog detail link`);
+  assert(documents.get('products.html').includes(`href="${product.url.replace(/^gate\.html$/,'gate')}"`),`${product.key}: catalog detail link`);
   assert(detail.includes(`service=${encodeURIComponent(product.name.replace(/&nbsp;/g,' '))}`),`${product.key}: preselected on-site consultation`);
   if(product.key!=='crm'){
     // 本文を部品で持つ商品（業務マニュアル）は詳細ページの料金を「3万円＋1万円〜」の形で見せるので、一覧の表記で確かめる

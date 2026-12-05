@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,follow">
+  <title>CDM BASEのお申し込み・お支払い内容の確認｜合同会社CDM</title>
+  <meta name="description" content="CDM BASEのプラン・利用人数・支払方法を選び、初期費用と契約期間のお支払総額を確認してお申し込みいただけます。">
+  <link rel="canonical" href="https://cdm-lifesupport.com/base/apply/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="../base.css?v=20261205-product">
+  <script defer src="./apply.js?v=20261205-product"></script>
+</head>
+<body class="application-page">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="../" aria-label="CDM BASEの製品ページへ"><svg class="brand-logo" viewBox="0 0 4444 1452" aria-hidden="true" focusable="false"><use href="../media/cdm-base.svg#logo"></use></svg></a>
+  <a class="back-product" href="../#price"><span aria-hidden="true">←</span> 製品ページに戻る</a>
+</div></header>
+<main id="main">
+  <section class="checkout section" id="apply" aria-labelledby="apply-title"><div class="wrap checkout-grid">
+    <div class="apply-intro"><p class="kicker"><i></i>オンライン申し込み</p><h1 id="apply-title">CDM BASEの<br>お申し込み</h1><p>プランと人数を選ぶと、初期費用を含むお支払総額を確認できます。ご希望の内容でお申し込みください。</p><ol class="apply-steps"><li>料金と契約内容を確認</li><li>カード決済または振込請求書を依頼</li><li>お支払い確認後、専用環境をご案内</li></ol><a class="quiet" href="../#booking">導入前に相談したい方へ <span aria-hidden="true">→</span></a></div>
+    <div class="form-shell">
+      <p id="form-fallback">ライト1名・月払いの場合、初期費用55,000円と初月利用料11,000円で初回66,000円、最低3か月の合計は88,000円です（すべて税込）。ほかのプラン・人数のお支払いも公式フォームで確認できます。<br><a class="quiet" href="https://cdm-base-apply.ceo-dac.workers.dev/">公式申込フォームを開く <span aria-hidden="true">↗</span></a></p>
+      <form id="application" action="https://cdm-base-apply.ceo-dac.workers.dev/" method="post" hidden>
+        <input type="hidden" name="id"><input type="hidden" name="version" value="2026-12-01-1"><input type="hidden" name="shown">
+        <fieldset><legend>ご利用内容</legend><div class="fields two"><label>契約プラン<select name="plan"><option selected data-monthly="11000" data-setup="55000" data-min="3" data-included="1" data-max="9999" data-annual="true">ライト</option><option data-monthly="5500" data-setup="22000" data-min="3" data-included="1" data-max="3" data-annual="true">ミニ</option><option data-monthly="55000" data-setup="220000" data-min="6" data-included="5" data-max="9999" data-annual="false">紹介営業フルサポート</option></select></label><label>利用人数（名）<input type="number" inputmode="numeric" name="seats" value="1" min="1" max="9999" step="1" required></label></div>
+          <label>支払方法<select name="payment"><option value="月払い・Stripe">月払い・クレジットカード</option><option value="年払い・Stripe">年払い・クレジットカード</option><option value="年払い・銀行振込">年払い・銀行振込</option></select></label>
+        </fieldset>
+        <div class="quote" aria-live="polite" aria-atomic="true"><p>初回のお支払い（税込）</p><strong id="total"></strong><p id="breakdown"></p><p id="minimum"></p></div>
+        <p id="full-note" class="full-note" hidden>フルサポートは同時3社まで、AI利用料はお客様負担です。担当者に受付枠をご確認いただいた方がお申し込みいただけます。<a href="../#booking">受付枠を確認する</a></p>
+        <label id="full-check" class="consent" hidden><input type="checkbox" id="availability"><span>担当者にフルサポートの受付枠を確認しました。</span></label>
+        <fieldset><legend>請求先</legend><div class="fields two"><label>会社名・屋号<input name="company" autocomplete="organization" maxlength="160" required></label><label>メールアドレス<input type="email" name="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="例）name@example.jp の形式で入力してください" required></label></div></fieldset>
+        <fieldset class="conditions"><legend>契約内容の最終確認</legend><p id="cancel"></p><p id="bank-note" hidden>合同会社CDMから請求書をメールでお送りします。発行から3営業日以内にお振り込みください。振込手数料はお客様負担です。</p>
+          <label class="consent"><input type="checkbox" name="explain" value="yes" required><span>選んだプラン・人数・料金と支払方法について説明を受け、内容を確認しました。</span></label>
+<label class="consent"><input type="checkbox" name="terms" value="yes" required><span>契約期間と上記の途中解約条件を確認し、同意します。</span></label>
+<label class="consent"><input type="checkbox" name="business" value="yes" required><span>法人または個人事業主として、事業のために申し込みます。</span></label>
+<label class="consent"><input type="checkbox" name="confirm" value="yes" required><span>上記の内容で合同会社CDMにCDM BASEの利用を申し込みます。</span></label>
+        </fieldset>
+        <p class="payment-note" id="payment-help">カード情報は次のStripe決済画面で入力します。</p>
+        <button class="btn submit" type="submit" disabled>申込を確定してカード決済へ進む <b aria-hidden="true">↗</b></button>
+        <p class="form-meta">販売・契約・請求は合同会社CDMです。<br><a href="https://cdm-lifesupport.com/privacy.html">プライバシーポリシー</a>　<a href="https://cdm-base-apply.ceo-dac.workers.dev/">公式申込フォーム</a></p>
+      </form>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-inner"><p>販売・契約・請求　合同会社CDM</p><nav aria-label="フッター"><a href="/">合同会社CDM トップ</a><a href="/company.html">会社概要</a><a href="/privacy.html">プライバシーポリシー</a></nav></div></footer>
+</body>
+</html>

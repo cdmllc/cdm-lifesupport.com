@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {page,section,paras,list,split,rows,columns,related,link,btn,arrow,serviceCards,services,strengths,values,caseCards,cases,newsRows,news,faq,faqItems,numbers,messageExcerpt,flow,radar} from './ui.mjs';
+import {seriesHero, seriesGuide} from './series.mjs';
 import {productList,productPages,productRail} from './products.mjs';
 // 2026-11-14の新デザイン化で本番を直接手直ししたページは、本文を scripts/body/ の部品から読む
 const fragment = file => readFileSync(new URL(`./body/${file}`, import.meta.url), 'utf8');
@@ -38,7 +39,7 @@ const contactForm = `${noSales}<div class="type-grid">${['事業のご相談','�
 const serviceDetail = (title, tasks, prep, scenes) => section('こんなお悩みを、現場から解決へ',columns(scenes),{tone:'soft'})+section('ご相談いただける業務',rows(tasks))+section('開始前に整理すること',split('目的・役割・条件を揃える',paras(['どこまでを担当し、何を成果として確認するか。実行前に認識を揃えることが、動きやすい現場につながります。','一律の方法を当てはめるのではなく、商材・対象顧客・現在の体制に合わせて支援内容を組み立てます。']),list(prep)))+section('ご相談から改善まで',rows(flow.slice(0,3)),{tone:'soft'})+section('関連ページ',related([['flow.html','支援の流れ'],['quality.html','品質管理'],['faq.html','よくあるご質問'],[consult('事業のご相談'),`${title}について相談`]]));
 
 export const pages = {
-'index.html':page("TOP","システム販売・営業代行・販促支援を通じて、企業の売上創出と業務改善を支援する合同会社CDM。",fragment("index.html"),null,{"demo":true}),
+'index.html':page("TOP","アポ獲得代行のCDM GATE、ホームページ・LP制作のCDM FRONT、紹介営業を管理するCDM BASE。合同会社CDMのサービスと相談窓口をご案内します。",seriesHero()+seriesGuide()+fragment("index.html"),null,{"demo":true}),
 
 'about.html':page('CDMについて','営業・販促・業務管理。事業の成果に直結する現場を、実行と改善で支えるパートナーです。',
 section('成果が生まれる「現場」をつくる。',`<div class="prose">${paras(['どれだけ優れた商品やサービスでも、届ける仕組みがなければ顧客には届きません。','CDMは、営業活動・販売現場・業務管理という、事業の成果に直結する領域を支援しています。','人が動く。営業が動く。情報が整理される。','その一つひとつを改善し、企業が継続的に成果を生み出せる状態をつくることが、私たちの仕事です。'])}</div>`)+
@@ -73,16 +74,16 @@ serviceDetail('販促支援',[
 section('現場経験を、商材に合わせて活かす。',`<div class="prose">${paras(['通信関連を含む販売現場での経験を活かし、お客様との会話、条件の説明、商談へのつなぎ方を考えます。','特定の商材だけを前提とするのではなく、商品の内容、会場条件、必要な知識を確認したうえで対応可否をご案内します。'])}${link('case-promotion.html','販促支援の取り組みを見る')}</div>`,{tone:'soft'}),'business'),
 
 'systems.html':page('システム販売','自社開発の「CDM&nbsp;BASE」を提供。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、一件の紹介を次の紹介につなげます。',
-section('一件の紹介を、次の紹介につなげる。',split('紹介してくれた人に、「その後」を返す仕組み。',paras(['紹介してくれた人へのお礼や経過の報告が遅れると、その人からの次の紹介は出にくくなります。顧客情報は表計算シート、紹介はLINE、次の連絡は頭の中、と分かれていると、ここが一番漏れます。','CDM&nbsp;BASEは、紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぐ道具と、月1回の相談（希望者）で、紹介が続く仕組みを一緒につくるサービスです。CDM自身が、営業・ライフラインの仕事で2026年9月から使いながら改善しています。']),`<img src="assets/base-dashboard.jpg" width="1600" height="1426" alt="CDM BASEのダッシュボード画面（架空データのデモ）" loading="lazy"><button class="text-link" data-open-demo type="button">画面をもっと見る${arrow}</button><p class="note">画面は架空データのデモです。</p>`))+
+section('一件の紹介を、次の紹介につなげる。',split('紹介してくれた人に、「その後」を返す仕組み。',paras(['紹介してくれた人へのお礼や経過の報告が遅れると、その人からの次の紹介は出にくくなります。顧客情報は表計算シート、紹介はLINE、次の連絡は頭の中、と分かれていると、ここが一番漏れます。','CDM&nbsp;BASEは、紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぐ道具と、月1回の相談（希望者）で、紹介が続く仕組みを一緒につくるサービスです。CDM自身が、営業・ライフラインの仕事で2026年9月から使いながら改善しています。']),`<div class="screen-media" data-media-frame><img src="assets/base-dashboard.jpg" width="1600" height="1426" alt="CDM BASEのダッシュボード画面（架空データのデモ）" loading="lazy"></div><button class="text-link" data-open-demo type="button">画面をもっと見る${arrow}</button><p class="note">画面は架空データのデモです。</p>`))+
 section('80秒でわかる、CDM&nbsp;BASE。',`<figure class="base-shot base-movie"><video controls playsinline preload="none" poster="assets/cdm-base-intro-poster.jpg" width="1920" height="1080"><source src="assets/cdm-base-intro.mp4" type="video/mp4"><a href="assets/cdm-base-intro.mp4">紹介動画を開く</a></video><figcaption>音が出ます。画面はデモ環境の架空データです。</figcaption></figure>`)+
 section('できること',rows([['紹介のつながりがたどれる','誰が誰を紹介してくれたかをツリーで表示。紹介が多い人もすぐ分かります。'],['紹介者への報告を忘れない','「紹介してくれた人に経過を伝える」を、案件ごとの次の行動として期限つきで残せます。'],['次の連絡を放っておかない','「また連絡します」を期限つきのやることに。期限が近いもの・過ぎたものが上に出ます。'],['入金の遅れを知らせる','案件ごとの入金予定と未入金を管理し、遅れているものを目立たせます。'],['あなたの仕事の言葉で使える','項目・ステータス・報酬の計算方法を、今のやり方に合わせて初期設定します。']]),{tone:'soft'})+
 section('紹介者・代理店を抱える会社の方へ',split('紹介者に「その後」が見える。だから、次も紹介してくれる。',paras(['誰の紹介で何件決まったか、紹介料はいくらか。表計算やLINEで追っていると、計算の間違いや「あの件どうなった？」が紹介者の信頼を下げます。','CDM&nbsp;BASEでは、紹介者・代理店ごとの画面で、本人がお客様を登録し、送った紹介の状況・成約日・紹介料を確かめられます（見えるのは自分が送った分だけ）。手数料は1件いくら・売上の何％など、紹介者ごとの決め方で計算します。']),`<p class="note">紹介者・代理店向けの画面は、人数や手数料の決め方を伺ってから、導入の範囲と料金を個別にご提案します。</p>`))+
-section('料金',`<div class="crm-plans"><article><p class="small-label">MONTHLY</p><h3>月額利用</h3><p class="crm-price">月額 <strong>10,000円</strong><br>（1名分込み）</p><p>2人目から1名につき月1,000円。月払いは最低3か月です。1社ずつ専用の環境で、業種に合わせた初期設定は代行します。</p></article><article><p class="small-label">SUPPORT</p><h3>使い方の相談</h3><p class="crm-price"><strong>月1回</strong><br>担当者と定例面談</p><p>担当者と、次に誰に・いつ・何を伝えるかを振り返ります。岩男との面談条件は商品ページでご確認ください。</p></article></div><p class="note">表示額は税別です。初期費用・年払い・お申し込み期間の特典は、<a href="base/">CDM&nbsp;BASEのページ</a>でご案内しています。</p>${btn('base/','CDM&nbsp;BASEを詳しく見る')}`)+
+section('料金',`<div class="crm-plans"><article><p class="small-label">MONTHLY</p><h3>ライトプラン</h3><p class="crm-price">月額 <strong>10,000円</strong><br>（税別・1名分込み）</p><p>2人目から1名につき月1,000円（税別）。月払いは最低3か月です。1社ずつ専用の環境で、業種に合わせた初期設定は代行します。</p></article><article><p class="small-label">SUPPORT</p><h3>使い方の相談</h3><p class="crm-price"><strong>月1回</strong><br>担当者と定例面談</p><p>担当者と、次に誰に・いつ・何を伝えるかを振り返ります。岩男との面談条件は商品ページでご確認ください。</p></article></div><p class="note">ライト1名・月払いの場合、初期費用55,000円と初月利用料11,000円で、初回のお支払いは66,000円です。最低3か月の合計は88,000円です（いずれも税込）。人数・支払方法ごとの総額は<a href="base/apply/">お申し込み画面</a>で確認できます。</p>${btn('base/','CDM&nbsp;BASEを詳しく見る')}`,{id:'base-price'})+
 section('まずは30分、画面を見てみませんか。',`<div class="product-contact"><div><p>オンラインで実際の画面を触っていただきながら、今の管理のしかたを伺い、抜けている所を一緒に見つけます。面談だけでも大丈夫です。</p><p>日程調整ページから、空いている30分・60分の枠を選んでご予約ください。</p></div><div class="product-contact-actions">${btn('meeting/','30分の画面見学を予約')}${btn(consult('事業のご相談','CDM&nbsp;BASE（紹介営業）'),'フォームで問い合わせる',true)}</div></div>${related([['base/','CDM&nbsp;BASEの詳細'],['case-crm.html','紹介営業の活用イメージ'],['products.html','商品・料金一覧']])}`,{tone:'soft'}),'business',{demo:true}),
 
 'products.html':page('商品・料金','個人事業主・小規模法人向け。CRM、ホームページ、LP、アポ獲得代行、業務マニュアルの内容と料金をご案内します。',
-section('事業を整える、5つのサービス。',productList()+`<p class="note">表示額は税別で、税込額も併記しています。CRMの月額・買い切り条件は詳細ページをご覧ください。追加作業が必要な場合は、事前にお見積もりします。</p>`,{intro:'まず必要なものを一緒に整理します。掲載の基本範囲を超える場合は、内容を伺ってからお見積もりします。'})+
-section('ご相談から納品まで',rows([['商品・課題を選ぶ','現在の管理方法や、作りたいものを大まかにお知らせください。どの商品が合うか分からない段階でもご相談いただけます。'],['仕様と条件を確認','対象業務、納品範囲、素材、利用環境、費用、納期を確認します。CRMは外販環境の受入検証中のため、購入前相談が必須です。'],['お見積もり・お申込み','このサイトのお問い合わせフォームからご連絡ください。ご相談内容に応じて正式なお見積もりをお送りします。'],['制作・受入確認','表示・動作・記載内容を確認し、合意した範囲内の修正を経て納品します。']])+btn(consult('事業のご相談'),'商品について相談する'),{tone:'soft'}),'products'),
+section('事業を整える、5つのサービス。',productList()+`<p class="note">CDM BASEの初期費用・支払総額は<a href="base/apply/">お申し込み画面</a>で確認できます。制作の追加作業は、着手前にお見積もりします。</p>`,{intro:'まず必要なものを一緒に整理します。掲載の基本範囲を超える場合は、内容を伺ってからお見積もりします。'})+
+section('ご相談から納品まで',rows([['商品・課題を選ぶ','現在の管理方法や、作りたいものを大まかにお知らせください。どの商品が合うか分からない段階でもご相談いただけます。'],['仕様と条件を確認','対象業務、納品範囲、素材、利用環境、費用、納期を確認します。CDM BASEのミニ・ライトは、<a href="base/">製品の実画面と料金</a>を確認し、そのままお申し込みいただけます。紹介営業フルサポートは個別にご相談ください。'],['お見積もり・お申込み','制作・業務支援はお問い合わせフォームからご連絡ください。ご相談内容に合わせて、お見積もりをご案内します。'],['制作・受入確認','表示・動作・記載内容を確認し、合意した範囲内の修正を経て納品します。']])+btn(consult('事業のご相談'),'商品について相談する'),{tone:'soft'}),'products'),
 ...productPages,
 
 'cases.html':page("支援事例","営業・販促・CRMで、どのような業務を支えるか。取り組みの内容と活用イメージをご紹介します。",fragment("cases.html"),"cases"),

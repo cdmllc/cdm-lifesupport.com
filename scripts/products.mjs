@@ -10,7 +10,7 @@ export const products = [
   {
     key:'crm', number:'01', label:'CUSTOMER MANAGEMENT', name:'CDM&nbsp;BASE（紹介営業）', url:'systems.html',
     summary:'一件の紹介を、次の紹介につなげる。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、月1回の相談で紹介が続く仕組みをつくります。',
-    price:'月10,000円（1名分込み）', tax:'税別。2人目から1名につき月1,000円。月払いは最低3か月。'
+    price:'ライト 月10,000円（1名分込み）', tax:'初期費用50,000円、2人目から月1,000円／名（すべて税別）。月払いは最低3か月。'
   },
   {
     key:'website', number:'02', label:'WEBSITE', name:'CDM&nbsp;FRONT（ホームページ制作）', url:'website.html',
@@ -40,16 +40,16 @@ export const products = [
   },
   {
     key:'gate', number:'04', label:'APPOINTMENT SETTING', name:'CDM&nbsp;GATE（アポ獲得代行）', url:'gate.html',
-    summary:'相手探し・声かけ・日程調整まで、アポ取りをまるごと代行。社長は予定に入ったアポに行くだけ。最低保証は月5アポ。',
+    summary:'相手探し・声かけ・日程調整まで、アポ取りをまるごと代行。社長は予定に入ったアポに行くだけ。標準条件では月5アポを保証します。',
     price:'1アポ1,500円〜', tax:'初期費用0円。詳しくは無料相談で。', bodyFile:'gate.html',
     heading:'会いたい相手に、<br class="mobile-break">会いに行くだけ。',
     lead:'アポ獲得の代行サービス「CDM GATE」。探す・声をかける・日程を組む。その面倒は、ぜんぶCDMが。',
-    description:'会いたい相手に、会いに行くだけ。アポ獲得の代行サービス「CDM GATE」。相手探し・声かけ・日程調整までCDMが代行。1アポ1,500円から、最低保証は月5アポ、初期費用0円。'
+    description:'会いたい相手に、会いに行くだけ。アポ獲得の代行サービス「CDM GATE」。相手探し・声かけ・日程調整までCDMが代行。1アポ1,500円から、標準条件の最低保証は月5アポ、初期費用0円。'
   },
   {
     key:'manual', number:'05', label:'OPERATIONS GUIDE', name:'業務マニュアル作成', url:'manual.html',
     summary:'メモや既存資料を、引き継ぎや新人説明に使える手順書へ整理します。',
-    price:'30,000円〜', tax:'分析30,000円＋成果物10,000円〜（税別）', bodyFile:'manual.html',
+    price:'制作まで40,000円〜', tax:'分析30,000円＋成果物10,000円〜（税別）。合計で税込44,000円〜。', bodyFile:'manual.html',
     lead:'業務の再現性を一緒に見つけ、誰にでもできるところまで一緒に落とし込みます。',
     intro:'「説明が担当者任せになっている」「同じ質問が繰り返される」。そんな業務を、目的・準備物・手順・確認事項が分かる形にまとめます。',
     scope:['1業務を対象としたA4換算10ページまでの手順書','元資料は合計5,000字または10ページ程度まで','目次、目的、担当、準備物、手順、確認事項の整理','ご提供画像10点までの配置とチェックリスト1点','合意した内容の修正2回'],
@@ -66,7 +66,7 @@ export const productList = () => `<div class="product-list">${products.map(item 
 
 const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile) :
   section('このサービスで整えること',`<div class="prose">${paras([item.intro])}</div>`)+
-  section('料金と基本範囲',`<div class="product-plan"><div class="product-plan-price"><span class="small-label">基本料金</span><strong>${item.price}</strong><span>${item.tax}</span></div><div><h3>基本プランに含む内容</h3>${list(item.scope)}</div></div><p class="note">作業範囲・素材・公開環境などを購入前に確認し、正式な費用と納期をご案内します。範囲外の作業は着手前に別途お見積もりします。</p>`,{tone:'soft'})+
+  section('料金と基本範囲',`<div class="product-plan"><div class="product-plan-price"><span class="small-label">基本料金</span><strong>${item.price}</strong><span>${item.tax}</span></div><div><h3>基本プランに含む内容</h3>${list(item.scope)}</div></div><p class="note">作業範囲・素材・公開環境などを購入前に確認し、正式な費用と納期をご案内します。範囲外の作業は着手前に別途お見積もりします。</p>`,{id:'scope',tone:'soft'})+
   section('納品物と対象外',`<div class="product-detail-grid"><div><h3>納品物</h3>${list(item.deliverables)}</div><div><h3>基本料金に含まない内容</h3>${list(item.exclusions)}</div></div><p class="note">${item.caution}</p>`)+
   section('ご相談から納品まで',rows([['事前相談',`${item.prep.join('、')}を伺います。`],['範囲と条件の確認','仕様、作業範囲、費用、納期、納品方法をすり合わせます。'],['制作・確認','合意した内容に沿って制作し、表示・動作・記載内容を確認します。'],['修正・納品','合意した範囲内で修正し、最終確認後に納品します。']]),{tone:'soft'})+
   // HP・LPから CDM GATE（アポ獲得代行）へつなぐ欄。2026-12-05 本人「HPとLPの制作にも繋げたいね」

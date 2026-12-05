@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {page,section,paras,list,split,rows,columns,related,link,btn,arrow,serviceCards,services,strengths,values,caseCards,cases,newsRows,news,faq,faqItems,numbers,messageExcerpt,flow,radar} from './ui.mjs';
+import {ownerNote,page,section,paras,list,split,rows,columns,related,link,btn,arrow,serviceCards,services,strengths,values,caseCards,cases,newsRows,news,faq,faqItems,numbers,messageExcerpt,flow,radar} from './ui.mjs';
 import {catalogHero} from './series.mjs';
 import {companyHero, homeNews} from './company-hero.mjs';
 import {fieldPages, fieldEntry, directory} from './fieldwork.mjs';
@@ -29,7 +29,7 @@ const jobs = `<div class="job-grid">
 <article><span class="small-label">FULL-TIME</span><h3>正社員</h3><p>クローザーとして継続的に成果を出し、チームや事業の成長に関わりたい方へ。実務経験と意欲を踏まえて役割を相談します。</p><dl><dt>業務</dt><dd>商談・クロージング・案件管理・チーム運営</dd><dt>給与例</dt><dd>月給28万円〜</dd><dt>稼働例</dt><dd>月20日</dd><dt>キャリア</dt><dd>リーダー・プロジェクト責任者など</dd></dl>${link(consult('採用について'),'正社員について相談')}</article>
 </div><p class="note">掲載条件は募集・案件の例です。実際の業務、報酬、稼働日、勤務場所、契約・雇用条件は、案件・経験・評価によって異なります。募集状況を確認のうえ、面談時に最終条件を提示します。</p>`;
 const careerSteps = [['営業の基礎を身につける','商材理解、ヒアリング、顧客対応、活動記録。まずは現場で必要な基本を習得します。'],['自分で成果を出す','アポイント、商談、クロージングへと担当範囲を広げ、行動と結果を振り返ります。'],['人を育て、チームを動かす','身につけた方法を共有し、後輩の育成や現場・チームの運営に取り組みます。'],['プロジェクト・事業を担う','成果と意欲に応じて、プロジェクトや事業部の立ち上げへ。子会社代表を任せるキャリアも視野に入れています。']];
-const companyData = `<dl class="company-data"><div><dt>会社名</dt><dd>合同会社CDM</dd></div><div><dt>法人番号</dt><dd><a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2021003015576">2021003015576</a></dd></div><div><dt>インボイス登録番号</dt><dd><a href="https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=2021003015576">T2021003015576</a></dd></div><div><dt>代表社員</dt><dd>岩男 大輝</dd></div><div><dt>設立</dt><dd>2025年2月</dd></div><div><dt>所在地</dt><dd>神奈川県平塚市東八幡2-9-29</dd></div><div><dt>事業内容</dt><dd>システム販売／営業代行／販促支援</dd></div><div><dt>電話番号</dt><dd><a href="tel:05055865281">050-5586-5281</a></dd></div><div><dt>メール</dt><dd><a href="mailto:ceo@cdm-lifesupport.com">ceo@cdm-lifesupport.com</a></dd></div><div><dt>公式LINE</dt><dd><a href="https://lin.ee/sDyfTJl" target="_blank" rel="noopener noreferrer">公式LINEからお問い合わせ</a></dd></div></dl>`;
+const companyData = `<dl class="company-data"><div><dt>会社名</dt><dd>合同会社CDM</dd></div><div><dt>法人番号</dt><dd><a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2021003015576">2021003015576</a></dd></div><div><dt>インボイス登録番号</dt><dd><a href="https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=2021003015576">T2021003015576</a></dd></div><div><dt>代表社員</dt><dd>岩男 大輝</dd></div><div><dt>設立</dt><dd>2025年2月</dd></div><div><dt>所在地</dt><dd>神奈川県平塚市東八幡2-9-29</dd></div><div><dt>事業内容</dt><dd>システム開発／営業代行／販促支援</dd></div><div><dt>電話番号</dt><dd><a href="tel:05055865281">050-5586-5281</a></dd></div><div><dt>メール</dt><dd><a href="mailto:ceo@cdm-lifesupport.com">ceo@cdm-lifesupport.com</a></dd></div><div><dt>公式LINE</dt><dd><a href="https://lin.ee/sDyfTJl" target="_blank" rel="noopener noreferrer">公式LINEからお問い合わせ</a></dd></div></dl>`;
 const lineUrl = 'https://lin.ee/u4CAtoE';
 const partnerFaq = [
   ['費用はかかりますか？','登録料・研修費・商材の購入など、パートナーさんにご負担いただく費用はありません。'],
@@ -55,7 +55,7 @@ const serviceDetail = (title, tasks, prep, scenes) => section('売り場でお�
 
 export const pages = {
 ...fieldPages,
-'index.html':page("合同会社CDM","仕組みと現場で営業を支援する、合同会社CDMの公式サイト。システム、営業代行、催事・量販店での販促支援をご紹介します。アポ獲得代行「CDM GATE」とLP制作「CDM FRONT」の支援内容・料金もご覧いただけます。",companyHero()+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)).replace('<!-- お知らせ -->',homeNews()),null,{noCta:true}),
+'index.html':page("合同会社CDM","仕組みと現場で営業を支援する、合同会社CDMの公式サイト。システム、営業代行、催事・量販店での販促支援をご紹介します。アポ獲得代行「CDM GATE」と顧客管理「CDM BASE」の内容もご覧いただけます。",companyHero()+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)).replace('<!-- お知らせ -->',homeNews()),null,{noCta:true}),
 
 'about.html':page('CDMについて','システム・営業代行・販促支援。事業の成果に直結する現場を、実行と改善で支えるパートナーです。',
 section('成果が生まれる「現場」をつくる。',`<div class="prose">${paras(['どれだけ優れた商品やサービスでも、届ける仕組みがなければ顧客には届きません。','CDMは、業務管理・営業活動・販売現場という、事業の成果に直結する領域を支援しています。','情報が整理され、担当者が次の営業活動に移れる。','その一つひとつを改善し、企業が継続的に成果を生み出せる状態をつくることが、私たちの仕事です。'])}</div>`)+
@@ -77,7 +77,7 @@ section('3つの事業を、同じ現場目線で。',split('部分だけでな�
 
 'business.html':page("事業内容","システム、営業代行、催事・量販店での販促支援。新規のお客様に出会うところから、その後の案件管理まで支援します。",fragment("business.html"),"business"),
 
-'business-systems.html':page('システム開発','商談をつくる。商品の魅力を伝える。顧客とのつながりを育てる。営業のどこを整えたいかに合わせて、CDMのサービスを選べます。',fragment('business-systems.html')+fieldEntry('operations'),'business',{serviceHub:true}),
+'business-systems.html':page('システム開発','個人事業主・小規模法人の営業に必要な仕組みを、顧客管理のCDM BASE、アポ獲得代行、ホームページ制作、LP制作の4つでつくります。必要なものだけ選べます。まずは30分のオンライン相談から。',fragment('business-systems.html')+fieldEntry('operations')+ownerNote(),'business',{serviceHub:true, ctaLead:'顧客管理、アポ獲得、ホームページ・LP制作のご相談はこちらから。どれが合うか決まっていなくても大丈夫です。'}),
 'sales.html':page("営業代行","商材を理解し、営業の仕組みをつくり、まずはCDMが運用します。実際の商談で得た知見を整理し、御社のチームに引き継ぎます。",fragment("sales-services.html")+fragment("sales.html")+fieldEntry("sales"),"business",{serviceHub:true}),
 
 'promotion.html':page('催事・量販店での販促支援','量販店・商業施設・催事会場で、商品やサービスの魅力を届ける。接客から商談、現場運営まで支援します。',
@@ -90,17 +90,17 @@ serviceDetail('販促支援',[
 ],['会場の所在地・開催日・稼働時間','商品・サービスと販売条件','必要人数と担当する役割','会場の運営ルール・研修要件','報告方法・日給等の条件'],[['量販店で販売を支えたい','常設・期間限定の店頭業務など、販売場所と必要な役割を確認して支援を検討します。'],['催事を運営したい','会場でのお声がけから商談・運営まで、開催条件と体制に合わせてご相談いただけます。'],['スタッフの対応を揃えたい','説明すべき内容と業務の流れを整理し、スタッフ間の共有・育成につなげます。']])+
 section('現場経験を、商材に合わせて活かす。',`<div class="prose">${paras(['通信関連を含む販売現場での経験を活かし、お客様との会話、条件の説明、商談へのつなぎ方を考えます。','特定の商材だけを前提とするのではなく、商品の内容、会場条件、必要な知識を確認したうえで対応可否をご案内します。'])}${link('case-promotion.html','販促支援の取り組みを見る')}</div>`,{tone:'soft'})+fieldEntry('promotion'),'business',{serviceHub:true}),
 
-'systems.html':page('システム販売','自社開発の「CDM&nbsp;BASE」を提供。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、一件の紹介を次の紹介につなげます。',
+'systems.html':page('CDM&nbsp;BASE（紹介営業の顧客管理）','自社開発の「CDM&nbsp;BASE」を提供。紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぎ、一件の紹介を次の紹介につなげます。',
 section('一件の紹介を、次の紹介につなげる。',split('紹介してくれた人に、「その後」を返す仕組み。',paras(['紹介してくれた人へのお礼や経過の報告が遅れると、その人からの次の紹介は出にくくなります。顧客情報は表計算シート、紹介はLINE、次の連絡は頭の中、と分かれていると、ここが一番漏れます。','CDM&nbsp;BASEは、紹介元・案件・次にやること・紹介者への報告を1つの画面でつなぐ道具と、月1回の相談（希望者）で、紹介が続く仕組みを一緒につくるサービスです。CDM自身が、営業・ライフラインの仕事で2026年9月から使いながら改善しています。']),`<div class="screen-media" data-media-frame><img src="assets/base-dashboard.jpg" width="1600" height="1426" alt="CDM BASEのダッシュボード画面（架空データのデモ）" loading="lazy"></div><button class="text-link" data-open-demo type="button">画面をもっと見る${arrow}</button><p class="note">画面は架空データのデモです。</p>`))+
 section('できること',rows([['紹介のつながりがたどれる','誰が誰を紹介してくれたかをツリーで表示。紹介が多い人もすぐ分かります。'],['紹介者への報告を忘れない','「紹介してくれた人に経過を伝える」を、案件ごとの次の行動として期限つきで残せます。'],['次の連絡を放っておかない','「また連絡します」を期限つきのやることに。期限が近いもの・過ぎたものが上に出ます。'],['入金の遅れを知らせる','案件ごとの入金予定と未入金を管理し、遅れているものを目立たせます。'],['あなたの仕事の言葉で使える','項目・ステータス・報酬の計算方法を、今のやり方に合わせて初期設定します。'] ]),{id:'base-functions',tone:'soft'})+
 section('80秒でわかる、CDM&nbsp;BASE。',`<figure class="base-shot base-movie"><video controls playsinline preload="none" poster="assets/cdm-base-intro-poster.jpg" width="1920" height="1080"><source src="assets/cdm-base-intro.mp4" type="video/mp4"><a href="assets/cdm-base-intro.mp4">紹介動画を開く</a></video><figcaption>音が出ます。画面はデモ環境の架空データです。</figcaption></figure>`)+
 section('紹介者・代理店を抱える会社の方へ',split('紹介者に「その後」が見える。だから、次も紹介してくれる。',paras(['誰の紹介で何件決まったか、紹介料はいくらか。表計算やLINEで追っていると、計算の間違いや「あの件どうなった？」が紹介者の信頼を下げます。','CDM&nbsp;BASEでは、紹介者・代理店ごとの画面で、本人がお客様を登録し、送った紹介の状況・成約日・紹介料を確かめられます（見えるのは自分が送った分だけ）。手数料は1件いくら・売上の何％など、紹介者ごとの決め方で計算します。']),`<p class="note">紹介者・代理店向けの画面は、人数や手数料の決め方を伺ってから、導入の範囲と料金を個別にご提案します。</p>`))+
-section('料金',`<div class="crm-plans"><article><p class="small-label">MONTHLY</p><h3>ライトプラン</h3><p class="crm-price">月額 <strong>10,000円</strong><br>（税別・1名分込み）</p><p>2人目から1名につき月1,000円（税別）。月払いは最低3か月です。1社ずつ専用の環境で、業種に合わせた初期設定は代行します。</p></article><article><p class="small-label">SUPPORT</p><h3>使い方の相談</h3><p class="crm-price"><strong>月1回</strong><br>担当者と定例面談</p><p>担当者と、次に誰に・いつ・何を伝えるかを振り返ります。岩男との面談条件は商品ページでご確認ください。</p></article></div><p class="note">ライト1名・月払いの場合、初期費用55,000円と初月利用料11,000円で、初回のお支払いは66,000円です。最低3か月の合計は88,000円です（いずれも税込）。人数・支払方法ごとの総額は<a href="base/apply/">お申し込み画面</a>で確認できます。</p>${btn('base/','CDM&nbsp;BASEを詳しく見る')}`,{id:'base-price'})+
-section('まずは30分、画面を見てみませんか。',`<div class="product-contact"><div><p>オンラインで実際の画面を触っていただきながら、今の管理のしかたを伺い、抜けている所を一緒に見つけます。面談だけでも大丈夫です。</p><p>日程調整ページから、空いている30分・60分の枠を選んでご予約ください。</p></div><div class="product-contact-actions">${btn('meeting/','30分の画面見学を予約')}${btn(consult('事業のご相談','CDM&nbsp;BASE（紹介営業）'),'フォームで問い合わせる',true)}</div></div>${related([['base/','CDM&nbsp;BASEの詳細'],['case-crm.html','紹介営業の活用イメージ'],['products.html','商品・料金一覧']])}`,{tone:'soft'}),'business',{demo:true}),
+section('プランとサポート',`<div class="crm-plans"><article><p class="small-label">PLAN</p><h3>ライトプラン</h3><p class="crm-price"><strong>全機能</strong><br>1名から利用できます</p><p>1社ずつ専用の環境で、業種に合わせた初期設定は代行します。料金は、人数と使い方を伺ってからご案内します。</p></article><article><p class="small-label">SUPPORT</p><h3>使い方の相談</h3><p class="crm-price"><strong>月1回</strong><br>担当者と定例面談</p><p>担当者と、次に誰に・いつ・何を伝えるかを振り返ります。</p></article></div>${btn('meeting/','30分の画面見学を予約')}`,{id:'base-price'})+
+section('まずは30分、画面を見てみませんか。',`<div class="product-contact"><div><p>オンラインで実際の画面を触っていただきながら、今の管理のしかたを伺い、抜けている所を一緒に見つけます。面談だけでも大丈夫です。</p><p>日程調整ページから、空いている30分・60分の枠を選んでご予約ください。</p></div><div class="product-contact-actions">${btn('meeting/','30分の画面見学を予約')}${btn(consult('事業のご相談','CDM&nbsp;BASE（紹介営業）'),'フォームで問い合わせる',true)}</div></div>${related([['base/','CDM&nbsp;BASEの詳細'],['case-crm.html','紹介営業の活用イメージ'],['products.html','商品一覧']])}`,{tone:'soft'}),'business',{demo:true, share:'base/media/share.jpg'}),
 
-'products.html':page('商品・料金','個人事業主・小規模法人向け。CRM、ホームページ、LP、アポ獲得代行、業務マニュアルの内容と料金をご案内します。',
-catalogHero()+section('5商品の内容と料金',productList()+`<p class="note">CDM BASEの初期費用・支払総額は<a href="base/apply/">お申し込み画面</a>で確認できます。制作の追加作業は、着手前にお見積もりします。</p>`,{id:'series-guide',intro:'まず必要なものを一緒に整理します。掲載の基本範囲を超える場合は、内容を伺ってからお見積もりします。'})+
-section('ご相談から納品まで',rows([['商品・課題を選ぶ','現在の管理方法や、作りたいものを大まかにお知らせください。どの商品が合うか分からない段階でもご相談いただけます。'],['仕様と条件を確認','対象業務、納品範囲、素材、利用環境、費用、納期を確認します。CDM BASEのミニ・ライトは、<a href="base/">製品の実画面と料金</a>を確認し、そのままお申し込みいただけます。紹介営業フルサポートは個別にご相談ください。'],['お見積もり・お申込み','制作・業務支援はお問い合わせフォームからご連絡ください。ご相談内容に合わせて、お見積もりをご案内します。'],['制作・受入確認','表示・動作・記載内容を確認し、合意した範囲内の修正を経て納品します。']])+btn(consult('事業のご相談'),'商品について相談する'),{tone:'soft'}),'products'),
+'products.html':page('商品一覧','個人事業主・小規模法人向け。CRM、ホームページ、LP、アポ獲得代行、業務マニュアルの内容と、依頼できる範囲をご案内します。',
+catalogHero()+section('5つの商品',productList()+`<p class="note">料金は、内容を伺ってからご案内します。まずは30分のオンライン相談で、いまの状況をお聞かせください。</p>`,{id:'series-guide',intro:'まず必要なものを一緒に整理します。掲載の基本範囲を超える場合は、内容を伺ってからお見積もりします。'})+
+section('ご相談から納品まで',rows([['商品・課題を選ぶ','現在の管理方法や、作りたいものを大まかにお知らせください。どの商品が合うか分からない段階でもご相談いただけます。'],['仕様と条件を確認','対象業務、納品範囲、素材、利用環境、費用、納期を確認します。CDM BASEは、<a href="base/">製品の実画面</a>を試してからご相談いただけます。'],['お見積もり・お申込み','制作・業務支援はお問い合わせフォームからご連絡ください。ご相談内容に合わせて、お見積もりをご案内します。'],['制作・受入確認','表示・動作・記載内容を確認し、合意した範囲内の修正を経て納品します。']])+btn(consult('事業のご相談'),'商品について相談する'),{tone:'soft'}),'products'),
 ...productPages,
 
 'cases.html':page("支援事例","システム・営業代行・販促支援で、どのような業務を支えるか。取り組みの内容と活用イメージをご紹介します。",fragment("cases.html")+caseConsultation,"cases"),
@@ -118,10 +118,6 @@ section('ご相談時に伺いたいこと',list(['会場の所在地と開催�
   demo:true, caseCover:{label:'システム ／ CDM BASE導入事例', headline:'案件と紹介を、<wbr>CDM&nbsp;BASEで管理。', photo:'case-gym', alt:'ラックに並ぶパーソナルジムのダンベル', caption:'パーソナルジムのイメージ写真', links:[['#company-story','企業の案件管理'],['#gym-story','ジムの紹介営業']]}
 }),
 
-'numbers.html':page('数字で見るCDM','2025年2月設立。システム販売・営業代行・販促支援の3領域から、現場と事業を支援します。',
-section('CDMの現在',numbers(),{tone:'accent-band'})+
-section('数字の先にある、仕事。',columns([['2025年2月に設立','営業の現場経験をもとにスタートした若い会社です。'],['3つの事業領域','システム、営業代行、販促支援を通じて、現場の課題に向き合います。'],['積み重ねを大切に','会社の規模ではなく、一つひとつの仕事と信頼を積み重ねる姿勢を大切にしています。']])+related([['company.html','会社概要'],['history.html','沿革'],['business.html','事業内容']])),'company'),
-
 'quality.html':page('品質管理・コンプライアンス','条件を明確にし、ルールを守り、状況を共有する。安心して継続できる現場づくりのために大切にしていること。',
 section('実行の前に、認識を揃える。',rows([['業務・契約条件の明確化','業務範囲、役割、報酬発生条件、契約期間、報告方法を事前に確認します。曖昧な条件のまま実行を始めないことを大切にします。'],['商材・運営ルールの確認','商品・サービスの説明内容、会場ルール、顧客対応上の注意点を確認し、担当者に共有します。'],['状況の報告・課題の共有','実施した活動と現場の課題を共有し、気づきや懸念があれば確認と改善につなげます。'],['情報の取り扱い','個人情報や業務情報は、必要な目的・範囲に限定して取り扱う方針です。取り扱い条件は案件ごとに確認します。'],['誠実な顧客対応','お客様の意向と理解を尊重し、誤解を招く説明や、実態と異なる成果の提示を避けます。']]))+
 section('事業ごとに確認すること',columns([['システム','機能範囲、利用権限、データの管理、保守・サポート、契約終了時の取り扱いを確認します。'],['営業代行','顧客情報の扱い、連絡方法、営業権限、商談・契約の確認手順、報告方法を揃えます。'],['販促支援','販売条件、会場ルール、担当業務、研修、当日の連絡・判断の体制を揃えます。']]),{tone:'soft'})+
@@ -129,12 +125,12 @@ section('方針・ご相談',related([['privacy.html','プライバシーポリ�
 
 'flow.html':page('支援の流れ','お問い合わせから、ヒアリング・ご提案・支援開始・改善まで。合意した条件と役割に沿って進めます。',
 section('6つのステップ',rows(flow))+
-section('ご相談時にあると、話が進みやすい情報。',columns([['営業代行','商材、対象顧客、現在の営業方法、依頼したい工程、希望する開始時期。'],['販促支援','会場、日程、商材、必要人数、担当してほしい業務、現在の運営体制。'],['システム販売','現在の管理方法、困っていること、必要な管理項目、利用人数、希望する導入時期。']]),{tone:'soft'})+
+section('ご相談時にあると、話が進みやすい情報。',columns([['営業代行','商材、対象顧客、現在の営業方法、依頼したい工程、希望する開始時期。'],['販促支援','会場、日程、商材、必要人数、担当してほしい業務、現在の運営体制。'],['システム開発','現在の管理方法、困っていること、必要な管理項目、利用人数、希望する導入時期。']]),{tone:'soft'})+
 section('まだ整理できていなくても、ご相談ください。',paras(['すべての情報が揃っている必要はありません。現在困っていることや、実現したい状態から一緒に整理します。契約前に費用と支援範囲を確認し、合意した内容で進めます。'])+related([['faq.html','よくあるご質問'],[consult('事業のご相談'),'事業について相談']])), 'business'),
 
 'faq.html':page('よくあるご質問','事業のご依頼、CRM、採用、働き方、パートナー連携について、よくいただくご質問にお答えします。',section('ご相談の前に',faqItems())+section('個別の条件は、お気軽にご相談ください。',paras(['商材や地域、希望時期、稼働条件、システム要件に応じて、ご案内する内容は異なります。現在の課題や希望をお知らせください。'])+btn('contact.html','お問い合わせ'),{tone:'soft'}),'business',{schema:[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}),
 
-'company.html':page('会社概要','合同会社CDMの会社情報。オンラインで全国に対応し、システム販売・営業代行・販促支援を展開しています。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['numbers.html','数字で見るCDM'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
+'company.html':page('会社概要','合同会社CDMの会社情報。オンラインで全国に対応し、システム開発・営業代行・販促支援を展開しています。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
 'history.html':page('沿革','営業の現場経験をもとにスタートしたCDM。営業・販売支援から業務システムへ、支援する領域を広げています。',section('CDMの歩み',history)+section('これからも、現場から。',paras(['一つひとつの仕事に真剣に向き合い、実行と改善を積み重ねる。会社の若さをスピードに変え、長くお付き合いいただける会社を目指します。'])+related([['philosophy.html','理念・行動指針'],['business.html','事業内容']]),{tone:'soft'}),'company'),
 
 'news.html':page('お知らせ','CDMの会社情報、サービス、採用に関するお知らせを掲載しています。',section('最新のお知らせ',`<div class="filter-bar" role="group" aria-label="お知らせのカテゴリ">${['ALL','CORPORATE','SERVICE','RECRUIT','PRESS RELEASE'].map((c,i)=>`<button type="button" data-news-filter="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>${newsRows()}<p id="news-empty" class="empty-state" hidden>このカテゴリのお知らせは、現在ありません。</p><p id="news-status" class="note" role="status">3件のお知らせを表示しています。</p>`),'news'),

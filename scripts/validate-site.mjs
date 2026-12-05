@@ -9,11 +9,11 @@ const stylesheet=await readFile(resolve(root,'assets/site.css'),'utf8');
 const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
 assert(!/#07573c|#1766da|#0b4fab/i.test(stylesheet),'legacy green and vivid blue are not mixed into the new palette');
 // 旧URLの転送用ページ（中身は持たない）。2026-12-05 アポまかせ→CDM GATE の改名で追加
-const redirects={'apomakase.html':'gate'};
+const redirects={'apomakase.html':'gate','numbers.html':'company.html'};
 const files=(await readdir(root)).filter(f=>f.endsWith('.html') && !(f in redirects));
 for(const [from,to] of Object.entries(redirects)){const r=await readFile(resolve(root,from),'utf8');assert(r.includes(`url=${to}`)&&r.includes('noindex'),`${from}: redirects to ${to}`);}
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
-assert.equal(files.length,37 + 2 + guides.length,'従来のページ、仕事一覧、各ガイドを収録');
+assert.equal(files.length,36 + 2 + guides.length,'従来のページ、仕事一覧、各ガイドを収録');
 const ids=new Map();
 const titles=new Set();
 const destinations=new Map();
@@ -86,15 +86,14 @@ for(const product of products){
   assert(detail?.includes(product.name),`${product.key}: detail page`);
   assert(documents.get('products.html').includes(`href="${product.url.replace(/^gate\.html$/,'gate')}"`),`${product.key}: catalog detail link`);
   assert(detail.includes(`service=${encodeURIComponent(product.name.replace(/&nbsp;/g,' '))}`),`${product.key}: preselected on-site consultation`);
-  if(product.key!=='crm'){
-    // 本文を部品で持つ商品（業務マニュアル）は詳細ページの料金を「3万円＋1万円〜」の形で見せるので、一覧の表記で確かめる
-    const where=product.bodyFile?documents.get('products.html'):detail;
-    assert(where.includes(product.price) && where.includes(product.tax),`${product.key}: official ex-tax and tax-inclusive prices`);
-  }
 }
+// 2026-12-06 本人指示：サイトには金額を出さない（料金は商談で伝える）。採用の報酬例（recruit・jobs）だけは対象外。
+const priceText=/[0-9０-９,，]+\s*万?円|万円/;
+for(const [file,html] of documents) if(!['recruit.html','jobs.html'].includes(file)) assert(!priceText.test(html.replace(/<script[\s\S]*?<\/script>/g,'')),`${file}: 金額を載せない`);
+const baseLp=await readFile(resolve(root,'base/index.html'),'utf8');
+assert(!baseLp.includes('href="./apply/') && !/月<strong>1<\/strong>万円|11,000円/.test(baseLp),'CDM BASEのLPは金額と申込み画面への直リンクを出さず、相談予約へ進める');
 for(const [file,html] of documents) assert(!/coconala\.com|lancers\.jp|ココナラ|ランサーズ/.test(html),`${file}: no marketplace referral`);
 const crm=documents.get('systems.html');
-for(const amount of ['10,000円','1,000円']) assert(crm.includes(amount),`CDM BASE pricing: ${amount}`);
 assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
 assert(home.includes('id="cdm-base"') && home.includes('class="series-hero corporate-hero"'),'corporate home links to the product catalog');
@@ -129,7 +128,7 @@ for(const [key,href] of cycleStages){
 assert(systemHub.includes('次のアポ獲得へ'),'顧客管理から次の開拓につながる');
 const before = (html,first,second) => html.indexOf(first) >= 0 && html.indexOf(first) < html.indexOf(second);
 assert(before(home,'id="work-heading"','id="field-cases"'),'トップで3事業の仕事内容が実例より先に出る');
-assert(before(documents.get('lp.html'),'id="scope"','id="lp-example"'),'LP制作は範囲と料金の後に制作例を掲載');
+assert(before(documents.get('lp.html'),'id="scope"','id="lp-example"'),'LP制作は範囲の後に制作例を掲載');
 const directory = documents.get('fieldwork.html');
 for (const guide of guides) {
   const file = 'work-' + guide.key + '.html';

@@ -132,3 +132,10 @@ html:not(.js-ready) {scroll-behavior:auto}
   .cycle-index {font-size:13px;margin-top:2px}
 }
 @media (prefers-reduced-motion:reduce){.cycle-point{transition:none}}
+
+/* 冒頭の相談ボタン（2026-12-05 レビュー反映） */
+.cycle-actions {display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:10px}
+.cycle-book {display:inline-flex;align-items:center;gap:.7em;min-height:42px;padding:0 18px;border-radius:4px;background:#fff;color:#0b2740;font-size:14px;font-weight:700;text-decoration:none}
+.cycle-book svg {width:16px;height:16px}
+.cycle-book:hover {background:#d9efff}
+.cycle-actions .cycle-index {margin-top:0}

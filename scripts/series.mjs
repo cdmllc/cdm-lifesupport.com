@@ -8,9 +8,9 @@ const products = [
 
 export function catalogHero() {
   const items = products;
-  const heading = '<span>商品・料金</span>';
-  const lead = 'アポ獲得、Web制作、紹介営業の顧客管理、業務マニュアル。目的に合う商品と、料金・依頼できる範囲をご確認いただけます。';
-  const actions = btn('#series-guide','5商品の料金を比較') + link('meeting/','相談を予約する');
+  const heading = '<span>商品一覧</span>';
+  const lead = 'アポ獲得、Web制作、紹介営業の顧客管理、業務マニュアル。目的に合う商品と、依頼できる範囲をご確認いただけます。';
+  const actions = btn('#series-guide','5商品を比べる') + link('meeting/','相談を予約する');
   const panels = items.map((item, i) => `
     <div class="series-panel" id="stage-${item.key}" data-series-panel${i ? ' hidden' : ''}>
       <div class="series-crop" data-media-frame data-motion-src="assets/series/${item.key}.mp4">

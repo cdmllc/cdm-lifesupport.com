@@ -46,7 +46,7 @@ export function companyHero() {
         <button type="button" class="series-play" data-series-play hidden aria-label="動きと自動切り替えを停止"><span aria-hidden="true">Ⅱ</span></button>
       </div>
     </div>
-    <div class="home-entrances"><div class="wrap"><a href="business.html">事業一覧<span aria-hidden="true">↗</span></a><a href="fieldwork.html">現場の仕事ガイド<span aria-hidden="true">↗</span></a><a href="products.html">商品・料金<span aria-hidden="true">↗</span></a></div></div>
+    <div class="home-entrances"><div class="wrap"><a href="business.html">事業一覧<span aria-hidden="true">↗</span></a><a href="fieldwork.html">現場の仕事ガイド<span aria-hidden="true">↗</span></a><a href="products.html">商品一覧<span aria-hidden="true">↗</span></a></div></div>
   </section>`;
 }
 export function homeNews(){

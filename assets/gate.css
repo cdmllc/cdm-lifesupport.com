@@ -108,3 +108,14 @@
 .apo-value .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media(max-width:1000px){.apo-value{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.apo-for{grid-template-columns:minmax(0,1fr)}.apo-value .actions .btn{width:100%}}
+
+/* 単体のLPとして使うための追加：公式LINEとスマホの固定ボタン（2026-12-05 レビュー反映） */
+.apo-line{justify-content:center}
+.apo-sticky{display:none}
+@media(max-width:640px){
+.apo-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #d5dee8;backdrop-filter:blur(8px)}
+.apo-sticky span{color:#142438;font-size:12px;font-weight:700;line-height:1.4}
+.apo-sticky .btn{flex:none;min-height:44px;padding:0 16px;white-space:nowrap}
+body:has(.apo-sticky) .back-top{bottom:84px}
+body:has(.apo-sticky) .site-footer{padding-bottom:76px}
+}

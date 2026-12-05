@@ -37,7 +37,7 @@ function article(guide, field) {
 
 export function fieldEntry(fieldKey) {
   const field = fields.find(f=>f.key===fieldKey);
-  return `<section class="section"><div class="wrap"><h2>${field.name}の仕事を詳しく見る</h2><nav class="related" aria-label="${field.name}の仕事ガイド">${fieldGuides(field).map(g=>`<a class="text-link" href="${guideUrl(g)}">${g.name} ${arrow}</a>`).join('')}</nav></div></section>`;
+  return `<section class="section"><div class="wrap"><h2>${field.name}の仕事を詳しく見る</h2><p class="section-intro">実際に起きる場面を例に、進め方と、相談前に用意できる情報をまとめています。</p><nav class="related" aria-label="${field.name}の仕事ガイド">${fieldGuides(field).map(g=>`<a class="text-link" href="${guideUrl(g)}">${g.name} ${arrow}</a>`).join('')}</nav></div></section>`;
 }
 
 export const fieldPages = {

@@ -30,9 +30,9 @@ export function salesCycle() {
   const routes = stages.map((s,i)=>`<span class="cycle-route" data-cycle="${s.key}"><span>${s.name}</span><span class="sr-only">から</span><i class="cycle-route-arrow" aria-hidden="true"></i><strong>${stages[(i+1)%stages.length].name}へ</strong></span>`).join('');
   const panels = stages.map((s,i)=>`<article id="cycle-detail-${s.key}" data-cycle="${s.key}" class="cycle-detail"><div class="cycle-detail-name"><span>0${i+1} / 04</span><h2>${s.name}</h2><small>${s.product}</small></div><p id="cycle-summary-${s.key}">${s.work}</p><p class="cycle-handoff"><strong><span aria-hidden="true">↳</span> ${s.next}</strong>${s.handoff}</p>${link(s.url,s.detail,'cycle-link')}</article>`).join('');
   return `<header class="service-opening opening-systems cycle-opening"><fieldset class="cycle-control"><legend class="sr-only">営業の循環図でサービスを選ぶ</legend>${controls}
-    <div class="opening-text"><p class="opening-label">システム開発</p><h1><span>商談をつくる。</span><span>次の提案を磨く。</span></h1>
-    <p class="opening-lead">会いたい企業に声をかけ、ホームページで会社を、LPで商品を伝える。商談で聞いた声はCDM BASEに残し、次に会う相手や提案を考えます。</p>
-    ${link('#capabilities','4サービスの一覧へ','opening-primary cycle-index')}</div>
+    <div class="opening-text"><p class="opening-label">システム開発</p><h1><span>営業の仕組みを、</span><span>4つのサービスで。</span></h1>
+    <p class="opening-lead">個人事業主・小規模法人の方へ。アポ獲得で商談をつくり、ホームページとLPで会社と商品を伝え、商談で聞いた声はCDM BASEに残して次の提案に活かします。必要なものだけ選べます。</p>
+    <div class="cycle-actions">${link('meeting/','30分の相談を予約','cycle-book')}${link('#capabilities','サービスの一覧へ','opening-primary cycle-index')}</div></div>
     <figure class="opening-figure cycle-figure"><div class="opening-stage cycle-map">
       <div class="cycle-wheel"><div class="cycle-material" data-media-frame><div class="cycle-ribbon"><img src="assets/editorial/cycle-1200.webp" srcset="assets/editorial/cycle-600.webp 600w, assets/editorial/cycle-1200.webp 1200w" sizes="(max-width:720px) 100vw, 580px" width="1200" height="800" alt="" decoding="async" fetchpriority="high"></div></div>
       <div class="cycle-orbit" aria-hidden="true"></div><div class="cycle-current" aria-hidden="true"></div><div class="cycle-beacon" aria-hidden="true"></div>

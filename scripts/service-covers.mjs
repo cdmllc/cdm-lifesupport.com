@@ -15,27 +15,27 @@ const covers = {
   'systems.html': {
     mood:'base', label:'CDM BASE ／ 紹介営業の顧客管理', lines:['誰の紹介か。','次に誰が動くか。'],
     lead:'紹介元、案件の進捗、次に連絡する日を一つに。商談が終わった後も、紹介してくれた方へ経過を返せるようにする顧客管理システムです。',
-    action:['#base-functions','機能を確認する'], more:['#base-price','料金を見る']
+    action:['#base-functions','機能を確認する'], more:['base/','登録なしで試す']
   },
   'gate.html': {
     mood:'gate', label:'CDM GATE ／ アポ獲得代行', lines:['会いたい相手と、','商談の約束を。'],
-    lead:'会いたい相手と空いている日時を伺い、候補探し、声かけ、日程調整までを代行します。決まった商談はご自身で担当できます。',
-    action:['#roles','任せられる範囲を見る'], more:['#value','料金を見る']
+    lead:'会いたい相手と空いている日時を伺い、候補探し、声かけ、日程調整までを代行します。標準条件で月5アポを保証。届かない月は、届くまで続けます。',
+    action:['#apply','無料で相談する'], more:['#roles','任せられる範囲を見る']
   },
   'website.html': {
     mood:'website', label:'CDM FRONT ／ ホームページ制作', lines:['会社の仕事が','伝わるサイトを。'],
     lead:'初めて訪れた人が、どんな会社で、何を相談できるか分かるように。会社紹介・事業内容・問い合わせ先を整理し、スマホでも使いやすいサイトを制作します。',
-    action:['#scope','制作範囲と料金を見る'], more:['lp.html','LP制作と比較']
+    action:['#scope','制作範囲を見る'], more:['lp.html','LP制作と比較']
   },
   'lp.html': {
     mood:'lp', label:'CDM FRONT ／ LP制作', lines:['一つの商品の魅力を、','一枚のページに。'],
     lead:'商品の特長、料金、申し込み方法を、読み手が知りたい順番に並べます。広告のリンク先や、商談の後に送れる商品紹介ページを制作します。',
-    action:['#scope','制作範囲と料金を見る'], more:['#lp-example','制作例を見る']
+    action:['#scope','制作範囲を見る'], more:['#lp-example','制作例を見る']
   },
   'manual.html': {
     mood:'manual', label:'業務マニュアル作成', lines:['現場の手順を、','次の担当者へ。'],
     lead:'担当者への聞き取りと既存資料から、仕事の流れを整理。初めて担当する人が見ながら動ける手順書やチェックリストにまとめます。',
-    action:['#manual-delivery','納品物を確認する'], more:['#manual-price','料金を見る']
+    action:['#manual-delivery','納品物を確認する'], more:['#manual-price','進め方と範囲を見る']
   }
 };
 
@@ -52,7 +52,7 @@ const coverArt = {
   base: () => `<div class="base-sheet" data-media-frame>${browserBar}${image('assets/base-tree.jpg','紹介した方と紹介された方のつながりを示すCDM BASEのデモ画面。',1600,1222)}</div>`,
   gate: () => `<div class="gate-clock" aria-hidden="true"></div><div class="device-art" data-media-frame>${device('appointment','日程を調整する仕事を表すヘッドセットと卓上カレンダー。')}</div>`,
   website: () => `<div class="site-map" aria-label="サイトの構成例"><div class="site-map-main">${browserBar}<div class="mini-mast"><strong>会社案内</strong><span aria-hidden="true"></span></div></div><div class="map-branches"><b>会社概要</b><b>事業内容</b><b>お問い合わせ</b></div></div>`,
-  lp: () => `<div class="landing-stack" aria-label="商品紹介ページの構成例"><div class="landing-leaf leaf-offer"><span>商品を知る</span><div class="leaf-object" aria-hidden="true"></div></div><div class="landing-leaf leaf-price"><span>料金を確かめる</span><i aria-hidden="true"></i></div><div class="landing-leaf leaf-act"><span>問い合わせる</span><b aria-hidden="true">↗</b></div></div>`,
+  lp: () => `<div class="landing-stack" aria-label="商品紹介ページの構成例"><div class="landing-leaf leaf-offer"><span>商品を知る</span><div class="leaf-object" aria-hidden="true"></div></div><div class="landing-leaf leaf-price"><span>内容を確かめる</span><i aria-hidden="true"></i></div><div class="landing-leaf leaf-act"><span>問い合わせる</span><b aria-hidden="true">↗</b></div></div>`,
   manual: () => `<div class="manual-sheets"><div class="manual-page"><div class="manual-binding" aria-hidden="true"></div><strong>業務手順書</strong><ul><li>準備するもの</li><li>作業の進め方</li><li>完了の確認</li></ul></div></div>`
 };
 const captions = {

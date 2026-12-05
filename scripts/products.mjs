@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 // bodyFile がある商品は、本番で手直しした本文を scripts/body/ の部品から読む（下の scope などは使わない）
 const fragment = file => readFileSync(new URL(`./body/${file}`, import.meta.url), 'utf8');
 
-const consult = service => `contact.html?type=${encodeURIComponent('事業のご相談')}&service=${encodeURIComponent(service)}`;
+const consult = service => `contact.html?type=${encodeURIComponent('事業のご相談')}&service=${encodeURIComponent(service.replace(/&nbsp;/g,' '))}`;
 
 // Official-site prices are before tax. All product leads stay on this site.
 export const products = [
@@ -13,27 +13,27 @@ export const products = [
     price:'月10,000円（1名分込み）', tax:'税別。2人目から1名につき月1,000円。月払いは最低3か月。'
   },
   {
-    key:'website', number:'02', label:'WEBSITE', name:'ホームページ制作', url:'website.html',
+    key:'website', number:'02', label:'WEBSITE', name:'CDM&nbsp;FRONT（ホームページ制作）', url:'website.html',
     summary:'会社紹介とサービス案内を、スマートフォンでも読みやすい3ページまでのサイトに。',
     price:'50,000円', tax:'税別／税込55,000円',
-    lead:'個人事業主・小規模法人向け。会社紹介とサービス案内を、スマートフォンでも見やすいホームページに整理します。',
+    lead:'会う前に調べられても、信頼される会社の正面を。「CDM&nbsp;FRONT」のホームページ制作。個人事業主・小規模法人向けに、会社紹介とサービス案内を、スマートフォンでも見やすいホームページに整理します。',
     intro:'「事業を説明できるサイトがほしい」「名刺に載せるページがほしい」という方へ。いただいた原稿と素材をもとに、訪問した人が内容と問い合わせ先を理解しやすい構成にします。',
     scope:['トップ・サービス紹介・会社概要など、日本語で合計3ページまで','1デザイン案、パソコン・スマートフォン対応','ご提供原稿の見出し整理と簡単な文章調整','ページタイトル・説明文・見出し・画像代替文の基本設定','メールや既存の予約・問い合わせ先への導線','合意した構成内の修正2回'],
     deliverables:['HTML/CSS/JavaScriptによる静的サイト一式と使用素材','簡易更新手順書','事前に合意した、対応可能な公開先1か所への設置支援'],
     exclusions:['追加ページ、全面的な構成変更、長文原稿の新規作成','独自フォーム、会員登録、決済・予約機能、CMS・WordPress、翻訳','ドメイン・サーバー・有料素材の実費、納品後の継続保守'],
     prep:['業種・屋号とサイトの目的','希望するページと掲載内容、参考イメージ','使用権のある原稿・ロゴ・写真の有無','公開先の有無と希望時期'],
     caution:'掲載する会社情報・料金などの事実は、お客様に最終確認をお願いします。検索順位や問い合わせ件数を保証するものではありません。',
-    cross:{title:'サイトの次は、<br class="mobile-break">見てほしい相手に会う。',text:'ホームページは、見てもらえて初めて働きます。会いたい相手を探してアポを組むところは、アポ獲得代行の「CDM&nbsp;GATE」に任せられます。会う前に調べられても伝わるサイトと組み合わせると、商談がスムーズになります。'}
+    cross:{title:'GATEで出会う。<br>FRONTで選ばれる。<br>BASEで育てる。',text:'一度の出会いを、次の紹介へ。ホームページは、見てもらえて初めて働きます。会いたい相手を探してアポを組むところは、アポ獲得代行の「CDM&nbsp;GATE」に任せられます。会う前に調べられても伝わるサイトと組み合わせると、商談がスムーズになります。'}
   },
   {
-    key:'lp', number:'03', label:'LANDING PAGE', name:'LP制作', url:'lp.html',
+    key:'lp', number:'03', label:'LANDING PAGE', name:'CDM&nbsp;FRONT（LP制作）', url:'lp.html',
     summary:'商品・サービスの説明から問い合わせ先まで、1ページにまとめたLPを制作します。',
     price:'30,000円', tax:'税別／税込33,000円',
-    lead:'商品やサービスの魅力と、問い合わせ・申込みまでの流れを、スマートフォン対応の1ページにまとめます。',
+    lead:'「CDM&nbsp;FRONT」のLP制作。商品やサービスの魅力と、問い合わせ・申込みまでの流れを、スマートフォン対応の1ページにまとめます。',
     intro:'新サービスの紹介、資料請求、イベント案内などに。誰に何を伝え、次に何をしてほしいかを整理してから制作します。',
     scope:['日本語のLP1ページ・8セクションまで','1デザイン案、パソコン・スマートフォン対応','ご提供情報をもとにした見出し・短い説明文の調整','既存の申込み先・問い合わせ先へのボタン設置','ページタイトル・説明文・見出しの基本設定','合意した構成内の修正2回'],
     deliverables:['HTML/CSS/JavaScriptによる静的LP一式と使用素材','簡単な編集手順','事前に合意した、対応可能な公開先1か所への設置支援'],
-    cross:{title:'LPを、会った相手に<br class="mobile-break">渡す1枚に。',text:'LPは、商談のあとに送る資料としても使えます。その商談の相手探しとアポ取りは、アポ獲得代行の「CDM&nbsp;GATE」に任せられます。'},
+    cross:{title:'GATEで出会う。<br>FRONTで選ばれる。<br>BASEで育てる。',text:'一度の出会いを、次の紹介へ。LPは、商談のあとに送る資料としても使えます。その商談の相手探しとアポ取りは、アポ獲得代行の「CDM&nbsp;GATE」に任せられます。'},
     exclusions:['9セクション目以降、追加ページ、長文セールスコピーの新規作成','撮影・取材、広告運用、アクセス解析運用、A/Bテスト','独自フォーム、決済・予約機能、CMS、サーバー・ドメイン等の実費'],
     prep:['商品・サービスと想定するお客様','LPの目的、掲載したい情報と申込み先','参考イメージ、原稿・画像の有無','公開先の有無と希望時期'],
     caution:'効果・実績・比較表現は確認できる資料に基づいて掲載します。売上・成約率などの成果を保証するものではありません。'

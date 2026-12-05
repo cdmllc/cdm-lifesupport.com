@@ -310,7 +310,10 @@ if (form) {
   const category = query.get('type');
   const service = query.get('service');
   if (types.includes(category)) form.elements.category.value = category;
-  if ([...form.elements.service.options].some(option => option.value === service)) form.elements.service.value = service;
+  // 商品名の「CDM&nbsp;BASE」などは選択肢では改行しない空白になるので、普通の空白とそろえて比べる
+  const sameName = (a, b) => (a || '').replace(/ /g, ' ') === (b || '').replace(/ /g, ' ');
+  const matched = [...form.elements.service.options].find(option => sameName(option.value, service));
+  if (matched) form.elements.service.value = matched.value;
   const preset = query.get('message');
   if (preset && !form.elements.message.value) form.elements.message.value = preset.slice(0, 200);
   document.querySelectorAll('[data-contact-type]').forEach(a => a.addEventListener('click', () => {

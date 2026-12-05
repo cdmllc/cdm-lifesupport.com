@@ -7,6 +7,7 @@ CDM公式サイト
 共通パーツ: scripts/ui.mjs / scripts/build-site.mjs
 スタイル: assets/site.css
 操作: assets/site.js
+計測: assets/track.js（相談・問い合わせ・LINE・デモのボタンが押された回数をGA4へ送る。入力内容や連絡先は送らない。base/ gate/ front/ meeting/ は各HTMLのheadで直接読み込む）
 
 Node.js（追加パッケージ不要）で実行:
 node scripts/build-site.mjs

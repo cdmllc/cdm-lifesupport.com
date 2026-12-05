@@ -76,8 +76,8 @@ section('VALUES｜5つの行動指針',rows(values)+related([['strength.html','�
 section('小さな積み重ねが、大きな成果をつくる。',`<div class="prose">${paras(['営業という仕事に携わる中で、私は何度も「成果は突然生まれるものではない」と感じてきました。','一件電話すること。<br>一人のお客様と向き合うこと。<br>昨日より一つ改善すること。','そうした小さな行動の積み重ねによって、結果は変わっていきます。合同会社CDMも同じです。','私たちはまだ若い会社です。だからこそ、会社の規模や歴史だけで評価していただこうとは考えていません。','一つひとつの仕事に真剣に向き合い、結果と信頼を積み重ねることで、「CDMに任せてよかった」と思っていただける会社をつくっていきます。','若い会社だからこそ、速く動く。<br>小さな組織だからこそ、一つひとつの仕事に責任を持つ。','いただいた仕事に、誠実に結果で応える会社であり続けます。'])}<p class="signature">合同会社CDM<br>代表社員　岩男 大輝</p></div>`)+
 section('営業を楽しみ、信頼を積み重ねる。',`<div class="prose">${paras(['私は個人事業主として5年間、営業に携わり、その経験をもとに合同会社CDMを立ち上げました。株式会社Talent Pathの役員として、人材領域にも取り組みを広げています。','CDMでは、営業を単に厳しい仕事として捉えるのではなく、工夫し、成長し、楽しむ姿勢を大切にしています。','取引先・お客様・スタッフが互いに向き合い、目先の数字だけにとらわれず、誰もが続けやすく、成果に向かって走り続けられる環境を整えていきます。','営業の基礎を学びたい方、実践経験を積みたい方、将来自分で事業を立ち上げたい方へ。成果と意欲に応じて、事業部の立ち上げや子会社代表など、事業を任せるキャリアも視野に入れています。','向上心のある仲間と、一緒に成長していきましょう。'])}${link('recruit.html','採用情報を見る')}</div>`,{tone:'soft'})),
 
-'strength.html':page('私たちの強み','現場経験を行動へ。人の力を仕組みへ。実行と改善を積み重ねる5つの強み。',
-section('現場を動かす、5つの力。',rows(strengths),{tone:'dark'})+
+'strength.html':page('私たちの強み','自社で使い、代表が伺い、件数を約束する。ご依頼の前に確かめられる、CDMの5つの事実。',
+section('任せる前に、確かめられる5つのこと。',rows(strengths),{tone:'dark'})+
 section('二つの事業を、同じ現場目線で。',split('部分だけでなく、つながりを見る。',paras(['営業の成果は、アプローチだけで決まりません。提案の進め方、販売現場の体制、対応状況を把握する情報にも左右されます。','CDMは営業・販促・業務管理を、実際の担当者が動きやすいかという視点で考えます。']),list(['営業活動と、商談後の進捗共有をつなぐ','販売スタッフの動きと、現場の振り返りをつなぐ','案件・タスクと、次に取るべき行動をつなぐ']))+related([['business.html','事業内容'],['quality.html','品質管理'],['flow.html','支援の流れ']]))),
 
 'business.html':page("事業内容","システム開発と営業代行（アポ獲得・催事・量販店での販促支援）。新規のお客様に出会うところから、その後の案件管理まで支援します。",fragment("business.html").replace("<!-- 営業の流れ -->",salesCycle()),"business"),
@@ -138,7 +138,7 @@ faqGroups.map(group=>section(group.title,faqItems(group.items)+related({
   'faq-people':[['jobs.html','募集要項'],['partner.html','パートナー募集'],['contact.html','お問い合わせ窓口']]
 }[group.id]),{id:group.id})).join(''),'business',{schema:[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}),
 
-'company.html':page('会社概要','神奈川県平塚市の合同会社CDMは、システム開発と営業代行を手がけています。法人番号・所在地・代表者・連絡先をご確認いただけます。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
+'company.html':page('会社概要','合同会社CDMは、システム開発と営業代行を手がけています。法人番号・所在地・代表者・連絡先をご確認いただけます。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
 'history.html':page('沿革','営業の現場経験をもとにスタートしたCDM。営業・販売支援から業務システムへ、支援する領域を広げています。',section('CDMの歩み',history)+section('これからも、現場から。',paras(['一つひとつの仕事に真剣に向き合い、実行と改善を積み重ねる。会社の若さをスピードに変え、長くお付き合いいただける会社を目指します。'])+related([['philosophy.html','理念・行動指針'],['business.html','事業内容']]),{tone:'soft'}),'company'),
 
 'news.html':page('お知らせ','CDMの会社情報、サービス、採用に関するお知らせを掲載しています。',section('最新のお知らせ',`<div class="filter-bar" role="group" aria-label="お知らせのカテゴリ">${['ALL','CORPORATE','SERVICE','RECRUIT','PRESS RELEASE'].map((c,i)=>`<button type="button" data-news-filter="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>${newsRows()}<p id="news-empty" class="empty-state" hidden>このカテゴリのお知らせは、現在ありません。</p><p id="news-status" class="note" role="status">3件のお知らせを表示しています。</p>`),'news'),

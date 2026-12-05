@@ -31,6 +31,8 @@ const assetVersion = createHash('sha256').update(stylesheet).update(await readFi
 // ロゴを差し替えたときに古い画像が残らないよう、ロゴのURLに中身から作った番号を付ける
 const logoVersion = createHash('sha256').update(await readFile(resolve(root,'assets/brand/cdm-yoko.svg'))).digest('hex').slice(0,10);
 const trackVersion = createHash('sha256').update(await readFile(resolve(root,'assets/track.js'))).digest('hex').slice(0,10);
+// 検索結果に出るタイトル。ページ内の見出しは変えず、何のページかが分かる言葉を足す
+const seoTitles = {'business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・代表対応・アポ保証）'};
 const analyticsTag = `<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR0EH3ST4D"></script>
 <script>
@@ -75,7 +77,7 @@ const demo = () => `<dialog id="crm-demo" aria-labelledby="demo-title"><div clas
 for (const [file, p] of Object.entries(pages)) {
   p.file=file;
   const canonical = `${site}/${file==='index.html'?'':file}`;
-  const title = file==='index.html' ? 'アポ獲得代行と紹介営業の顧客管理｜合同会社CDM' : `${p.title}｜合同会社CDM`;
+  const title = file==='index.html' ? 'アポ獲得代行と紹介営業の顧客管理｜合同会社CDM' : `${seoTitles[file] || p.title}｜合同会社CDM`;
   const showcase = file==='index.html' || file==='products.html';
   const systemDetail = ['website.html','lp.html','manual.html'].includes(file);
   const experience = showcase || systemDetail;
@@ -97,9 +99,7 @@ for (const [file, p] of Object.entries(pages)) {
   const formatted = document.replace(/(<\/(?:head|header|main|section|article|div|footer|nav|form|aside|details|h[1-6]|figure|fieldset)>)/g, '$1\n').replace(/(<(?:head|header|main|section|article|div|footer|nav|form|aside|details|h[1-6]|figure|fieldset)\b)/g, '\n$1').replace(/^[ \t]+$/gm, '');
   await writeFile(resolve(root,file),file==='404.html' ? formatted.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="/">') : formatted);
 }
-// 社長の相談室（soudan/）のトップと記事もサイトマップに載せる
-// フォルダ型のページ（base/・soudan/）には、そのページの最終コミット日を lastmod として付ける
+// フォルダ型のページ（base/ など）には、そのページの最終コミット日を lastmod として付ける
 const lastmod=f=>{try{return execFileSync('git',['-C',root,'log','-1','--format=%cs','--',`${f}index.html`],{encoding:'utf8'}).trim()}catch{return ''}};
-const soudanPages=['soudan/',...(await readdir(resolve(root,'soudan/articles'),{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>`soudan/articles/${d.name}/`).sort()];
-await writeFile(resolve(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set([...Object.keys(pages).filter(f=>f!=='404.html'),'base/','gate/','front/',...soudanPages])].map(f=>`<url><loc>${site}/${f==='index.html'?'':f}</loc>${f.endsWith('/')&&lastmod(f)?`<lastmod>${lastmod(f)}</lastmod>`:''}</url>`).join('')}</urlset>\n`);
+await writeFile(resolve(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set([...Object.keys(pages).filter(f=>f!=='404.html'),'base/','gate/','front/'])].map(f=>`<url><loc>${site}/${f==='index.html'?'':f}</loc>${f.endsWith('/')&&lastmod(f)?`<lastmod>${lastmod(f)}</lastmod>`:''}</url>`).join('')}</urlset>\n`);
 console.log(`Built ${Object.keys(pages).length} static pages (${assetVersion}).`);

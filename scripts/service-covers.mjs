@@ -104,7 +104,7 @@ export function sectionCover(file, page, title) {
   }
   if (kind === 'contact') {
     return `<header class="chapter-cover contact-cover"><div><h1>${title}</h1><p class="chapter-lead">${page.lead}</p></div>
-      <nav class="contact-routes" aria-label="相談方法を選ぶ">${link('#contact-form','メール作成フォームへ')}${link('https://lin.ee/u4CAtoE','公式LINEで相談')}${link('meeting/','オンライン相談の日程を選ぶ')}</nav></header>`;
+      <nav class="contact-routes" aria-label="相談方法を選ぶ">${link('meeting/','30分の無料相談を予約する')}${link('https://lin.ee/u4CAtoE','公式LINEで相談')}${link('#contact-form','メールで送る')}</nav></header>`;
   }
   if (!kind) return '';
   return `<header class="chapter-cover chapter-${kind}"><div><h1>${title}</h1><p class="chapter-lead">${page.lead}</p></div>

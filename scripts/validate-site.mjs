@@ -56,8 +56,10 @@ const queue=['index.html'];
 while(queue.length){const f=queue.shift();if(reached.has(f))continue;reached.add(f);queue.push(...destinations.get(f));}
 for(const file of files) if(file!=='404.html') assert(reached.has(file),`${file}: reachable from TOP`);
 const sitemap=await readFile(resolve(root,'sitemap.xml'),'utf8');
-assert.equal((sitemap.match(/<loc>https:\/\/cdm-lifesupport\.com\/(?!base\/|gate\/|front\/|soudan\/)[^<]*<\/loc>/g)||[]).length,files.length-1,'all public pages in sitemap');
-for(const d of ['base/','gate/','front/','soudan/',...(await readdir(resolve(root,'soudan/articles'),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>`soudan/articles/${x.name}/`)]) assert(sitemap.includes(`https://cdm-lifesupport.com/${d}</loc>`),`${d} in sitemap`);
+assert.equal((sitemap.match(/<loc>https:\/\/cdm-lifesupport\.com\/(?!base\/|gate\/|front\/)[^<]*<\/loc>/g)||[]).length,files.length-1,'all public pages in sitemap');
+for(const d of ['base/','gate/','front/']) assert(sitemap.includes(`https://cdm-lifesupport.com/${d}</loc>`),`${d} in sitemap`);
+// 商談ファームと社長の相談室は会社サイトから外して独立させる（2026-12-06 本人決定）
+for(const d of ['shodanfarm','soudan']) assert(!sitemap.includes('/'+d+'/') && await access(resolve(root,d)).then(()=>false,()=>true), d+' は会社サイトに置かない');
 assert(!sitemap.includes('404.html'),'404 excluded from sitemap');
 assert(documents.get('404.html').includes('<base href="/">'),'404 links and assets resolve from root, even for an unknown nested URL');
 assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses supplied logo, not generated hero');
@@ -120,8 +122,12 @@ for(const [file,html] of documents) assert(!/coconala\.com|lancers\.jp|ココナ
 const crm=standalone.get('base/');
 const gateLp=standalone.get('gate/');
 assert(crm.includes('href="../gate/"') && gateLp.includes('href="../base/"'),'両方の商品LPを相互に開ける');
-assert(crm.includes('id="experience"') && crm.includes('calendar.google.com/calendar/appointments/'),'BASEの既存デモと相談予約を残す');
-assert(gateLp.includes('id="guarantee"') && gateLp.includes('href="../meeting/"') && !priceText.test(gateLp.replace(/<script[\s\S]*?<\/script>/g,'')),'GATEの既存LPで保証条件と面談予約を確認できる');
+assert(crm.includes('id="experience"') && crm.includes('href="../meeting/?s=base"'),'BASEの既存デモと相談予約を残す（予約は商材別の相談ページで受ける）');
+{const meeting=await readFile(resolve(root,'meeting/index.html'),'utf8');
+ for(const [key,id] of Object.entries({gate:'AcZssZ0HIfid9qlLw6581X',base:'AcZssZ3GP7CVcp',front:'AcZssZ2fTifYSKy'})) assert(meeting.includes(key+':{id:"'+id),'相談ページは '+key+' の専用枠を開ける');
+}
+for(const [dir,key] of [['gate','gate'],['front','front']]) assert((await readFile(resolve(root,dir+'/index.html'),'utf8')).includes('href="../meeting/?s='+key+'"'),dir+' の相談ボタンは商材別の相談ページへ進む');
+assert(gateLp.includes('id="guarantee"') && gateLp.includes('href="../meeting/?s=gate"') && !priceText.test(gateLp.replace(/<script[\s\S]*?<\/script>/g,'')),'GATEの既存LPで保証条件と面談予約を確認できる');
 const frontLp = standalone.get('front/');
 for (const [route, html] of standalone) {
   assert(html.includes('assets/wordmarks.css'), route + ' のヘッダーロゴは公式サイト共通の書体を使う');
@@ -169,7 +175,7 @@ assert(before(documents.get('lp.html'),'id="scope"','id="lp-example"'),'LP制作
 const directory = documents.get('fieldwork.html');
 for (const guide of guides) {
   const file = 'work-' + guide.key + '.html';
-  assert(directory.includes(`href="${file}"`) && home.includes(`href="${file}"`), file + ' を一覧とトップから開ける');
+  assert(directory.includes(`href="${file}"`) && !home.includes(`href="${file}"`), file + ' は仕事ガイドの一覧から開く（2026-12-06 トップの入口を減らすため、トップには並べない）');
   const article = documents.get(file);
   assert(article.includes(guide.title) && article.includes(guide.tool) && article.includes(guide.next) && article.includes('scope="row"'), file + ' に固有の解説と確認例がある');
 }

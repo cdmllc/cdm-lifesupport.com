@@ -145,7 +145,7 @@ html {background:#f0f2ec;color-scheme:light}
 .foot {border-color:#b6c6bd}
 @media(max-width:900px){.top{margin-bottom:16px}.layout{gap:18px}.intro h1 br{display:none}.person{margin-top:13px}.intro .lead{margin-top:10px}.topics{margin-top:16px;padding-top:12px}.card-head{padding:10px 12px}.note{margin-top:16px}}
 </style>
-<script src="/assets/track.js?v=4c6395d25d" defer></script>
+<script src="/assets/track.js?v=1f20942333" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="logo-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .93 0 0 0 0 .95 0 0 0 0 .96 -.41 -.81 -.15 0 1.2" result="ink"/><feComposite in="ink" in2="SourceGraphic" operator="in"/></filter></svg>
@@ -218,6 +218,26 @@ html {background:#f0f2ec;color-scheme:light}
   function pick(k){if(!S[k])return;f.src=S[k].frame;a.href=S[k].link;bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.len===k?"true":"false")});}
   bs.forEach(function(b){b.addEventListener("click",function(){pick(b.dataset.len)})});
   var q=new URLSearchParams(location.search).get("t");if(q==="60")pick("60");
+  // 商品ページから来た人には、その商品の相談枠と「何が分かるか」を出す（?s=gate / base / front）
+  var G="https://calendar.google.com/calendar/appointments/schedules/";
+  var P={
+    gate:{id:"AcZssZ0HIfid9qlLw6581X-bax4DhPmSsHuXcrTruDdKhlXrIMRtJ3LEUY_-Ubi2fJwUA0awJYScjUHL",name:"CDM GATE",label:"アポ獲得代行",h1:"<span>会いたい相手を、</span><span>お聞かせください。</span>",lead:"代表の岩男が、会いたい相手と今の営業の状況を伺います。声をかける手段、保証の件数、費用まで、30分でご案内します。",ask:["どんな相手と会いたいか","今のアポの取り方","社長の空いている時間"],get:["自社の条件での保証件数","声をかける手段","費用と始めるまでの流れ"]},
+    base:{id:"AcZssZ3GP7CVcp-zvuThkaAkbSHTkwcyhXp-SN5oAsLlaCosCdijnU1xjqyJhlxWFIoc6IMIOFs7qeEX",name:"CDM BASE",label:"紹介営業の顧客管理",h1:"<span>普段の紹介を、</span><span>ひとつ</span><span>お聞かせください。</span>",lead:"代表の岩男が実際の画面で、紹介を受けてからお礼を返すまでを一緒にたどります。合うプランと料金も、30分でご案内します。",ask:["最近あった紹介をひとつ","今の管理のしかた","使う人数"],get:["自社の紹介での使い方","合うプランと料金","今の管理からの移し方"]},
+    front:{id:"AcZssZ2fTifYSKyyUH6yAyGD12kSNsToBG6H-hjsK9PXCl6KJ2piejx5kFfaBvjUEsaxwYzmKvyuRO20",name:"CDM FRONT",label:"ホームページ・LP制作",h1:"<span>最初に、誰に</span><span>見てほしいですか。</span>",lead:"代表の岩男が、ページを開く人と伝えたいことを伺います。ホームページとLPのどちらが合うか、制作範囲・費用・納期を30分でご案内します。",ask:["ページを見てほしい相手","伝えたい会社・商品","手元にある原稿や写真"],get:["ホームページとLPのどちらが合うか","制作範囲と納品物","費用と納期"]}
+  };
+  var p=P[new URLSearchParams(location.search).get("s")];
+  if(p){
+    f.src=G+p.id+"?gv=true";a.href=G+p.id;
+    var len=document.querySelector(".len");if(len)len.hidden=true;
+    var set=function(sel,html){var el=document.querySelector(sel);if(el)el.innerHTML=html;};
+    var li=function(items){return items.map(function(x){return "<li>"+x+"</li>"}).join("")};
+    set(".eyebrow",p.name+"の無料相談（30分）");set("#title",p.h1);[].forEach.call(document.querySelectorAll("#title span"),function(s){s.style.display="inline-block"});set(".lead",p.lead);
+    var t=document.querySelectorAll(".topics");
+    if(t[0]){t[0].querySelector("p").textContent="当日、伺うこと";t[0].querySelector("ul").innerHTML=li(p.ask);}
+    if(t[1]){t[1].querySelector("p").textContent="30分で分かること";t[1].querySelector("ul").innerHTML=li(p.get);}
+    var fact=document.querySelector(".facts li");if(fact&&fact.lastChild)fact.lastChild.textContent="30分";
+    document.title=p.name+"（"+p.label+"）の無料相談｜合同会社CDM";
+  }
 })();
 </script>
 </main>

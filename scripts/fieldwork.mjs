@@ -20,7 +20,7 @@ function homePillars() {
     const items = guides.filter(matches).map(g => '<li>'+jump(guideUrl(g),g.name)+'</li>').join('');
     const image = key === 'operations' ? 'company/hero-crm-wide.webp' : 'editorial/sales-1400.webp';
     const cover = '<header class="pillar-plate"><img src="assets/'+image+'" width="1400" height="788" loading="lazy" decoding="async" alt=""><h3>'+title+'</h3></header>';
-    return '<article class="pillar-panel" id="select-'+key+'">'+cover+'<div class="pillar-body"><p>'+intro+'</p><div class="pillar-links">'+links.map(([url,label])=>(url==='promotion.html'?jump(url,label).replace('<a ','<a id="select-promotion" '):jump(url,label))).join('')+'</div><details><summary>具体的な仕事を見る</summary><ul>'+items+'</ul></details></div></article>';
+    return '<article class="pillar-panel" id="select-'+key+'">'+cover+'<div class="pillar-body"><p>'+intro+'</p><div class="pillar-links">'+links.map(([url,label])=>(url==='promotion.html'?jump(url,label).replace('<a ','<a id="select-promotion" '):jump(url,label))).join('')+'</div></div></article>';
   };
   return '<section class="home-pillars" id="service" aria-labelledby="work-heading"><div class="wrap"><h2 id="work-heading">CDMの事業</h2><div class="pillar-pair">'+
     panel('operations','システム開発','紹介のつながり、案件の進捗、次に連絡する日。営業の現場で必要な情報をまとめる仕組みと、商談前に会社や商品を知ってもらうWebサイトをつくります。',[['business-systems.html','開発でできること'],['base/','CDM BASEを見る'],['front/','CDM FRONTを見る']],g=>g.field==='operations')+

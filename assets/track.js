@@ -4,7 +4,7 @@
     var h=a.getAttribute('href')||'';
     if(a.dataset&&a.dataset.track) return a.dataset.track;
     if(/calendar\.google\.com\/calendar\/appointments/.test(h)) return 'booking_open';
-    if(/(^|\/)meeting\/?(#.*)?$/.test(h)) return 'consult_click';
+    if(/(^|\/)meeting\/?([?#].*)?$/.test(h)) return 'consult_click';
     if(/lin\.ee\//.test(h)) return 'line_click';
     if(/^mailto:/.test(h)) return 'mail_click';
     if(/^tel:/.test(h)) return 'tel_click';

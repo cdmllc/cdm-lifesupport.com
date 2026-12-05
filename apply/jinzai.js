@@ -24,7 +24,7 @@ const AREA = ['東京23区','東京都（23区外）','神奈川県','埼玉県'
 const WIDE = '広く選ぶほど、ご紹介できる求人が増えます。「ここでも通える」というエリアも選んでください。';
 const COMMUTE = ['30分以内','45分以内','1時間以内','1時間半以内','こだわらない'];
 const CAR = ['あり（MT）','あり（AT限定）','なし','取得予定'];
-const HOLIDAY = ['土日祝休み','週休2日（曜日は問わない）','シフト制でもよい','こだわらない'];
+const HOLIDAY = ['土日休みが絶対','できれば土日休み（シフトでもよい）','シフト制でよい（平日休みOK）'];
 const OVERTIME = ['ほぼなし（月10時間以内）','月20時間以内','月30時間以内','こだわらない'];
 const REMOTE = ['フルリモート希望','一部リモート希望','出社でもよい','こだわらない'];
 const SECTION_NOTE = '条件は広めに選ぶほど、ご紹介できる求人の選択肢が増えます。迷ったら「こだわらない」を選んでください。';
@@ -61,7 +61,7 @@ const FORMS = {
         { type:'select', name:'commute', label:'通勤時間（片道）', opts:COMMUTE, hint:'長めに許容できるほど、選べる会社が増えます' },
         { type:'text', name:'area', label:'勤務地の補足', ph:'例）○○駅から1時間以内' },
         { type:'radio', name:'transfer', label:'転勤', opts:['転勤OK','転勤NG','どちらでも'] },
-        { type:'select', name:'holiday', label:'休日', opts:HOLIDAY },
+        { type:'radio', name:'holiday', label:'休日', opts:HOLIDAY, full:true, hint:'シフト制でもよいと答えると、選べる求人が大きく増えます' },
         { type:'select', name:'overtime', label:'残業', opts:OVERTIME },
         { type:'select', name:'remote', label:'リモートワーク', opts:REMOTE },
         { type:'checks', name:'priority', label:'会社選びで大事にしたいこと（3つまで）', opts:PRIORITY, max:3, full:true },
@@ -118,7 +118,7 @@ const FORMS = {
         { type:'text', name:'area', label:'勤務地の補足', ph:'例）○○駅から1時間以内' },
         { type:'radio', name:'transfer', label:'転勤', opts:['転勤OK','転勤NG','どちらでも'] },
         { type:'select', name:'remote', label:'リモートワーク', opts:REMOTE },
-        { type:'select', name:'holiday', label:'休日', opts:HOLIDAY },
+        { type:'radio', name:'holiday', label:'休日', opts:HOLIDAY, full:true, hint:'シフト制でもよいと答えると、選べる求人が大きく増えます' },
         { type:'select', name:'overtime', label:'残業', opts:OVERTIME },
         { type:'checks', name:'priority', label:'会社選びで大事にしたいこと（3つまで）', opts:PRIORITY, max:3, full:true },
         { type:'select', name:'start', label:'入社したい時期', opts:['すぐにでも','1ヶ月以内','3ヶ月以内','半年以内','良いところがあれば'] },

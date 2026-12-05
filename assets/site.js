@@ -329,7 +329,14 @@ if (form) {
   const preview = document.querySelector('#mail-preview');
   const mailLink = document.querySelector('#mail-link');
   const status = document.querySelector('#copy-status');
-  const clearReview = () => {review.hidden = true; status.textContent = ''; mailLink.removeAttribute('href');};
+  // 受付先が設定されているときは、確認画面からそのまま送信する。未設定ならメールアプリ方式
+  const endpoint = form.dataset.endpoint || '';
+  const sendButton = document.querySelector('#send-mail');
+  const fallback = document.querySelector('#send-fallback');
+  const done = document.querySelector('#mail-done');
+  const opened = Date.now();
+  let payload = null;
+  const clearReview = () => {review.hidden = true; status.textContent = ''; mailLink.removeAttribute('href'); payload = null; if (sendButton) sendButton.disabled = false; if (fallback) fallback.hidden = true; if (done) done.hidden = true;};
   form.addEventListener('input', clearReview);
   form.addEventListener('change', clearReview);
   form.addEventListener('submit', event => {
@@ -352,9 +359,30 @@ if (form) {
     const body = `合同会社CDM ご担当者様\n\n以下の内容で問い合わせいたします。\n\nお問い合わせ種別：${clean('category')}\nご相談サービス：${chosenService || '未指定'}\n会社名：${clean('company') || '未記入'}\nお名前：${name}\nメールアドレス：${email}\n電話番号：${clean('phone') || '未記入'}\n\nお問い合わせ内容：\n${message}\n\nプライバシーポリシーに同意しました。`;
     preview.textContent = `宛先：ceo@cdm-lifesupport.com\n件名：${subject}\n\n${body}`;
     mailLink.href = `mailto:ceo@cdm-lifesupport.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    payload = {category:clean('category'), service:chosenService, company:clean('company'), name, email, phone:clean('phone'), message, website:clean('website'), page:location.pathname};
     review.hidden = false;
     review.scrollIntoView({behavior:reduceMotion?'instant':'smooth', block:'start'});
     review.focus({preventScroll:true});
+  });
+  if (sendButton && endpoint) sendButton.addEventListener('click', async () => {
+    if (!payload) return;
+    sendButton.disabled = true;
+    status.textContent = '送信しています…';
+    try {
+      const response = await fetch(endpoint, {method:'POST', body:JSON.stringify({...payload, elapsed:Date.now() - opened})}); // text/plain で送る（事前確認なし）
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || 'failed');
+      form.reset();
+      clearReview();
+      done.hidden = false;
+      done.scrollIntoView({behavior:reduceMotion?'instant':'smooth', block:'start'});
+      done.focus({preventScroll:true});
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', {method:'contact_form'});
+    } catch {
+      status.textContent = '送信できませんでした。お手数ですが、下のメールアプリか公式LINEからお送りください。';
+      fallback.hidden = false;
+      sendButton.disabled = false;
+    }
   });
   document.querySelector('#edit-mail').addEventListener('click', () => {clearReview(); form.elements.name.focus();});
   document.querySelector('#copy-mail').addEventListener('click', async () => {

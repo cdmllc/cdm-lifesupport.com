@@ -1,4 +1,8 @@
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// お問い合わせの受付先（Google Apps Script のウェブアプリURL）。空のあいだは、これまでのメールアプリ方式で動く。
+// 受付スクリプトの控え：01_AI用/作業データ/20261206-会社HP問い合わせ受付/Code.gs
+export const contactEndpoint = '';
+export const directContact = Boolean(contactEndpoint);
 export const arrow = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
 export const link = (href, text, style = 'text-link') => `<a class="${style}" href="${href}">${text}${arrow}</a>`;
 export const btn = (href, text, secondary = false) => link(href, text, `btn${secondary ? ' secondary' : ''}`);
@@ -69,7 +73,7 @@ export const faqGroups = [
     ['未経験でも採用に応募できますか？','営業の基礎を学びたい方も歓迎しています。商材理解、顧客対応、提案などを実務で身につけ、習熟度に合わせて役割を広げます。'],
     ['業務委託はリモートで働けますか？','完全成果報酬の営業案件ではフルリモートが可能です。日給制の販促案件などは量販店・催事会場での稼働が中心で、すべての案件がリモート対応ではありません。'],
     ['パートナーとして連携できますか？','個人・法人の方を対象に、光回線・電気・ガスなどの取次パートナーを募集しています。お客様のご紹介のみ、お申し込みまでのご案内のどちらもご相談いただけます。'],
-    ['問い合わせフォームから直接送信されますか？','入力内容を確認後、「メールアプリを開く」を押すと、ceo@cdm-lifesupport.com 宛てのメールを作成します。最後にメールアプリで送信してください。公式LINEからのご相談も可能です。オンラインでの相談をご希望の場合は、日程調整ページから日時を選んでご予約いただけます。']
+    ['問い合わせフォームから直接送信されますか？',directContact ? 'はい。入力内容を確認画面で確かめて「この内容で送信する」を押すと、合同会社CDMに届きます。うまく送れない場合は、メールアプリや公式LINEからもお送りいただけます。オンラインでの相談をご希望の場合は、無料相談の予約ページから日時を選べます。' : '入力内容を確認後、「メールアプリを開く」を押すと、ceo@cdm-lifesupport.com 宛てのメールを作成します。最後にメールアプリで送信してください。公式LINEからのご相談も可能です。オンラインでの相談をご希望の場合は、日程調整ページから日時を選んでご予約いただけます。']
   ]}
 ];
 export const faq = faqGroups.flatMap(group => group.items);

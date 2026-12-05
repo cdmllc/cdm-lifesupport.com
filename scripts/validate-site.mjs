@@ -182,7 +182,9 @@ for (const guide of guides) {
 const catalog = documents.get('products.html');
 for (const id of ['series-guide','guide-gate','guide-front','guide-base']) assert(ids.get('products.html').has(id), `catalog: ${id} reachable`);
 assert(catalog.includes('class="series-hero catalog-hero"') && !home.includes('class="series-hero catalog-hero"'),'product introduction has its own entry');
-assert(documents.get('contact.html').includes('このフォームから直接送信はされません'),'form explains mail workflow');
+{const contact=documents.get('contact.html');
+ const direct=/id="contact-form"[^>]*data-endpoint="https:\/\/script\.google\.com\/macros\/s\/[^"]+\/exec"/.test(contact);
+ assert(direct ? contact.includes('id="send-mail"') && contact.includes('id="mail-link"') && contact.includes('name="website"') && documents.get('privacy.html').includes('Google Apps Script') : contact.includes('このフォームから直接送信はされません'),'フォームの説明が送信方式と合っている（実送信なら送信ボタン・予備のメール・プライバシーポリシーの記載がある）');}
 assert(documents.get('contact.html').includes('営業・勧誘・売り込みを目的としたお問い合わせはご遠慮ください。返信いたしません。'),'contact page declines sales pitches');
 for(const [file,html] of documents) assert(html.includes('class="menu-toggle"') && html.includes('aria-label="メインナビゲーション"'),`${file}: hamburger menu`);
 for(const [file,html] of documents) if(file!=='index.html') assert(html.includes('aria-label="パンくずリスト"'),`${file}: breadcrumbs`);

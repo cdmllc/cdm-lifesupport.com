@@ -70,8 +70,8 @@
               <label><input type="radio" name="applicantType" value="個人" required>個人契約</label>
               <label><input type="radio" name="applicantType" value="法人">法人契約（社宅など）</label>
             </div><p class="err">どちらかを選んでください</p></div>
-          <div class="f"><label for="agent">担当者名<span class="opt">任意</span></label>
-            <input type="text" id="agent" name="agent" placeholder="分かれば"></div>
+          <div class="f"><label for="agent">担当者名<span class="req">必須</span></label>
+            <select id="agent" name="agent" required><option value="">選んでください</option><option>分からない</option><option>岩男大輝</option><option>入江悠斗</option><option>岩男光希</option><option>後藤颯汰</option></select><p class="hint">弊社の担当者をお選びください。分からない場合は「分からない」で構いません。</p><p class="err">担当者を選んでください</p></div>
           <div class="f"><label for="parking">駐車場・駐輪場<span class="opt">任意</span></label>
             <select id="parking" name="parking"><option value="">希望なし</option><option>駐車場を希望</option><option>駐輪場を希望</option><option>バイク置場を希望</option><option>駐車場と駐輪場を希望</option></select></div>
           <div class="f full" data-car hidden><label for="carInfo">車両（車種・ナンバー）<span class="req">必須</span></label>
@@ -708,7 +708,13 @@ async function restoreDraft(){
   if (params.get("property")) form.property.value = params.get("property");
   if (params.get("room")) form.room.value = params.get("room");
   if (form.property.value){ $("#propText").textContent = form.property.value + (form.room.value ? "　" + form.room.value + "号室" : ""); $("#propInfo").hidden = false; }
-  if (params.get("agent") && !form.agent.value) form.agent.value = params.get("agent");
+  // URLの担当者（?agent=）は、選択肢と一致するか、1人だけに当てはまる時に選ぶ（空白は無視）
+  if (params.get("agent") && !form.agent.value){
+    const a = params.get("agent").replace(/[\s　]/g,"");
+    const opts = [...form.agent.options].map(o=>o.value).filter(Boolean);
+    const hit = opts.includes(a) ? [a] : (a ? opts.filter(o=>o.includes(a)) : []);
+    if (hit.length===1) form.agent.value = hit[0];
+  }
   applyConditions();
   show(step);
 }

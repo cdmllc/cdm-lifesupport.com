@@ -221,9 +221,9 @@ html {background:#f0f2ec;color-scheme:light}
   // 商品ページから来た人には、その商品の相談枠と「何が分かるか」を出す（?s=gate / base / front）
   var G="https://calendar.google.com/calendar/appointments/schedules/";
   var P={
-    gate:{id:"AcZssZ0HIfid9qlLw6581X-bax4DhPmSsHuXcrTruDdKhlXrIMRtJ3LEUY_-Ubi2fJwUA0awJYScjUHL",name:"CDM GATE",label:"アポ獲得代行",h1:"<span>会いたい相手を、</span><span>お聞かせください。</span>",lead:"代表の岩男が、会いたい相手と今の営業の状況を伺います。声をかける手段、保証の件数、費用まで、30分でご案内します。",ask:["どんな相手と会いたいか","今のアポの取り方","社長の空いている時間"],get:["自社の条件での保証件数","声をかける手段","費用と始めるまでの流れ"]},
-    base:{id:"AcZssZ3GP7CVcp-zvuThkaAkbSHTkwcyhXp-SN5oAsLlaCosCdijnU1xjqyJhlxWFIoc6IMIOFs7qeEX",name:"CDM BASE",label:"紹介営業の顧客管理",h1:"<span>普段の紹介を、</span><span>ひとつ</span><span>お聞かせください。</span>",lead:"代表の岩男が実際の画面で、紹介を受けてからお礼を返すまでを一緒にたどります。合うプランと料金も、30分でご案内します。",ask:["最近あった紹介をひとつ","今の管理のしかた","使う人数"],get:["自社の紹介での使い方","合うプランと料金","今の管理からの移し方"]},
-    front:{id:"AcZssZ2fTifYSKyyUH6yAyGD12kSNsToBG6H-hjsK9PXCl6KJ2piejx5kFfaBvjUEsaxwYzmKvyuRO20",name:"CDM FRONT",label:"ホームページ・LP制作",h1:"<span>最初に、誰に</span><span>見てほしいですか。</span>",lead:"代表の岩男が、ページを開く人と伝えたいことを伺います。ホームページとLPのどちらが合うか、制作範囲・費用・納期を30分でご案内します。",ask:["ページを見てほしい相手","伝えたい会社・商品","手元にある原稿や写真"],get:["ホームページとLPのどちらが合うか","制作範囲と納品物","費用と納期"]}
+    gate:{id:"AcZssZ0HIfid9qlLw6581X-bax4DhPmSsHuXcrTruDdKhlXrIMRtJ3LEUY_-Ubi2fJwUA0awJYScjUHL",name:"CDM GATE",label:"アポ獲得代行",h1:"<span>会いたい相手は、</span><span>どんな方ですか。</span>",lead:"代表の岩男が、会いたい相手と今の営業の状況を伺います。声をかける手段、保証の件数、費用まで、30分でご案内します。",ask:["どんな相手と会いたいか","今のアポの取り方","社長の空いている時間"],get:["自社の条件での保証件数","声をかける手段","費用と始めるまでの流れ"]},
+    base:{id:"AcZssZ3GP7CVcp-zvuThkaAkbSHTkwcyhXp-SN5oAsLlaCosCdijnU1xjqyJhlxWFIoc6IMIOFs7qeEX",name:"CDM BASE",label:"紹介営業の顧客管理",h1:"<span>紹介をひとつ、</span><span>教えてください。</span>",lead:"代表の岩男が実際の画面で、紹介を受けてからお礼を返すまでを一緒にたどります。合うプランと料金も、30分でご案内します。",ask:["最近あった紹介をひとつ","今の管理のしかた","使う人数"],get:["自社の紹介での使い方","合うプランと料金","今の管理からの移し方"]},
+    front:{id:"AcZssZ2fTifYSKyyUH6yAyGD12kSNsToBG6H-hjsK9PXCl6KJ2piejx5kFfaBvjUEsaxwYzmKvyuRO20",name:"CDM FRONT",label:"ホームページ・LP制作",h1:"<span>誰に、最初に</span><span>見せたいですか。</span>",lead:"代表の岩男が、ページを開く人と伝えたいことを伺います。ホームページとLPのどちらが合うか、制作範囲・費用・納期を30分でご案内します。",ask:["ページを見てほしい相手","伝えたい会社・商品","手元にある原稿や写真"],get:["ホームページとLPのどちらが合うか","制作範囲と納品物","費用と納期"]}
   };
   var p=P[new URLSearchParams(location.search).get("s")];
   if(p){

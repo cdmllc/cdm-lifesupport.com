@@ -194,6 +194,12 @@
 .hero .actions .accent {background:#f2dfb6; border-color:#f2dfb6; color:#183831}
 .hero .actions .accent:hover {background:white}
 .hero-note {color:#d7dfda; max-width:39em; font:500 12px/1.7 var(--sans)}
+.hero-focus {display:inline-block; margin:0 0 clamp(14px,1.8vw,22px); padding:7px 14px 6px; border-radius:3px; background:#f2dfb6; color:#183831; font:750 clamp(14px,1.25vw,17px)/1.55 var(--sans); letter-spacing:.02em}
+.hero-focus span {display:inline-block}
+.hero .offer-chips {align-items:baseline; gap:10px 26px}
+.hero .chip-average {flex:1 0 100%; flex-wrap:wrap; gap:4px 12px; padding:0; border:0; background:none}
+.hero .chip-average strong {color:#fffaf0; font-size:clamp(30px,3.3vw,48px); letter-spacing:-.03em; line-height:1.25}
+.guarantee-fine {margin-top:14px; color:#6a6252; font:500 12px/1.7 var(--sans)}
 .calendar {
   align-self:center; margin:0; min-width:0; border:1px solid #ffffffbf; border-radius:8px;
   color:#17342e; overflow:hidden; background:#faf9f4; box-shadow:0 34px 75px #071b1a78;

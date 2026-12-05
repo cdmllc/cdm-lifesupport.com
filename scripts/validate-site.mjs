@@ -9,11 +9,11 @@ const stylesheet=await readFile(resolve(root,'assets/site.css'),'utf8');
 const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
 assert(!/#07573c|#1766da|#0b4fab/i.test(stylesheet),'legacy green and vivid blue are not mixed into the new palette');
 // 旧URLの転送用ページ（中身は持たない）。2026-12-05 アポまかせ→CDM GATE の改名で追加
-const redirects={'apomakase.html':'gate/','gate.html':'gate/','systems.html':'base/','numbers.html':'company.html'};
+const redirects={'apomakase.html':'gate/','gate.html':'gate/','systems.html':'base/','numbers.html':'company.html','products.html':'index.html#products-home'};
 const files=(await readdir(root)).filter(f=>f.endsWith('.html') && !(f in redirects));
 for(const [from,to] of Object.entries(redirects)){const r=await readFile(resolve(root,from),'utf8');assert(r.includes(`url=${to}`)&&r.includes('noindex'),`${from}: redirects to ${to}`);}
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
-assert.equal(files.length,34 + 2 + guides.length,'従来のページ、仕事一覧、各ガイドを収録');
+assert.equal(files.length,33 + 2 + guides.length,'従来のページ、仕事一覧、各ガイドを収録');
 const ids=new Map();
 const titles=new Set();
 const destinations=new Map();
@@ -67,8 +67,8 @@ const home = documents.get('index.html');
 for (const id of ['service','select-sales','select-promotion','select-operations','field-cases','about-cdm','flow']) assert(ids.get('index.html').has(id), `TOP: ${id} reachable`);
 assert.equal((home.match(/class="story-slide"/g)||[]).length,3,'TOP includes the three support stories');
 for (const file of ['case-sales.html','case-crm.html#gym-story','case-promotion.html']) assert(home.includes(`href="${file}"`),`TOP links to ${file}`);
-assert(documents.get('index.html').includes('href="products.html"'),'product catalog is reachable from TOP');
-assert.equal((documents.get('products.html').match(/class="product-row"/g)||[]).length,4,'HPとLPは商品一覧でCDM FRONTの一枠にまとめる');
+for(const [file,html] of documents) assert(!html.includes('href="products.html'),file+': 商品一覧ページは置かず、LPへ直接つなぐ（2026-12-06 本人指示）');
+assert(ids.get('index.html').has('products-home') && ['gate/','base/','front/'].every(u=>/<a class="nav-entry nav-product" href="/.test(documents.get('index.html')) && documents.get('index.html').includes('class="door-card" href="'+u+'"')),'ヘッダーとトップの商品カードから3つのLPを直接開ける');
 assert.equal(products.length,5,'five confirmed products');
 const systemHub = documents.get('business-systems.html');
 assert(ids.get('business-systems.html').has('capabilities'),'システム開発には目的を選べる場所がある');
@@ -80,8 +80,8 @@ assert.deepEqual(systemRoutes,['gate/','base/','front/','website.html','lp.html'
 assert(systemHub.includes('class="hub-manual" href="manual.html"'),'マニュアルの入口を保持');
 const systemIntro=systemHub.match(/<div class="opening-actions">([\s\S]*?)<\/div>/)[1];
 assert(systemIntro.includes('href="gate/"') && systemIntro.includes('href="base/"'),'冒頭から両商品の既存LPに進める');
-const frontRow=documents.get('products.html').match(/<article class="product-row" id="guide-front">[\s\S]*?<\/article>/)[0];
-assert(frontRow.includes('href="website.html"') && frontRow.includes('href="lp.html"'),'一つのFRONT枠からどちらの制作範囲も読める');
+const frontRow=await readFile(resolve(root,'front/index.html'),'utf8');
+assert(frontRow.includes('href="../website.html"') && frontRow.includes('href="../lp.html"'),'FRONTのLPからどちらの制作範囲も読める');
 const salesHub = documents.get('sales.html');
 const salesOptions = salesHub.match(/<nav class="sales-options"[^>]*>([\s\S]*?)<\/nav>/)[1];
 assert.deepEqual([...salesOptions.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),['gate/','promotion.html','lp.html','base/','manual.html'],'営業代行から工程別に対応サービスへ進める');
@@ -107,7 +107,7 @@ for(const product of products){
   const route = product.url;
   const detail = standalone.get(route) || documents.get(route);
   assert(product.key==='gate' ? salesOptions.includes('href="'+route+'"') : systemRoutes.includes(route) || product.key==='manual',product.key+' の事業から商品へ進める');
-  assert(documents.get('products.html').includes('href="'+route+'"'),product.key+' を商品一覧から開ける');
+  assert(home.includes('href="'+route+'"') || frontRow.includes('href="../'+route+'"'),product.key+' をメニューかFRONTのLPから開ける');
   if(standalone.has(route)) continue;
   if(product.key!=='website') assert(detail.includes('href="sales.html#capabilities"'),product.key+' から営業代行に戻れる');
   assert(detail.includes('href="business-systems.html#capabilities"') && detail.includes(product.name),product.key+' の詳細と事業一覧へのリンク');
@@ -140,7 +140,6 @@ for (const id of ['hp-panel','lp-panel','process','scope','consult']) {
   assert(frontLp.includes('id="'+id+'"'), 'FRONTの制作メニュー・工程・納品・相談を維持する ' + id);
 }
 assert(!priceText.test(frontLp.replace(/<script[\s\S]*?<\/script>/g,'')), 'FRONTの費用は個別相談');
-assert(!documents.get('products.html').includes('data-series-play'), '商品案内に再生ボタンを表示しない');
 assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
 assert(home.includes('data-opening') && home.includes('fetchpriority="high"') && !home.includes('data-replay'),'トップで自動演出を開始する');
@@ -179,9 +178,6 @@ for (const guide of guides) {
   const article = documents.get(file);
   assert(article.includes(guide.title) && article.includes(guide.tool) && article.includes(guide.next) && article.includes('scope="row"'), file + ' に固有の解説と確認例がある');
 }
-const catalog = documents.get('products.html');
-for (const id of ['series-guide','guide-gate','guide-front','guide-base']) assert(ids.get('products.html').has(id), `catalog: ${id} reachable`);
-assert(catalog.includes('class="series-hero catalog-hero"') && !home.includes('class="series-hero catalog-hero"'),'product introduction has its own entry');
 {const contact=documents.get('contact.html');
  const direct=/id="contact-form"[^>]*data-endpoint="https:\/\/script\.google\.com\/macros\/s\/[^"]+\/exec"/.test(contact);
  assert(direct ? contact.includes('id="send-mail"') && contact.includes('id="mail-link"') && contact.includes('name="website"') && documents.get('privacy.html').includes('Google Apps Script') : contact.includes('このフォームから直接送信はされません'),'フォームの説明が送信方式と合っている（実送信なら送信ボタン・予備のメール・プライバシーポリシーの記載がある）');}

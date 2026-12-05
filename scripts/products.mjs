@@ -61,7 +61,7 @@ export const products = [
   }
 ];
 
-export const productRail = () => `<div class="product-rail">${products.map(item => `<a href="${item.url}"><span>${item.number}</span><strong>${item.name}</strong>${arrow}</a>`).join('')}</div>${link('products.html','商品・料金をすべて見る')}`;
+export const productRail = () => `<div class="product-rail">${products.map(item => `<a href="${item.url}"><span>${item.number}</span><strong>${item.name}</strong>${arrow}</a>`).join('')}</div>${link('index.html#products-home','ほかの商品を見る')}`;
 
 export function productList() {
   const groups = [
@@ -92,7 +92,7 @@ const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(ite
   section('ご相談から納品まで',rows([['事前相談',`${item.prep.join('、')}を伺います。`],['範囲と条件の確認','仕様、作業範囲、費用、納期、納品方法をすり合わせます。'],['制作・確認','合意した内容に沿って制作し、表示・動作・記載内容を確認します。'],['修正・納品','合意した範囲内で修正し、最終確認後に納品します。']]),{tone:'soft'})+
   // HP・LPから CDM GATE（アポ獲得代行）へつなぐ欄。2026-12-05 本人「HPとLPの制作にも繋げたいね」
   (item.cross ? section(item.cross.title,`<div class="product-contact"><div><p>${item.cross.text}</p></div><div class="product-contact-actions">${btn('gate/','CDM&nbsp;GATEを見る',true)}</div></div>`,{tone:'soft'}) : '')+
-  section('まずは、内容をお聞かせください。',`<div class="product-contact"><div><p>公式サイトのお問い合わせフォームから、${item.prep.join('、')}を分かる範囲でお知らせください。商品名を選んだ状態でフォームを開きます。</p><p>ご相談内容を確認し、対応範囲・費用・納期をご案内します。条件にご納得いただいてから制作を進めます。</p></div><div class="product-contact-actions">${btn(consult(item.name),`${item.name}を問い合わせる`)}</div></div><p class="note">制作にはAIを補助的に活用します。納品内容を確認し、掲載情報や業務上の事実はお客様にも最終確認をお願いします。</p>${related([['products.html','商品一覧'],['flow.html','ご相談の流れ']])}`),
+  section('まずは、内容をお聞かせください。',`<div class="product-contact"><div><p>公式サイトのお問い合わせフォームから、${item.prep.join('、')}を分かる範囲でお知らせください。商品名を選んだ状態でフォームを開きます。</p><p>ご相談内容を確認し、対応範囲・費用・納期をご案内します。条件にご納得いただいてから制作を進めます。</p></div><div class="product-contact-actions">${btn(consult(item.name),`${item.name}を問い合わせる`)}</div></div><p class="note">制作にはAIを補助的に活用します。納品内容を確認し、掲載情報や業務上の事実はお客様にも最終確認をお願いします。</p>${related([['index.html#products-home','ほかの商品を見る'],['flow.html','ご相談の流れ']])}`),
   'products', {...(item.heading?{heading:item.heading}:{}), ...(item.description?{description:item.description}:{}), ...(item.key==='gate'?{share:'gate'}:{})});
 
 export const productPages = Object.fromEntries(products.filter(item => !['crm','gate'].includes(item.key)).map(item => [item.url,detailPage(item)]));

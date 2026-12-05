@@ -1,87 +1,90 @@
-// 項目の選択とリンクは標準のHTMLで使える。映像と一周再生だけを拡張する。
+// 説明を読む時間と、次のサービスへ光を渡す時間を分ける。
 const cycle = document.querySelector('.cycle-control');
 if (cycle) {
-  const steps = [...cycle.querySelectorAll('.cycle-radio')];
-  const play = cycle.querySelector('.cycle-play');
-  const motionButton = cycle.querySelector('.cycle-motion');
+  const stages = [...cycle.querySelectorAll('.cycle-radio')];
+  const figure = cycle.querySelector('.cycle-figure');
+  const points = [...figure.querySelectorAll('.cycle-point')];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const beacon = cycle.querySelector('.cycle-beacon');
-  let current = steps.findIndex(step => step.checked);
-  let angle = current * 90 - 45;
+  const readMs = 3500;
+  const travelMs = 1150;
+  figure.style.setProperty('--travel-time', travelMs + 'ms');
+
   let timer;
-  let paused = false;
-  let inView = true;
+  let destination;
+  let visible = !('IntersectionObserver' in window);
+  let reading = false;
+  let overLink = false;
 
-  function pointAt(index) {
-    const diff = (index - current + steps.length) % steps.length;
-    angle += (diff === steps.length - 1 ? -1 : diff) * 90;
-    current = index;
-    beacon.style.setProperty('--cycle-angle', angle + 'deg');
+  function reset() {
+    window.clearTimeout(timer);
+    figure.classList.remove('is-transferring');
+    destination?.classList.remove('is-receiving');
+    destination = undefined;
   }
 
-  function showTourState(playing) {
-    play.setAttribute('aria-pressed', String(playing));
-    play.querySelector('[data-play-label]').textContent = playing ? '一周再生を停止' : '一周再生';
-    play.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
+  function depart() {
+    const current = stages.findIndex(stage => stage.checked);
+    const next = (current + 1) % stages.length;
+    destination = points[next];
+    destination.classList.add('is-receiving');
+    figure.classList.add('is-transferring');
+    timer = window.setTimeout(() => {
+      stages[next].checked = true;
+      sync();
+    }, travelMs);
   }
 
-  function stopTour() {
-    clearTimeout(timer);
-    showTourState(false);
+  function sync() {
+    reset();
+    const running = visible && !document.hidden && !motion.matches && !reading && !overLink;
+    cycle.dataset.motion = running ? 'running' : 'paused';
+    if (running) timer = window.setTimeout(depart, readMs);
   }
 
-  function syncMotion() {
-    motionButton.hidden = motion.matches;
-    cycle.dataset.motion = paused || motion.matches || document.hidden || !inView ? 'paused' : 'running';
-    motionButton.querySelector('[data-motion-label]').textContent = paused ? '動きを再開' : '動きを止める';
-    motionButton.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+  // 選んだサービスは、利用者が図や説明の外へ移るまで読み続けられる。
+  function hold() {
+    reading = true;
+    sync();
   }
-
-  play.hidden = false;
-  syncMotion();
-  motionButton.addEventListener('click', () => {
-    paused = !paused;
-    if (paused) stopTour();
-    syncMotion();
+  cycle.addEventListener('focusin', hold);
+  cycle.addEventListener('change', hold);
+  cycle.addEventListener('click', event => {
+    if (event.target.closest('.cycle-point, .cycle-radio')) hold();
   });
-  play.addEventListener('click', () => {
-    if (play.getAttribute('aria-pressed') === 'true') {
-      stopTour();
-      return;
+  cycle.addEventListener('focusout', event => {
+    if (cycle.contains(event.relatedTarget)) return;
+    reading = false;
+    sync();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (reading && !cycle.contains(event.target)) {
+      reading = false;
+      sync();
     }
-    showTourState(true);
-    let remaining = steps.length;
-    function advance() {
-      const index = (current + 1) % steps.length;
-      steps[index].checked = true;
-      pointAt(index);
-      if (--remaining > 0) timer = setTimeout(advance, 3000);
-      else stopTour();
-    }
-    timer = setTimeout(advance, 3000);
+  });
+  cycle.querySelectorAll('.cycle-link').forEach(link => {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      overLink = true;
+      sync();
+    });
+    link.addEventListener('pointerleave', () => {
+      if (!overLink) return;
+      overLink = false;
+      sync();
+    });
   });
 
-  cycle.addEventListener('input', () => {
-    stopTour();
-    pointAt(steps.findIndex(step => step.checked));
-  });
-  cycle.querySelectorAll('.cycle-point').forEach(point => point.addEventListener('click', stopTour));
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (!inView) stopTour();
-      syncMotion();
+      visible = entry.isIntersecting;
+      sync();
     });
-    observer.observe(cycle.querySelector('.cycle-figure'));
+    observer.observe(figure);
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopTour();
-    syncMotion();
-  });
-  motion.addEventListener('change', () => {
-    stopTour();
-    syncMotion();
-  });
-  window.addEventListener('pagehide', stopTour);
-  window.addEventListener('pageshow', syncMotion);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', sync);
+  sync();
 }

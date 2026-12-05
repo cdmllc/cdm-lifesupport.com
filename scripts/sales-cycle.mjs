@@ -27,6 +27,7 @@ export function salesCycle() {
   const controls = stages.map((s,i)=>`<input class="cycle-radio" id="cycle-${s.key}" type="radio" name="cycle-service" value="${s.key}" aria-controls="cycle-detail-${s.key}" aria-describedby="cycle-summary-${s.key}"${i?'':' checked'}>`).join('');
   const points = stages.map((s,i)=>`<label class="cycle-point point-${s.key}" for="cycle-${s.key}"><span class="cycle-number">0${i+1}</span><strong>${s.name}</strong></label>`).join('');
   const centers = stages.map(s=>`<div data-cycle="${s.key}"><div class="cycle-scene scene-${s.key}">${scenes[s.key]}</div><small>${s.lead}</small><strong>${s.action}</strong></div>`).join('');
+  const routes = stages.map((s,i)=>`<span class="cycle-route" data-cycle="${s.key}"><span>${s.name}</span><span class="sr-only">から</span><i class="cycle-route-arrow" aria-hidden="true"></i><strong>${stages[(i+1)%stages.length].name}へ</strong></span>`).join('');
   const panels = stages.map((s,i)=>`<article id="cycle-detail-${s.key}" data-cycle="${s.key}" class="cycle-detail"><div class="cycle-detail-name"><span>0${i+1} / 04</span><h2>${s.name}</h2><small>${s.product}</small></div><p id="cycle-summary-${s.key}">${s.work}</p><p class="cycle-handoff"><strong><span aria-hidden="true">↳</span> ${s.next}</strong>${s.handoff}</p>${link(s.url,s.detail,'cycle-link')}</article>`).join('');
   return `<header class="service-opening opening-systems cycle-opening"><fieldset class="cycle-control"><legend class="sr-only">営業の循環図でサービスを選ぶ</legend>${controls}
     <div class="opening-text"><p class="opening-label">システム開発</p><h1><span>商談をつくる。</span><span>次の提案を磨く。</span></h1>
@@ -34,8 +35,8 @@ export function salesCycle() {
     ${link('#capabilities','4サービスの一覧へ','opening-primary cycle-index')}</div>
     <figure class="opening-figure cycle-figure"><div class="opening-stage cycle-map">
       <div class="cycle-wheel"><div class="cycle-material" data-media-frame><div class="cycle-ribbon"><img src="assets/editorial/cycle-1200.webp" srcset="assets/editorial/cycle-600.webp 600w, assets/editorial/cycle-1200.webp 1200w" sizes="(max-width:720px) 100vw, 580px" width="1200" height="800" alt="" decoding="async" fetchpriority="high"></div></div>
-      <div class="cycle-orbit" aria-hidden="true"></div><div class="cycle-current" aria-hidden="true"></div><div class="cycle-beacon" aria-hidden="true"></div><span aria-hidden="true" class="cycle-arrow arrow-top"></span><span aria-hidden="true" class="cycle-arrow arrow-right"></span><span aria-hidden="true" class="cycle-arrow arrow-bottom"></span><span aria-hidden="true" class="cycle-arrow arrow-left"></span>
+      <div class="cycle-orbit" aria-hidden="true"></div><div class="cycle-current" aria-hidden="true"></div><div class="cycle-beacon" aria-hidden="true"></div>
       <div class="cycle-verb" aria-hidden="true">${centers}</div>${points}</div>
-      </div><figcaption class="cycle-caption"><span>サービスを選んで役割を見る</span><div class="cycle-actions"><button class="cycle-play" type="button" hidden aria-pressed="false"><span aria-hidden="true">▶</span> <span data-play-label>一周再生</span></button><button class="cycle-motion" type="button" hidden><span aria-hidden="true">Ⅱ</span> <span data-motion-label>動きを止める</span></button></div></figcaption></figure>
+      </div><figcaption class="cycle-caption">${routes}</figcaption></figure>
     <div class="cycle-panels">${panels}</div></fieldset></header>`;
 }

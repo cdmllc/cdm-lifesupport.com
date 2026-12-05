@@ -1,4 +1,5 @@
-/* システム開発の4つの仕事。選択は標準のラジオボタンで、動きと一周再生を個別に操作できる。 */
+/* システム開発の4つの仕事。自動で次のサービスへ光を渡し、各項目は標準のラジオボタンで直接選べる。 */
+html:not(.js-ready) {scroll-behavior:auto}
 .cycle-opening {
   --paper:#06192e;--type:#f6fbff;--copy:#d3e2ee;--spot:#91dcff;
   display:block;background:radial-gradient(ellipse at 79% 44%,#082240 0%,#06192e 59%,#061729 100%);
@@ -19,18 +20,21 @@
 .cycle-ribbon {position:absolute;inset:0}
 .cycle-material img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
 .cycle-orbit {position:absolute;inset:3.8%;border-radius:50%;background:repeating-conic-gradient(from 2deg,#7dc6ed8c 0deg .6deg,transparent .6deg 5deg);mask-image:radial-gradient(closest-side,transparent 98.7%,#000 99%);pointer-events:none}
-.cycle-current {position:absolute;inset:5.6%;border-radius:50%;pointer-events:none;background:conic-gradient(from 10deg,transparent 0 38deg,#2795de80 62deg,#86eaff 84deg,#fff 87deg,transparent 88deg 226deg,#59c9ffad 252deg,#c7f8ff 260deg,transparent 261deg);mask-image:radial-gradient(closest-side,transparent 98%,#000 98.7%)}
-.cycle-beacon {--angle:var(--cycle-angle,-45deg);position:absolute;inset:4.9%;border-radius:50%;transform:rotate(var(--angle));pointer-events:none}
-.cycle-beacon::before {content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -50deg,transparent 0deg,#55caff 42deg,#fff 50deg,transparent 51deg);mask-image:radial-gradient(closest-side,transparent 98%,black 98.5%)}
-.cycle-beacon::after {content:"";position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 9px 3px #71d4ff}
+/* 四隅のラベルの中心を通る軌道。上方向を0度として時計回りに進む。 */
+.cycle-figure {--cycle-angle:-45deg}
 #cycle-site:checked~.cycle-figure {--cycle-angle:45deg}
 #cycle-lp:checked~.cycle-figure {--cycle-angle:135deg}
 #cycle-base:checked~.cycle-figure {--cycle-angle:225deg}
-.cycle-arrow {position:absolute;width:clamp(9px,2.7cqi,16px);height:clamp(9px,2.7cqi,16px);border-top:3px solid #fff;border-right:3px solid #fff;filter:drop-shadow(0 1px 3px #05274c);pointer-events:none}
-.arrow-top {left:50%;top:10%;transform:translate(-50%,-50%) rotate(45deg)}
-.arrow-right {right:10%;top:50%;transform:translate(50%,-50%) rotate(135deg)}
-.arrow-bottom {left:50%;bottom:10%;transform:translate(-50%,50%) rotate(225deg)}
-.arrow-left {left:10%;top:50%;transform:translate(-50%,-50%) rotate(315deg)}
+.cycle-current,.cycle-beacon {position:absolute;inset:11%;border-radius:50%;pointer-events:none}
+.cycle-current {transform:rotate(var(--cycle-angle))}
+.cycle-current::before,.cycle-beacon::before {content:"";position:absolute;inset:0;border-radius:inherit;mask-image:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.cycle-current::before {background:conic-gradient(#a9f2ff 0deg,#62cdee 44deg,#9be4ff 90deg,transparent 90.5deg);filter:drop-shadow(0 0 4px #287da7)}
+.cycle-current::after,.cycle-beacon::after {content:"";position:absolute;width:clamp(10px,2.7cqi,15px);height:clamp(10px,2.7cqi,15px);border:solid #d9faff;border-width:3px 3px 0 0;box-sizing:border-box}
+.cycle-current::after {left:85.35%;top:14.65%;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(0 1px 3px #082949)}
+.cycle-beacon {opacity:0;transform:rotate(var(--cycle-angle));filter:drop-shadow(0 0 4px #53d4ff) drop-shadow(0 0 7px #3fc6ff)}
+.cycle-beacon::before {background:conic-gradient(from -38deg,transparent 0deg,#35c5ff 20deg,#f1ffff 37.5deg,transparent 38deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.cycle-beacon::after {left:50%;top:2px;transform:translate(-50%,-50%) rotate(45deg);border-color:white}
+.cycle-point.is-receiving {border-color:#adf5ff;background:#124b68;box-shadow:0 0 0 3px #57d8ff55,0 0 21px #2ab9f68c}
 .cycle-verb {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;color:white;pointer-events:none}
 .cycle-verb small {display:block;color:#aee3ff;font-size:clamp(10px,2.85cqi,15px);line-height:1.55;font-weight:700;letter-spacing:.045em}
 .cycle-verb strong {display:block;color:#fff;font-size:clamp(14px,4.85cqi,26px);line-height:1.3;letter-spacing:-.055em;text-shadow:0 2px 10px #05172c}
@@ -67,14 +71,14 @@
   color:#09263b;background:#e4f9ff;border-color:white;box-shadow:0 0 0 3px #66d8ff61,0 0 24px #5fd4ff77;
 }
 #cycle-gate:checked~.cycle-figure .point-gate .cycle-number,#cycle-site:checked~.cycle-figure .point-site .cycle-number,#cycle-lp:checked~.cycle-figure .point-lp .cycle-number,#cycle-base:checked~.cycle-figure .point-base .cycle-number {color:#21617e}
-#cycle-gate:focus-visible~.cycle-figure .point-gate,#cycle-site:focus-visible~.cycle-figure .point-site,#cycle-lp:focus-visible~.cycle-figure .point-lp,#cycle-base:focus-visible~.cycle-figure .point-base,.cycle-control a:focus-visible,.cycle-play:focus-visible,.cycle-motion:focus-visible {outline:3px solid #fff;outline-offset:4px}
-.cycle-figure .cycle-caption {position:static;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;color:#c5ddec;background:none;font-size:12px;letter-spacing:0;text-align:center}
-.cycle-actions {display:flex;align-items:center;justify-content:center;gap:8px}
-.cycle-play,.cycle-motion {display:inline-flex;gap:.6em;align-items:center;border:1px solid #55819e;background:#0d2a42;color:white;min-height:36px;padding:4px 13px;border-radius:40px;font-size:12px;font-weight:700}
-.cycle-motion {background:transparent;border-color:transparent;color:#b5dbf0;padding-inline:7px}
-.cycle-play[hidden],.cycle-motion[hidden] {display:none}
-.cycle-panels {grid-area:2/1;align-self:end;min-width:0;margin:18px 0 clamp(24px,3vw,47px) clamp(25px,3.1vw,48px);border-top:1px solid #5586a3}
-.cycle-detail {padding-top:16px;color:#e1eef7}
+#cycle-gate:focus-visible~.cycle-figure .point-gate,#cycle-site:focus-visible~.cycle-figure .point-site,#cycle-lp:focus-visible~.cycle-figure .point-lp,#cycle-base:focus-visible~.cycle-figure .point-base,.cycle-control a:focus-visible {outline:3px solid #fff;outline-offset:4px}
+.cycle-figure .cycle-caption {position:static;display:grid;place-items:center;margin:0;padding:0;min-height:30px;background:none;color:#c5deed;font-size:clamp(12px,1.1vw,15px);letter-spacing:0;text-align:center}
+.cycle-route {display:none;white-space:nowrap}
+.cycle-route strong {color:#dbf7ff}
+.cycle-route-arrow {position:relative;display:inline-block;vertical-align:middle;width:clamp(31px,4vw,58px);height:2px;margin:0 .85em;background:#6caecc}
+.cycle-route-arrow::after {content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-top:2px solid #aaeaff;border-right:2px solid #aaeaff;transform:translateY(-50%) rotate(45deg)}
+.cycle-panels {grid-area:2/1;display:grid;align-self:end;min-width:0;margin:18px 0 clamp(24px,3vw,47px) clamp(25px,3.1vw,48px);border-top:1px solid #5586a3}
+.cycle-detail {grid-area:1/1;transition-property:none;visibility:hidden;pointer-events:none;padding-top:16px;color:#e1eef7}
 .cycle-detail-name {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;color:white}
 .cycle-detail-name>span {color:#95d7f8;font:700 13px/1.4 var(--display);white-space:nowrap}
 .cycle-detail h2 {color:white;font-size:clamp(18px,1.8vw,26px);line-height:1.4;letter-spacing:-.04em}
@@ -83,21 +87,23 @@
 .cycle-detail .cycle-handoff {color:#d7e7f2;margin-top:7px}
 .cycle-handoff strong {display:block;color:#9de0ff}
 .cycle-link {display:inline-flex;align-items:center;gap:9px;min-height:40px;color:#fff;font-weight:700;text-underline-offset:4px;font-size:14px}
-.cycle-verb [data-cycle],.cycle-detail {display:none}
-#cycle-gate:checked~* [data-cycle="gate"],#cycle-site:checked~* [data-cycle="site"],#cycle-lp:checked~* [data-cycle="lp"],#cycle-base:checked~* [data-cycle="base"] {display:block}
-@media (hover:hover){.cycle-point:hover,.cycle-play:hover,.cycle-motion:hover {background:#204663}.cycle-index:hover,.cycle-link:hover {color:#99e2ff}}
+.cycle-verb [data-cycle] {display:none}
+#cycle-gate:checked~* [data-cycle="gate"],#cycle-site:checked~* [data-cycle="site"],#cycle-lp:checked~* [data-cycle="lp"],#cycle-base:checked~* [data-cycle="base"] {display:block;visibility:visible;pointer-events:auto}
+@media (hover:hover){.cycle-point:hover {background:#204663}.cycle-index:hover,.cycle-link:hover {color:#99e2ff}}
 @media (prefers-reduced-motion:no-preference) {
-  .cycle-beacon {transition:transform .85s cubic-bezier(.25,.8,.32,1)}
+  .is-transferring .cycle-beacon {opacity:1;animation:cycle-pass var(--travel-time) cubic-bezier(.42,0,.34,1) both}
+  @keyframes cycle-pass {to{transform:rotate(calc(var(--cycle-angle) + 90deg))}}
+  .is-transferring .cycle-route-arrow::before {content:"";position:absolute;left:0;top:-2px;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 6px #7de2ff;animation:cycle-pass-caption var(--travel-time) cubic-bezier(.42,0,.34,1) both}
+  @keyframes cycle-pass-caption {to{left:calc(100% - 5px)}}
   .cycle-detail,.cycle-verb [data-cycle]{animation:cycle-show .29s ease-out both}
   @keyframes cycle-show {from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
   .cycle-control[data-motion] .cycle-ribbon {animation:ribbon-tilt 7.2s ease-in-out infinite}
   .cycle-control[data-motion] .cycle-ribbon img {animation:cycle-turn 14s linear infinite}
-  .cycle-control[data-motion] .cycle-current {animation:cycle-turn 4.8s linear infinite}
   .cycle-control[data-motion] .cycle-confirm {animation:confirm-date 3.2s ease-in-out infinite}
   .cycle-control[data-motion] .cycle-masthead {animation:reveal-page 3.8s ease-in-out infinite;transform-origin:left}
   .cycle-control[data-motion] .cycle-pointer {animation:choose-offer 3s ease-in-out infinite}
   .cycle-control[data-motion] .cycle-deal {animation:advance-deal 4s ease-in-out infinite}
-  .cycle-control[data-motion="paused"] :is(.cycle-ribbon,.cycle-ribbon img,.cycle-current,.cycle-confirm,.cycle-masthead,.cycle-pointer,.cycle-deal) {animation-play-state:paused}
+  .cycle-control[data-motion="paused"] :is(.cycle-ribbon,.cycle-ribbon img,.cycle-confirm,.cycle-masthead,.cycle-pointer,.cycle-deal) {animation-play-state:paused}
   @keyframes cycle-turn {to{transform:rotate(360deg)}}
   @keyframes ribbon-tilt {0%,100%{transform:perspective(820px) rotateX(11deg) rotateY(-9deg)}50%{transform:perspective(820px) rotateX(-6deg) rotateY(11deg)}}
   @keyframes confirm-date {0%,55%,100%{transform:none}70%{transform:translateY(-.36em) scale(1.13)}83%{transform:translateY(.03em) scale(.98)}}
@@ -119,10 +125,10 @@
   .cycle-opening .opening-lead {margin-top:10px;line-height:1.72}
   .cycle-figure {order:1;padding:0 10px;align-self:stretch}
   .cycle-wheel {width:min(100%,440px)}
-  .cycle-figure .cycle-caption {font-size:11px}
+  .cycle-figure .cycle-caption {font-size:12px}
   .cycle-panels {order:2;align-self:stretch;margin:15px 20px 16px}
   .cycle-detail {padding-top:12px}
   .cycle-point {font-size:clamp(11px,3.4cqi,16px)}
   .cycle-index {font-size:13px;margin-top:2px}
 }
-@media (prefers-reduced-motion:reduce){.cycle-point{transition:none}.cycle-motion{display:none}}
+@media (prefers-reduced-motion:reduce){.cycle-point{transition:none}}

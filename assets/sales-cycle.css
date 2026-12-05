@@ -1,0 +1,87 @@
+/* システム開発の4つの仕事。選択は標準のラジオボタンで、再生だけをスクリプトが担当する。 */
+.cycle-opening {
+  --paper:#06192e;--type:#f6fbff;--copy:#d3e2ee;--spot:#91dcff;
+  display:block;background:radial-gradient(ellipse at 79% 44%,#082240 0%,#06192e 59%,#061729 100%);
+  border-top:3px solid #3d9bca;
+}
+.cycle-control {border:0;padding:0;margin:0;min-width:0;position:relative;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);grid-template-rows:auto 1fr;align-items:start}
+.cycle-control legend,.cycle-radio {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+.cycle-control .opening-text {grid-area:1/1;padding:clamp(25px,3.1vw,48px) 0 0 clamp(25px,3.1vw,48px);align-self:start}
+.cycle-opening h1 {font-size:clamp(31px,10.8cqi,62px);line-height:1.23}
+.cycle-opening .opening-label {margin-bottom:13px}
+.cycle-opening .opening-lead {margin-top:15px;line-height:1.85}
+.cycle-index {display:inline-flex;align-items:center;gap:.7em;min-height:40px;margin-top:8px;padding:0;color:#b6e5ff;background:none;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:700}
+.cycle-index svg,.cycle-link svg {width:16px;height:16px}
+.cycle-figure {grid-area:1/2/3/3;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:15px clamp(15px,2.4vw,35px) 17px}
+.cycle-opening .cycle-map {position:relative;display:grid;place-items:center;min-height:0;aspect-ratio:auto;overflow:visible;background:none;padding:0}
+.cycle-wheel {width:min(100%,520px);aspect-ratio:1;isolation:isolate;position:relative;container-type:inline-size}
+.cycle-material {position:absolute;inset:0;overflow:hidden;mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 75%)}
+.cycle-material img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.cycle-orbit {position:absolute;inset:3.8%;border-radius:50%;background:repeating-conic-gradient(from 2deg,#7dc6ed8c 0deg .6deg,transparent .6deg 5deg);mask-image:radial-gradient(closest-side,transparent 98.7%,#000 99%);pointer-events:none}
+.cycle-beacon {--angle:var(--cycle-angle,-45deg);position:absolute;inset:4.9%;border-radius:50%;transform:rotate(var(--angle));pointer-events:none}
+.cycle-beacon::before {content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -50deg,transparent 0deg,#55caff 42deg,#fff 50deg,transparent 51deg);mask-image:radial-gradient(closest-side,transparent 98%,black 98.5%)}
+.cycle-beacon::after {content:"";position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 9px 3px #71d4ff}
+#cycle-site:checked~.cycle-figure {--cycle-angle:45deg}
+#cycle-lp:checked~.cycle-figure {--cycle-angle:135deg}
+#cycle-base:checked~.cycle-figure {--cycle-angle:225deg}
+.cycle-arrow {position:absolute;width:clamp(9px,2.7cqi,16px);height:clamp(9px,2.7cqi,16px);border-top:3px solid #fff;border-right:3px solid #fff;filter:drop-shadow(0 1px 3px #05274c);pointer-events:none}
+.arrow-top {left:50%;top:10%;transform:translate(-50%,-50%) rotate(45deg)}
+.arrow-right {right:10%;top:50%;transform:translate(50%,-50%) rotate(135deg)}
+.arrow-bottom {left:50%;bottom:10%;transform:translate(-50%,50%) rotate(225deg)}
+.arrow-left {left:10%;top:50%;transform:translate(-50%,-50%) rotate(315deg)}
+.cycle-verb {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;color:white}
+.cycle-verb small {display:block;color:#a9d8f2;font-size:clamp(10px,2.65cqi,14px);letter-spacing:.09em;font-weight:700}
+.cycle-verb strong {display:block;color:#fff;font-size:clamp(17px,5.55cqi,31px);line-height:1.45;letter-spacing:-.05em}
+.cycle-point {position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;max-width:47%;padding:4px clamp(6px,2.05cqi,12px);border:1px solid #a1c7e3;border-radius:3px;cursor:pointer;background:#0a233ceF;color:#fff;white-space:nowrap;line-height:1.35;box-shadow:0 4px 17px #00112388;font-size:clamp(12px,3.1cqi,17px);transition:background .2s,color .2s,box-shadow .2s}
+.cycle-point strong {font-weight:800;letter-spacing:-.035em}
+.cycle-number {font:700 .85em/1 var(--display);letter-spacing:.02em;color:#9acff1}
+.point-gate {top:22%;left:23%}.point-site {top:22%;left:77%}.point-lp {top:78%;left:77%}.point-base {top:78%;left:23%}
+#cycle-gate:checked~.cycle-figure .point-gate,#cycle-site:checked~.cycle-figure .point-site,#cycle-lp:checked~.cycle-figure .point-lp,#cycle-base:checked~.cycle-figure .point-base {
+  color:#09263b;background:#e4f9ff;border-color:white;box-shadow:0 0 0 3px #66d8ff61,0 0 24px #5fd4ff77;
+}
+#cycle-gate:checked~.cycle-figure .point-gate .cycle-number,#cycle-site:checked~.cycle-figure .point-site .cycle-number,#cycle-lp:checked~.cycle-figure .point-lp .cycle-number,#cycle-base:checked~.cycle-figure .point-base .cycle-number {color:#21617e}
+#cycle-gate:focus-visible~.cycle-figure .point-gate,#cycle-site:focus-visible~.cycle-figure .point-site,#cycle-lp:focus-visible~.cycle-figure .point-lp,#cycle-base:focus-visible~.cycle-figure .point-base,.cycle-control a:focus-visible,.cycle-play:focus-visible {outline:3px solid #fff;outline-offset:4px}
+.cycle-figure .cycle-caption {position:static;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;color:#c5ddec;background:none;font-size:12px;letter-spacing:0;text-align:center}
+.cycle-play {display:inline-flex;gap:.6em;align-items:center;border:1px solid #55819e;background:#0d2a42;color:white;min-height:36px;padding:4px 13px;border-radius:40px;font-size:12px;font-weight:700}
+.cycle-play[hidden] {display:none}
+.cycle-panels {grid-area:2/1;align-self:end;min-width:0;margin:18px 0 clamp(24px,3vw,47px) clamp(25px,3.1vw,48px);border-top:1px solid #5586a3}
+.cycle-detail {padding-top:16px;color:#e1eef7}
+.cycle-detail-name {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;color:white}
+.cycle-detail-name>span {color:#95d7f8;font:700 13px/1.4 var(--display);white-space:nowrap}
+.cycle-detail h2 {color:white;font-size:clamp(18px,1.8vw,26px);line-height:1.4;letter-spacing:-.04em}
+.cycle-detail-name small {font-size:11px;color:#b2cfe0}
+.cycle-detail p {font-size:clamp(13px,1.03vw,15px);line-height:1.8;margin:9px 0 0}
+.cycle-detail .cycle-handoff {color:#d7e7f2;margin-top:7px}
+.cycle-handoff strong {display:block;color:#9de0ff}
+.cycle-link {display:inline-flex;align-items:center;gap:9px;min-height:40px;color:#fff;font-weight:700;text-underline-offset:4px;font-size:14px}
+.cycle-verb [data-cycle],.cycle-detail {display:none}
+#cycle-gate:checked~* [data-cycle="gate"],#cycle-site:checked~* [data-cycle="site"],#cycle-lp:checked~* [data-cycle="lp"],#cycle-base:checked~* [data-cycle="base"] {display:block}
+@media (hover:hover){.cycle-point:hover,.cycle-play:hover {background:#204663}.cycle-index:hover,.cycle-link:hover {color:#99e2ff}}
+@media (prefers-reduced-motion:no-preference) {
+  .cycle-beacon {transition:transform .85s cubic-bezier(.25,.8,.32,1)}
+  .cycle-detail,.cycle-verb [data-cycle]{animation:cycle-show .29s ease-out both}
+  @keyframes cycle-show {from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .cycle-control.is-playing .cycle-orbit {animation:cycle-turn 12s linear infinite}
+  @keyframes cycle-turn {to{transform:rotate(360deg)}}
+}
+@media (max-width:900px) and (min-width:721px) {
+  .cycle-control {grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+  .cycle-control .opening-text {padding-left:22px}
+  .cycle-panels {margin-left:22px}
+  .cycle-figure {padding:8px 7px}
+}
+@media (max-width:720px) {
+  .cycle-control {display:flex;flex-direction:column;align-items:stretch}
+  .cycle-control .opening-text {align-self:stretch;padding:21px 20px 0}
+  .cycle-opening h1 {font-size:clamp(30px,10cqi,44px)}
+  .cycle-opening .opening-label {margin-bottom:7px}
+  .cycle-opening .opening-lead {margin-top:10px;line-height:1.72}
+  .cycle-figure {order:1;padding:0 10px;align-self:stretch}
+  .cycle-wheel {width:min(100%,440px)}
+  .cycle-figure .cycle-caption {font-size:11px}
+  .cycle-panels {order:2;align-self:stretch;margin:15px 20px 16px}
+  .cycle-detail {padding-top:12px}
+  .cycle-point {font-size:clamp(11px,3.4cqi,16px)}
+  .cycle-index {font-size:13px;margin-top:2px}
+}
+@media (prefers-reduced-motion:reduce){.cycle-point{transition:none}}

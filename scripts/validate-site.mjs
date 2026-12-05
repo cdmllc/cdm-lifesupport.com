@@ -111,6 +111,25 @@ for (const [key, artwork, destination] of [
 }
 assert(!home.match(/(?:神奈川県|平塚市)を拠点/), 'トップの代表紹介に拠点の前置きを入れない');
 assert(!documents.get('message.html').match(/(?:神奈川県|平塚市)を拠点/), '代表メッセージに拠点の前置きを入れない');
+const entryPoints = {
+  'business-systems.html':'systems', 'sales.html':'sales', 'promotion.html':'retail',
+  'systems.html':'base', 'gate.html':'gate', 'website.html':'website', 'lp.html':'lp', 'manual.html':'manual'
+};
+for(const [file,kind] of Object.entries(entryPoints)){
+  const html = documents.get(file);
+  assert(html.includes(`class="service-opening opening-${kind}`) && html.includes('class="opening-figure'), file + ' に業務別の表紙がある');
+  assert(/class="opening-primary[^"]*" href="#[^"]+"/.test(html), file + ' の冒頭から依頼範囲に進める');
+}
+const cycleStages = [['gate','gate'],['site','website.html'],['lp','lp.html'],['base','systems.html']];
+for(const [key,href] of cycleStages){
+  assert(systemHub.includes(`for="cycle-${key}"`),key+' を循環図で選べる');
+  const detail=systemHub.match(new RegExp(`<article id="cycle-detail-${key}"[\\s\\S]*?</article>`));
+  assert(detail && detail[0].includes(`href="${href}"`),key+' の循環図からサービスに進める');
+}
+assert(systemHub.includes('次のアポ獲得へ'),'顧客管理から次の開拓につながる');
+const before = (html,first,second) => html.indexOf(first) >= 0 && html.indexOf(first) < html.indexOf(second);
+assert(before(home,'id="work-heading"','id="field-cases"'),'トップで3事業の仕事内容が実例より先に出る');
+assert(before(documents.get('lp.html'),'id="scope"','id="lp-example"'),'LP制作は範囲と料金の後に制作例を掲載');
 const directory = documents.get('fieldwork.html');
 for (const guide of guides) {
   const file = 'work-' + guide.key + '.html';

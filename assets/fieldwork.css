@@ -45,3 +45,18 @@
   .work-tool th,.work-tool td {padding:11px 9px}
 }
 @media(prefers-reduced-motion:reduce){.field-art[aria-busy=true]::after{animation:none}}
+.field-art {aspect-ratio:2.05}
+.field-art-operations {background:radial-gradient(ellipse at center,#4c83a6,#1e4767)}
+.field-art-operations img {object-fit:contain;object-position:center}
+.field-main-link {display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-bottom:10px;color:#075b98;font-size:14px;font-weight:700}
+.work-overview.work-context {grid-template-columns:1fr}
+@media(max-width:760px){
+  .field-card {display:block}
+  .field-art {height:auto;aspect-ratio:2.6}
+  .field-art img {object-position:center 44%}
+  .field-art-operations img {object-position:center}
+}
+.field-guides {border-top:1px solid #d8e3ec}
+.field-guides summary {cursor:pointer;font-weight:700;font-size:13px;color:#375568;padding:10px 0}
+.field-guides :focus-visible {outline:2px solid #075b98;outline-offset:2px}
+.field-photo-note {position:absolute;bottom:6px;right:6px;background:#0d223bd9;color:#fff;padding:1px 6px;border-radius:2px;font-size:10px}

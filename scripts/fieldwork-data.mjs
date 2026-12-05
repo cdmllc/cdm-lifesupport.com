@@ -1,8 +1,8 @@
 // 仕事別の相談ガイド。確認例は、特定の顧客の実績や確約する納品物とは区別して示す。
 export const fields = [
-  { key:'operations', name:'システム', url:'business-systems.html', art:'operations', intro:'紹介者への報告、案件の進捗、入金の確認、担当交代を支える手順づくり。' },
-  { key:'sales', name:'営業代行', url:'sales.html', art:'sales', intro:'商材への理解から、新規開拓、商談、自社チームへの引き継ぎまで。' },
-  { key:'promotion', name:'販促支援', url:'promotion.html', art:'promotion', intro:'出店前の準備から、店頭での接客、スタッフの役割、撤収後の振り返りまで。' }
+  { key:'operations', name:'システム', url:'business-systems.html', art:'operations', intro:'顧客・案件を管理するシステム、商品を紹介するLP、商談のアポ獲得まで。営業に必要な仕組みを整えます。' },
+  { key:'sales', name:'営業代行', url:'sales.html', art:'sales', intro:'商材を理解し、見込み客を探して商談へ。現場で得た提案の進め方を御社のチームに引き継ぎます。' },
+  { key:'promotion', name:'販促支援', url:'promotion.html', art:'promotion', intro:'量販店や催事会場でお客様に声をかけ、商品をご案内。スタッフの配置から開催後の振り返りまで支えます。' }
 ];
 
 export const guides = [

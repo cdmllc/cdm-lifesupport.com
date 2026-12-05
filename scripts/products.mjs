@@ -67,6 +67,7 @@ export const productList = () => `<div class="product-list">${products.map(item 
 const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile) :
   section('このサービスで整えること',`<div class="prose">${paras([item.intro])}</div>`)+
   section('料金と基本範囲',`<div class="product-plan"><div class="product-plan-price"><span class="small-label">基本料金</span><strong>${item.price}</strong><span>${item.tax}</span></div><div><h3>基本プランに含む内容</h3>${list(item.scope)}</div></div><p class="note">作業範囲・素材・公開環境などを購入前に確認し、正式な費用と納期をご案内します。範囲外の作業は着手前に別途お見積もりします。</p>`,{id:'scope',tone:'soft'})+
+  (item.key==='lp' ? section('パソコンとスマホで見る制作例',`<figure class="sample-devices" data-media-frame><picture><source media="(max-width:720px)" srcset="assets/company/hero-landing-small.webp?v=2"><img src="assets/company/hero-landing-wide.webp?v=2" width="1500" height="860" alt="CDM BASEの紹介ページをパソコンとスマホで開いた画面。" loading="lazy"></picture><figcaption>CDM BASEの販売ページ。商品説明から料金・申込みまでを1ページにまとめています。 <a href="base/">実際のページを見る →</a></figcaption></figure>`,{id:'lp-example'}) : '')+
   section('納品物と対象外',`<div class="product-detail-grid"><div><h3>納品物</h3>${list(item.deliverables)}</div><div><h3>基本料金に含まない内容</h3>${list(item.exclusions)}</div></div><p class="note">${item.caution}</p>`)+
   section('ご相談から納品まで',rows([['事前相談',`${item.prep.join('、')}を伺います。`],['範囲と条件の確認','仕様、作業範囲、費用、納期、納品方法をすり合わせます。'],['制作・確認','合意した内容に沿って制作し、表示・動作・記載内容を確認します。'],['修正・納品','合意した範囲内で修正し、最終確認後に納品します。']]),{tone:'soft'})+
   // HP・LPから CDM GATE（アポ獲得代行）へつなぐ欄。2026-12-05 本人「HPとLPの制作にも繋げたいね」

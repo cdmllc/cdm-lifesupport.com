@@ -36,29 +36,3 @@ export function catalogHero() {
     </div></div>
   </section>`.replace(/\n[ \t]+/g, '\n');
 }
-
-const detailArt = {
-  'gate.html': ['gate', 'CDM GATE', 'アポ獲得代行', [['#roles','お客様とCDMの役割'],['#faq','よくある質問']]],
-  'website.html': ['front', 'CDM FRONT', 'ホームページ制作', [['#scope','制作範囲と料金'],['lp.html','LP制作と比較']]],
-  'lp.html': ['front', 'CDM FRONT', 'LP制作', [['#scope','制作範囲と料金'],['website.html','ホームページ制作と比較']]],
-  'systems.html': ['base', 'CDM BASE', '紹介営業の顧客管理', [['base/','製品の実画面を見る'],['#base-price','料金を確認']]],
-  'manual.html': ['manual', '業務マニュアル作成', '手順書・チェックリスト', [['#manual-delivery','納品物を確認'],['#manual-price','分析と制作の料金']]]
-};
-
-const coverHeadings = {
-  'website.html': '会社の仕事が伝わる、<br>ホームページを。',
-  'lp.html': '一つの商材の魅力を、<br>一枚のページに。',
-  'systems.html': '紹介が続く、<br>顧客管理を。',
-  'manual.html': '現場の手順を、<br>引き継げる形に。'
-};
-
-export function productHero(file, page, title) {
-  const item = detailArt[file];
-  if (!item) return `<div class="page-hero"><h1>${title}</h1><p>${page.lead}</p></div>`;
-  const [key, name, type, links] = item;
-  const art = key === 'manual' ? 'assets/products/manual.jpg' : `assets/series/${key}.webp`;
-  const image = file === 'lp.html'
-    ? '<picture class="lp-example"><source media="(max-width:650px)" srcset="assets/company/hero-landing-small.webp?v=2"><img src="assets/company/hero-landing-wide.webp?v=2" width="1500" height="860" alt="制作例。CDM BASEの紹介ページをパソコンとスマートフォンで開いた画面。" decoding="async"></picture>'
-    : `<img src="${art}" width="${key === 'manual' ? 880 : 1250}" height="${key === 'manual' ? 780 : 925}" alt="" decoding="async">`;
-  return `<div class="page-hero service-cover"><div><p class="cover-brand">${name}${name.startsWith('CDM') ? `<small>${type}</small>` : ''}</p><h1>${coverHeadings[file] || title}</h1><p class="cover-lead">${page.lead}</p><div class="cover-links">${links.map(([url,label]) => link(url,label)).join('')}</div></div><figure class="cover-figure" data-media-frame>${image}<figcaption>${type}</figcaption></figure></div>`;
-}

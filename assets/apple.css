@@ -318,3 +318,7 @@ p,li,dd,dt,span,small,em{word-break:auto-phrase;text-wrap:pretty;line-break:stri
 /* 代表写真の名前が写真に隠れないように（拡大の動きをやめる） */
 .message-grid figure{overflow:visible}
 .message-grid figure img{transform:none!important}
+
+/* 大きな見出しは明朝（2026-12-05 本人「のっぺりした字体直して」「明朝体」）。本文・小見出し・数字はゴシックのまま */
+:root{--serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+main h1,main h2{font-family:var(--serif);font-weight:800;letter-spacing:.01em}

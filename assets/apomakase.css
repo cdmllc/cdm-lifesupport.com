@@ -10,6 +10,9 @@
 .apo-chips li:first-child{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .apo-chips li:first-child small{color:rgba(255,255,255,.8)}
 .apo-offer .actions{display:flex;flex-wrap:wrap;gap:12px}
+.apo-promise{margin-top:16px;font-size:15px;font-weight:600}
+.apo-promise b{color:var(--accent)}
+.apo-lead{margin-top:12px;font-size:clamp(16px,1.4vw,18px)}
 
 .apo-calendar{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.08)}
 .apo-calendar-head{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:#1d1d1f;color:#f5f5f7;font-size:14px;font-weight:700}

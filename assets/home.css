@@ -258,7 +258,7 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 .home-label {color:#38636c}
 .home-pillars {background:linear-gradient(125deg,#e9efec,#f4f4ee 65%);padding-block:clamp(50px,7.1vw,108px)}
 .home-pillars h2 {margin-bottom:clamp(22px,3.2vw,50px)}
-.pillar-pair {gap:clamp(12px,2.1vw,32px);align-items:start}
+.pillar-pair {gap:clamp(12px,2.1vw,32px)}
 .pillar-panel,.pillar-panel:last-child {--pillar:#275d65;border:1px solid #c0ceca;padding:0;background:#fffefa}
 .pillar-panel:last-child {--pillar:#845331}
 .pillar-plate {position:relative;isolation:isolate;overflow:hidden;background:#103243;aspect-ratio:2.4}
@@ -273,6 +273,14 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 .pillar-body details {margin-top:12px;padding-top:0}
 .pillar-body summary {padding-block:11px;color:#375251}
 .pillar-body details[open] ul {padding-left:18px;margin:0 0 4px}
+@media (width > 720px) {
+  /* 横並びのとき、写真・説明・リンク・詳細の各行を左右で共有する。 */
+  .pillar-pair {row-gap:0}
+  .pillar-panel,.pillar-body {display:grid;grid-template-rows:subgrid}
+  .pillar-panel {grid-row:span 4}
+  .pillar-body {grid-row:span 3}
+  .pillar-links {align-content:start}
+}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .pillar-panel:focus-within .pillar-plate img,.pillar-panel:hover .pillar-plate img {transform:scale(1.035)}
 }

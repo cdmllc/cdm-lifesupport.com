@@ -2,6 +2,11 @@ CDM公式サイト
 ドメイン: cdm-lifesupport.com
 公開ファイル: TOP・事業・商品・会社・採用等の35ページ＋404.html
 
+新しいページの公開URL
+トップページは https://cdm-lifesupport.com/ に統一します。
+下層ページには /company や /contact のように内容が分かる短い名前を付け、個別に共有できるようにします。
+サイト内リンク、正規URL、サイトマップにはこの表記を使います。.html、/index、/index.html で終わる旧URLは対応する短いURLへ転送します。
+
 更新方法:
 本文: scripts/content.mjs / scripts/products.mjs（商品一覧と制作・業務支援の詳細）
 共通パーツ: scripts/ui.mjs / scripts/build-site.mjs
@@ -30,7 +35,7 @@ node scripts/check-public-urls.mjs が止めます。商品の料金の控えは
 GitHub Pagesで公開する場合:
 1. GitHubで公開リポジトリを作成
 2. index.htmlをアップロード
-3. Settings → Pages → Deploy from a branch → main / root
+3. Settings → Pages で GitHub Actions を選び、.github/workflows/pages.yml の検査を通して公開
 4. Custom domainに cdm-lifesupport.com を設定
 5. ドメイン管理会社のDNSでGitHub Pagesの指定レコードを設定
 

@@ -302,6 +302,44 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 .door-card p:not(.door-kind) {font-size:14px;line-height:1.85;color:#37494c}
 .door-go {display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:17px;border-top:1px solid #a1afaa;color:var(--brand-ink)}
 .door-go span {font-size:21px}
+.first-step-jump {min-height:44px;color:#244e57;text-decoration:underline;text-underline-offset:.3em}
+.first-step {
+  display:grid;
+  grid-template-columns:minmax(0,.76fr) minmax(0,1.3fr);
+  grid-template-areas:"intro cases" "consult cases";
+  grid-template-rows:auto 1fr;
+  gap:24px clamp(30px,5vw,74px);
+  margin-top:clamp(36px,5.5vw,80px);
+  padding:clamp(24px,3.5vw,54px);
+  border-top:3px solid #375d61;
+  background:#edf1eb;
+  color:#193d46;
+}
+.first-step:focus-visible,.first-step a:focus-visible,.first-step-jump:focus-visible {outline:3px solid #226377;outline-offset:3px}
+.first-step-intro {grid-area:intro}
+.first-step-intro h3 {margin:0 0 14px;font:700 clamp(26px,3vw,44px)/1.42 var(--home-serif);letter-spacing:-.045em}
+.first-step p {margin:0;color:#374b4f;font-size:15px;line-height:1.85}
+.first-step-list {grid-area:cases;display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.first-step-list li {padding-bottom:16px;border-bottom:1px solid #adbfba}
+.first-step-list li:last-child {padding-bottom:0;border:0}
+.first-step-list h4 {margin:0 0 5px;color:#193d46;font-size:clamp(17px,1.45vw,22px);line-height:1.55;font-weight:700}
+.first-step-link,.first-step-link:visited {display:inline-flex;align-items:baseline;gap:0 9px;flex-wrap:wrap;min-height:44px;padding:11px 0 5px;line-height:1.55;color:#214d59}
+.first-step-link b {font:700 16px/1.5 Georgia,serif;white-space:nowrap}
+.first-step-link span {font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+.first-step-link i {font-style:normal}
+.first-step-consult {grid-area:consult;align-self:start;border-top:1px solid #adbfba;padding-top:16px}
+.first-step-consult p {font-size:14px}
+.first-step-consult .home-link {min-height:44px;color:#214d59;text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:850px) {
+  .first-step {grid-template-columns:1fr;grid-template-areas:"intro" "cases" "consult";grid-template-rows:auto;gap:22px}
+  .first-step-intro h3 br {display:none}
+}
+@media (max-width:480px) {
+  .first-step {padding:22px 16px}
+  .first-step-link {display:grid;grid-template-columns:1fr auto;column-gap:6px;width:100%}
+  .first-step-link b {grid-column:1/-1}
+  .first-step-list p {font-size:14px}
+}
 .home-stories {background:#e4edeb;padding-block:clamp(50px,6vw,88px)}
 .home-stories .stories-track {border-radius:0;background:#123342}
 .home-stories .story-slide {background:#143646;color:#fff;grid-template-columns:1.1fr 1fr}

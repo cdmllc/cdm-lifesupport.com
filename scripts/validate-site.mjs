@@ -125,6 +125,7 @@ assert(crm.includes('href="../gate/"') && gateLp.includes('href="../base/"'),'�
 assert(crm.includes('id="experience"') && crm.includes('href="../meeting/?s=base"'),'BASEの既存デモと相談予約を残す（予約は商材別の相談ページで受ける）');
 {const meeting=await readFile(resolve(root,'meeting/index.html'),'utf8');
  for(const [key,id] of Object.entries({gate:'AcZssZ0HIfid9qlLw6581X',base:'AcZssZ3GP7CVcp',front:'AcZssZ2fTifYSKy'})) assert(meeting.includes(key+':{id:"'+id),'相談ページは '+key+' の専用枠を開ける');
+ assert(/\bpriority:\s*\{/.test(meeting),'優先順位の相談にも、その相談で分かることを表示する');
 }
 for(const [dir,key] of [['gate','gate'],['front','front']]) assert((await readFile(resolve(root,dir+'/index.html'),'utf8')).includes('href="../meeting/?s='+key+'"'),dir+' の相談ボタンは商材別の相談ページへ進む');
 assert(gateLp.includes('id="guarantee"') && gateLp.includes('href="../meeting/?s=gate"') && !priceText.test(gateLp.replace(/<script[\s\S]*?<\/script>/g,'')),'GATEの既存LPで保証条件と面談予約を確認できる');
@@ -149,6 +150,11 @@ const salesPanel=home.match(/<article class="pillar-panel" id="select-sales">[\s
 assert(salesPanel.includes('href="promotion.html"') && salesPanel.includes('href="gate/"'),'催事とアポ獲得は営業代行に含まれる');
 const productNav=home.match(/<nav class="door-grid" aria-label="商品ページへ">[\s\S]*?<\/nav>/)[0];
 assert.deepEqual([...productNav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['base/#experience','gate/','front/'],'トップから既存LPを直接開く');
+const firstStep = home.match(/<section\b[^>]*\bid="first-step"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+assert(home.includes('href="#first-step"'),'商品一覧の入口から優先順位の案内へ進める');
+assert.deepEqual(new Set([...firstStep.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1])),
+  new Set(['front/#examples','base/#try-introduce','gate/#guarantee','meeting/?s=priority']),
+  '悩みが重なる場合は、制作例・紹介の実演・保証例・優先順位の相談へ直接進める');
 assert(!home.match(/(?:神奈川県|平塚市)を拠点/), 'トップの代表紹介に拠点の前置きを入れない');
 assert(!documents.get('message.html').match(/(?:神奈川県|平塚市)を拠点/), '代表メッセージに拠点の前置きを入れない');
 const entryPoints = {

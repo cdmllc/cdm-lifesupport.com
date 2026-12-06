@@ -1,0 +1,32 @@
+/* 商品名の手前に、公式サイトへのパンくずを添える。 */
+.product-crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  color: var(--muted, #575550);
+  font: 500 12px/1.5 var(--sans, sans-serif);
+}
+.product-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .25em;
+}
+.product-crumbs a:hover, .product-crumbs a:focus-visible { text-decoration-color: currentColor; }
+.product-crumbs [aria-hidden] { opacity: .65; }
+.hero-dateline .product-crumbs { flex: none; flex-wrap: nowrap; color: #d9e5df; }
+.hero-dateline .kicker { margin-left: auto; }
+.hero-dateline .gate-company-logo { display: inline-flex; align-items: center; }
+.hero-type .product-crumbs { margin-bottom: 10px; }
+.checkout > .product-crumbs { margin-bottom: 12px; }
+footer .product-home { display: inline-flex; align-items: center; min-height: 30px; }
+@media (max-width: 640px) {
+  .hero-dateline .gate-company-logo { display: none; }
+}
+@media (max-width: 520px) {
+  .product-crumbs { gap: 0 6px; font-size: 11px; }
+}

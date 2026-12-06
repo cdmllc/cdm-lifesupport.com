@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://cdm-lifesupport.com/base/apply/">
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="../base.css?v=09bd57d36d">
+  <link rel="stylesheet" href="../../assets/product-nav.css?v=7bc98e1254">
   <script defer src="./apply.js?v=20261205-product"></script>
 </head>
 <body class="application-page">
@@ -19,8 +20,11 @@
   <a class="back-product" href="../#price"><span aria-hidden="true">←</span> 製品ページに戻る</a>
 </div></header>
 <main id="main">
-  <section class="checkout section" id="apply" aria-labelledby="apply-title"><div class="wrap checkout-grid">
-    <div class="apply-intro"><p class="kicker"><i></i>オンライン申し込み</p><h1 id="apply-title">CDM BASEの<br>お申し込み</h1><p>プランと人数を選ぶと、初期費用を含むお支払総額を確認できます。ご希望の内容でお申し込みください。</p><ol class="apply-steps"><li>料金と契約内容を確認</li><li>カード決済または振込請求書を依頼</li><li>お支払い確認後、専用環境をご案内</li></ol><a class="quiet" href="../#booking">導入前に相談したい方へ <span aria-hidden="true">→</span></a></div>
+  <section class="checkout section" id="apply" aria-labelledby="apply-title">
+    <nav class="wrap product-crumbs" aria-label="パンくずリスト"><a href="/">CDM公式トップ</a><span aria-hidden="true">›</span><a href="../">CDM BASE</a><span aria-hidden="true">›</span><span aria-current="page">お申し込み</span></nav>
+    <div class="wrap checkout-grid">
+    <div class="apply-intro">
+      <p class="kicker"><i></i>オンライン申し込み</p><h1 id="apply-title">CDM BASEの<br>お申し込み</h1><p>プランと人数を選ぶと、初期費用を含むお支払総額を確認できます。ご希望の内容でお申し込みください。</p><ol class="apply-steps"><li>料金と契約内容を確認</li><li>カード決済または振込請求書を依頼</li><li>お支払い確認後、専用環境をご案内</li></ol><a class="quiet" href="../#booking">導入前に相談したい方へ <span aria-hidden="true">→</span></a></div>
     <div class="form-shell">
       <p id="form-fallback">ライト1名・月払いの場合、初期費用55,000円と初月利用料11,000円で初回66,000円、最低3か月の合計は88,000円です（すべて税込）。ほかのプラン・人数のお支払いも公式フォームで確認できます。<br><a class="quiet" href="https://cdm-base-apply.ceo-dac.workers.dev/">公式申込フォームを開く <span aria-hidden="true">↗</span></a></p>
       <form id="application" action="https://cdm-base-apply.ceo-dac.workers.dev/" method="post" hidden>
@@ -45,6 +49,6 @@
     </div>
   </div></section>
 </main>
-<footer><div class="wrap footer-inner"><p>販売・契約・請求　合同会社CDM</p><nav aria-label="フッター"><a href="/">合同会社CDM トップ</a><a href="/company">会社概要</a><a href="/privacy">プライバシーポリシー</a></nav></div></footer>
+<footer><div class="wrap footer-inner"><p>販売・契約・請求　合同会社CDM</p><nav aria-label="フッター"><a class="product-home" href="/">CDM公式トップ</a><a href="/company">会社概要</a><a href="/privacy">プライバシーポリシー</a></nav></div></footer>
 </body>
 </html>

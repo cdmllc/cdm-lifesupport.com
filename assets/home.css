@@ -354,6 +354,8 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 .home-stories .story-tools button {color:#244d59;background:#f6f9f5;border-color:#667d80}
 .home-stories .story-tools button[aria-disabled=true] {opacity:.58}
 .home-stories .story-tools button:hover:not([aria-disabled=true]) {background:#214657;color:white}
+.story-tools [data-story-playback]::before {content:"";width:12px;height:14px;border-inline:4px solid currentColor;box-sizing:border-box}
+.story-tools [data-story-playback][data-paused]::before {width:0;height:0;margin-left:3px;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
 .story-chapters:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,35rem);grid-column:1/-1;grid-row:1}
 .story-chapters button {position:relative;min-height:44px;padding:6px 3px 10px;border:0;border-bottom:1px solid #94aaa9;color:#39565e;background:transparent;font:inherit;font-size:clamp(12px,1.15vw,16px);font-weight:600;cursor:pointer}
 .story-chapters button::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#205363;transform:scaleX(0);transform-origin:left}

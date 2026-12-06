@@ -1,4 +1,4 @@
-// 事例は読者の操作で切り替える。スワイプ、ボタン、キーボードで同じ位置を示す。
+// 支援事例が見えている間だけ、1件ずつ自動で送る。
 const track = document.querySelector('.stories-track');
 if (track) {
   const slides = [...track.querySelectorAll('.story-slide')];
@@ -8,10 +8,34 @@ if (track) {
   const tools = track.nextElementSibling;
   const counter = tools.querySelector('.story-position');
   const buttons = [...tools.querySelectorAll('[data-story-step]')];
+  const playback = tools.querySelector('[data-story-playback]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const readingTime = 8000;
   let active = -1;
   let requested = null;
   let frame = 0;
+  let timer;
+  let inView = false;
+  let paused = reduced.matches;
+  let touching = false;
+
+  function schedule() {
+    clearTimeout(timer);
+    const focus = document.activeElement;
+    const readingLink = track.querySelector('a:focus, a:hover');
+    const usingKeyboard = focus !== playback && gallery.contains(focus) && focus.matches(':focus-visible');
+    if (paused || !inView || document.hidden || touching || readingLink || usingKeyboard) return;
+    timer = setTimeout(() => go((active + 1) % slides.length, true), readingTime);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    playback.toggleAttribute('data-paused', paused);
+    const label = paused ? '事例の自動送りを再生' : '事例の自動送りを一時停止';
+    playback.setAttribute('aria-label', label);
+    playback.title = label;
+    schedule();
+  }
 
   function left(index) {
     return slides[index].offsetLeft - slides[0].offsetLeft;
@@ -36,15 +60,21 @@ if (track) {
     });
   }
 
-  function go(index) {
+  function go(index, automatic = false) {
+    counter.setAttribute('aria-live', automatic ? 'off' : 'polite');
     requested = Math.min(Math.max(index, 0), slides.length - 1);
-    track.scrollTo({ left: left(requested), behavior: reduced.matches ? 'instant' : 'smooth' });
-    if (document.activeElement.closest('.story-slide')) track.focus({preventScroll:true});
+    const loop = automatic && requested === 0;
+    track.scrollTo({left:left(requested), behavior:reduced.matches || loop ? 'instant' : 'smooth'});
+    if (loop && !reduced.matches) track.animate([{opacity:.6}, {opacity:1}], {duration:300});
+    if (!automatic && track.contains(document.activeElement)) track.focus({preventScroll:true});
     showPosition();
+    schedule();
   }
 
   chapters.hidden = false;
   tools.hidden = false;
+  setPaused(paused);
+  playback.addEventListener('click', () => setPaused(!paused));
   choices.forEach(button => button.addEventListener('click', () => go(Number(button.dataset.storyTo))));
   buttons.forEach(button => button.addEventListener('click', () => {
     go((requested ?? active) + Number(button.dataset.storyStep));
@@ -57,21 +87,45 @@ if (track) {
     go(targets[event.key]);
     if (chapters.contains(event.target)) choices[requested ?? active].focus({preventScroll:true});
   });
-  track.addEventListener('pointerdown', () => { requested = null; }, {passive:true});
-  track.addEventListener('wheel', () => { requested = null; }, {passive:true});
+  function startManualScroll() {
+    requested = null;
+    counter.setAttribute('aria-live', 'polite');
+    schedule();
+  }
+  track.addEventListener('pointerdown', () => {
+    touching = true;
+    startManualScroll();
+  }, {passive:true});
+  function release() {
+    if (!touching) return;
+    touching = false;
+    schedule();
+  }
+  window.addEventListener('pointerup', release, {passive:true});
+  window.addEventListener('pointercancel', release, {passive:true});
+  track.addEventListener('wheel', startManualScroll, {passive:true});
   track.addEventListener('scroll', () => {
     if (!frame) frame = requestAnimationFrame(showPosition);
+    schedule();
   }, {passive:true});
+  gallery.addEventListener('focusin', schedule);
+  gallery.addEventListener('focusout', () => queueMicrotask(schedule));
+  for (const link of track.querySelectorAll('a')) {
+    link.addEventListener('pointerenter', schedule);
+    link.addEventListener('pointerleave', schedule);
+  }
+  reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true); });
+  document.addEventListener('visibilitychange', schedule);
   showPosition();
   new ResizeObserver(() => {
     track.scrollTo({left:left(requested ?? active),behavior:'instant'});
     showPosition();
   }).observe(track);
   const entrance = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    gallery.dataset.inView = '';
-    entrance.disconnect();
-  }, {threshold:0.15});
+    inView = entry.isIntersecting && entry.intersectionRatio >= .2;
+    if (inView) gallery.dataset.inView = '';
+    schedule();
+  }, {threshold:[0,.2]});
   gallery.dataset.storyReady = '';
   entrance.observe(track);
 }

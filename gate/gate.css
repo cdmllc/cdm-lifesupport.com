@@ -74,15 +74,6 @@
 .split li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .split li b { color: var(--forest); }
 
-/* 保証 */
-.guarantee-box { display: grid; grid-template-columns: auto 1fr; gap: clamp(18px, 3vw, 44px); align-items: center; padding: clamp(20px, 3vw, 40px); border: 2px solid var(--orange); background: var(--white); }
-.seal { display: grid; place-items: center; align-content: center; width: clamp(130px, 14vw, 170px); aspect-ratio: 1; border-radius: 50%; color: white; background: var(--orange); text-align: center; line-height: 1.25; }
-.seal small { font-size: 13px; font-weight: 700; }
-.seal strong { font-size: clamp(40px, 4.4vw, 56px); letter-spacing: -.04em; line-height: 1.1; }
-.seal strong span { font-size: .42em; margin-left: 2px; }
-.guarantee-box h3 { font-size: clamp(22px, 2.4vw, 32px); }
-.guarantee-box > div > p { margin-top: 8px; }
-
 /* 料金 */
 .price-cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); }
 .price-card { display: flex; flex-direction: column; padding: clamp(20px, 2.6vw, 34px); border: 1px solid var(--line); background: var(--white); }
@@ -134,7 +125,6 @@
   .chores, .means, .start-flow { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr); }
   .split > div:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
-  .guarantee-box { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .price-cards { grid-template-columns: minmax(0, 1fr); }
   .chores-answer .button { width: 100%; }
 }
@@ -200,7 +190,6 @@
 .hero .chip-average {flex-wrap:wrap; gap:4px 12px; padding:0; border:0; background:none}
 .hero .chip-average small {color:#cad9d2}
 .hero .chip-average strong {color:#e6eee8; font-size:clamp(18px,1.6vw,24px); letter-spacing:-.03em; line-height:1.35}
-.guarantee-fine {margin-top:14px; color:#6a6252; font:500 12px/1.7 var(--sans)}
 .calendar {
   align-self:center; margin:0; min-width:0; border:1px solid #ffffffbf; border-radius:8px;
   color:#17342e; overflow:hidden; background:#faf9f4; box-shadow:0 34px 75px #071b1a78;

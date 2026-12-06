@@ -395,6 +395,28 @@ body:has(#zoom[open]) { overflow: hidden; }
 .atlas-place i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff8e0; background: #ffcb76; box-shadow: 0 0 0 5px #edbd7345,0 0 0 9px #ebbf6b22,0 0 18px 3px #fbb96683; transition: transform .22s; }
 .atlas-place span { position: absolute; top: 82%; left: 50%; transform: translateX(-50%); background: #0a1a29ed; color: #fff1ce; border: 1px solid #b99c6d8c; white-space: nowrap; font: 650 13px/1.4 var(--sans); letter-spacing: .025em; padding: 6px 10px; border-radius: 3px; }
 .atlas-place b { color: #f0c786; font-weight: 500; }
+/* 地図が奥から開き、紹介の経路に沿って三つの目印に光が届く。 */
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-art { animation: atlas-arrival 1.45s cubic-bezier(.18,.7,.22,1) both; }
+  .signal-light path { animation-duration: 1.05s; animation-delay: .55s; animation-iteration-count: 1; }
+  .signal-light path + path { animation-delay: 1.6s; }
+  .atlas-place::before {
+    content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid #ffe5a5; box-shadow: 0 0 16px #f8bc61; pointer-events: none;
+    animation: atlas-ripple 1s ease-out var(--arrival, .42s) both;
+  }
+  .place-deal { --arrival: 1.52s; }
+  .place-result { --arrival: 2.55s; }
+  @keyframes atlas-arrival {
+    from { transform: perspective(850px) rotateX(14deg) scale(1.32); opacity: .55; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes atlas-ripple {
+    from { transform: scale(.45); opacity: 0; }
+    18% { opacity: .95; }
+    to { transform: scale(3.6); opacity: 0; }
+  }
+}
 .atlas-place:hover i, .atlas-place:focus-visible i { transform: scale(1.25); }
 .atlas-place:hover span, .atlas-place:focus-visible span { background: #ffe5a5; color: #202e3c; }
 .atlas-place:hover b, .atlas-place:focus-visible b { color: inherit; }

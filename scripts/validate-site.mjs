@@ -9,7 +9,7 @@ const stylesheet=await readFile(resolve(root,'assets/site.css'),'utf8');
 const ink=stylesheet.match(/--ink:\s*(#[0-9a-f]{6})/i)[1];
 assert(!/#07573c|#1766da|#0b4fab/i.test(stylesheet),'legacy green and vivid blue are not mixed into the new palette');
 // 旧URLの転送用ページ（中身は持たない）。2026-12-05 アポまかせ→CDM GATE の改名で追加
-const redirects={'apomakase.html':'gate/','gate.html':'gate/','systems.html':'base/','numbers.html':'company.html','products.html':'index.html#products-home'};
+const redirects={'apomakase.html':'gate/','gate.html':'gate/','systems.html':'base/','numbers.html':'company','products.html':'/#products-home'};
 const files=(await readdir(root)).filter(f=>f.endsWith('.html') && !(f in redirects));
 for(const [from,to] of Object.entries(redirects)){const r=await readFile(resolve(root,from),'utf8');assert(r.includes(`url=${to}`)&&r.includes('noindex'),`${from}: redirects to ${to}`);}
 const documents=new Map(await Promise.all(files.map(async f=>[f,await readFile(resolve(root,f),'utf8')])));
@@ -66,25 +66,25 @@ assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses su
 const home = documents.get('index.html');
 for (const id of ['service','select-sales','select-promotion','select-operations','field-cases','about-cdm','flow']) assert(ids.get('index.html').has(id), `TOP: ${id} reachable`);
 assert.equal((home.match(/class="story-slide"/g)||[]).length,3,'TOP includes the three support stories');
-for (const file of ['case-sales.html','case-crm.html#gym-story','case-promotion.html']) assert(home.includes(`href="${file}"`),`TOP links to ${file}`);
-for(const [file,html] of documents) assert(!html.includes('href="products.html'),file+': 商品一覧ページは置かず、LPへ直接つなぐ（2026-12-06 本人指示）');
+for (const file of ['case-sales','case-crm#gym-story','case-promotion']) assert(home.includes(`href="${file}"`),`TOP links to ${file}`);
+for(const [file,html] of documents) assert(!html.includes('href="products'),file+': 商品一覧ページは置かず、LPへ直接つなぐ（2026-12-06 本人指示）');
 assert(ids.get('index.html').has('products-home') && ['gate/','base/#experience','front/'].every(u=>/<a class="nav-entry nav-product" href="/.test(documents.get('index.html')) && documents.get('index.html').includes('class="door-card" href="'+u+'"')),'ヘッダーとトップの商品カードから3つのLPを直接開ける');
 assert.equal(products.length,5,'five confirmed products');
 const systemHub = documents.get('business-systems.html');
 assert(ids.get('business-systems.html').has('capabilities'),'システム開発には目的を選べる場所がある');
-assert.match(home,/<article class="pillar-panel" id="select-operations">[\s\S]*?href="business-systems.html"/, 'トップのシステムから総合ページへ進める');
-assert.match(documents.get('business.html'),/<a class="text-link" href="business-systems.html">システム開発でできることを見る/, '事業一覧から総合ページへ進める');
+assert.match(home,/<article class="pillar-panel" id="select-operations">[\s\S]*?href="business-systems"/, 'トップのシステムから総合ページへ進める');
+assert.match(documents.get('business.html'),/<a class="text-link" href="business-systems">システム開発でできることを見る/, '事業一覧から総合ページへ進める');
 const systemGrid = systemHub.match(/<nav class="hub-grid"[^>]*>([\s\S]*?)<\/nav>/)[1];
 const systemRoutes = [...systemGrid.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-assert.deepEqual(systemRoutes,['gate/','base/','front/','website.html','lp.html'],'GATEとBASEの公式LP、FRONTの二つの制作メニューに進める');
-assert(systemHub.includes('class="hub-manual" href="manual.html"'),'マニュアルの入口を保持');
+assert.deepEqual(systemRoutes,['gate/','base/','front/','website','lp'],'GATEとBASEの公式LP、FRONTの二つの制作メニューに進める');
+assert(systemHub.includes('class="hub-manual" href="manual"'),'マニュアルの入口を保持');
 const systemIntro=systemHub.match(/<div class="opening-actions">([\s\S]*?)<\/div>/)[1];
 assert(systemIntro.includes('href="gate/"') && systemIntro.includes('href="base/"'),'冒頭から両商品の既存LPに進める');
 const frontRow=await readFile(resolve(root,'front/index.html'),'utf8');
-assert(frontRow.includes('href="../website.html"') && frontRow.includes('href="../lp.html"'),'FRONTのLPからどちらの制作範囲も読める');
+assert(frontRow.includes('href="../website"') && frontRow.includes('href="../lp"'),'FRONTのLPからどちらの制作範囲も読める');
 const salesHub = documents.get('sales.html');
 const salesOptions = salesHub.match(/<nav class="sales-options"[^>]*>([\s\S]*?)<\/nav>/)[1];
-assert.deepEqual([...salesOptions.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),['gate/','promotion.html','lp.html','base/','manual.html'],'営業代行から工程別に対応サービスへ進める');
+assert.deepEqual([...salesOptions.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),['gate/','promotion','lp','base/','manual'],'営業代行から工程別に対応サービスへ進める');
 assert(ids.get('sales.html').has('capabilities') && salesHub.includes('href="#price"'),'営業代行の一括相談と工程別の入口がある');
 const standalone = new Map();
 for (const route of ['base/', 'gate/', 'front/']) {
@@ -98,19 +98,20 @@ for (const route of ['base/', 'gate/', 'front/']) {
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const target = new URL(match[1],url);
     if(target.origin!==new URL(url).origin) continue;
-    await access(resolve(root,decodeURIComponent(target.pathname).slice(1)));
+    const path = decodeURIComponent(target.pathname).slice(1);
+    await access(resolve(root, /(?:^|\/)[^/.]+$/.test(path) ? path + '.html' : path));
     if(target.pathname===new URL(url).pathname && target.hash) assert(anchors.includes(decodeURIComponent(target.hash.slice(1))),route+' '+target.hash);
     checkedLinks++;
   }
 }
 for(const product of products){
-  const route = product.url;
-  const detail = standalone.get(route) || documents.get(route);
+  const route = product.url.replace(/\.html$/, '');
+  const detail = standalone.get(route) || documents.get(product.url);
   assert(product.key==='gate' ? salesOptions.includes('href="'+route+'"') : systemRoutes.includes(route) || product.key==='manual',product.key+' の事業から商品へ進める');
   assert(home.includes('href="'+route+'"') || frontRow.includes('href="../'+route+'"'),product.key+' をメニューかFRONTのLPから開ける');
   if(standalone.has(route)) continue;
-  if(product.key!=='website') assert(detail.includes('href="sales.html#capabilities"'),product.key+' から営業代行に戻れる');
-  assert(detail.includes('href="business-systems.html#capabilities"') && detail.includes(product.name),product.key+' の詳細と事業一覧へのリンク');
+  if(product.key!=='website') assert(detail.includes('href="sales#capabilities"'),product.key+' から営業代行に戻れる');
+  assert(detail.includes('href="business-systems#capabilities"') && detail.includes(product.name),product.key+' の詳細と事業一覧へのリンク');
   assert(detail.includes('service='+encodeURIComponent(product.name.replace(/&nbsp;/g,' '))),product.key+' を指定して相談できる');
 }
 // 2026-12-06 本人指示：サイトには金額を出さない（料金は商談で伝える）。採用の報酬例（recruit・jobs）だけは対象外。
@@ -149,7 +150,7 @@ const heroLines = [...home.match(/<h1 id="opening-title">([\s\S]*?)<\/h1>/)[1].m
 assert.deepEqual(heroLines,['アポは、任せる。','紹介は、仕組みに。'],'本人指定のトップのキャッチコピーを二行で掲載');
 assert.equal((home.match(/class="pillar-panel"/g)||[]).length,2,'事業は二本柱');
 const salesPanel=home.match(/<article class="pillar-panel" id="select-sales">[\s\S]*?<\/article>/)[0];
-assert(salesPanel.includes('href="promotion.html"') && salesPanel.includes('href="gate/"'),'催事とアポ獲得は営業代行に含まれる');
+assert(salesPanel.includes('href="promotion"') && salesPanel.includes('href="gate/"'),'催事とアポ獲得は営業代行に含まれる');
 const productNav=home.match(/<nav class="door-grid" aria-label="商品ページへ">[\s\S]*?<\/nav>/)[0];
 assert.deepEqual([...productNav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['base/#experience','gate/','front/'],'トップから既存LPを直接開く');
 const firstStep = home.match(/<section\b[^>]*\bid="first-step"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
@@ -169,7 +170,7 @@ for(const [file,kind] of Object.entries(entryPoints)){
   assert(/class="opening-primary[^"]*" href="#[^"]+"/.test(html), file + ' の冒頭から依頼範囲に進める');
 }
 const cyclePage=documents.get('business.html');
-const cycleStages = [['gate','gate/'],['site','website.html'],['lp','lp.html'],['base','base/']];
+const cycleStages = [['gate','gate/'],['site','website'],['lp','lp'],['base','base/']];
 for(const [key,href] of cycleStages){
   assert(cyclePage.includes(`for="cycle-${key}"`),key+' を循環図で選べる');
   const detail=cyclePage.match(new RegExp(`<article id="cycle-detail-${key}"[\\s\\S]*?</article>`));
@@ -182,7 +183,7 @@ assert(before(documents.get('lp.html'),'id="scope"','id="lp-example"'),'LP制作
 const directory = documents.get('fieldwork.html');
 for (const guide of guides) {
   const file = 'work-' + guide.key + '.html';
-  assert(directory.includes(`href="${file}"`) && !home.includes(`href="${file}"`), file + ' は仕事ガイドの一覧から開く（2026-12-06 トップの入口を減らすため、トップには並べない）');
+  assert(directory.includes(`href="work-${guide.key}"`) && !home.includes(`href="work-${guide.key}"`), file + ' は仕事ガイドの一覧から開く（2026-12-06 トップの入口を減らすため、トップには並べない）');
   const article = documents.get(file);
   assert(article.includes(guide.title) && article.includes(guide.tool) && article.includes(guide.next) && article.includes('scope="row"'), file + ' に固有の解説と確認例がある');
 }

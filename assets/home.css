@@ -354,6 +354,25 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 .home-stories .story-tools button {color:#244d59;background:#f6f9f5;border-color:#667d80}
 .home-stories .story-tools button[aria-disabled=true] {opacity:.58}
 .home-stories .story-tools button:hover:not([aria-disabled=true]) {background:#214657;color:white}
+.story-chapters:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,35rem);grid-column:1/-1;grid-row:1}
+.story-chapters button {position:relative;min-height:44px;padding:6px 3px 10px;border:0;border-bottom:1px solid #94aaa9;color:#39565e;background:transparent;font:inherit;font-size:clamp(12px,1.15vw,16px);font-weight:600;cursor:pointer}
+.story-chapters button::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#205363;transform:scaleX(0);transform-origin:left}
+.story-chapters button[aria-current] {color:#113744;font-weight:750}
+.story-chapters button[aria-current]::after {transform:scaleX(1)}
+.story-chapters button:is(:hover,:focus-visible) {color:#0c353e;background:#d6e5e2}
+.story-chapters button:focus-visible {outline:2px solid #215565;outline-offset:-3px}
+.stories[data-story-ready] .stories-track {grid-row:2}
+.home-stories .stories[data-story-ready] :is(.case-photo-note,.story-tools) {grid-row:3}
+.stories [hidden] {display:none}
+@media (max-width:1000px) {
+  .home-stories .stories[data-story-ready] .story-tools {grid-column:1/-1;justify-content:flex-start}
+  .home-stories .stories[data-story-ready] .case-photo-note {grid-column:1/-1;grid-row:4;max-width:calc(100% - 64px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .story-chapters button::after {transition:transform .28s ease-out}
+  .stories[data-story-ready] .story-photo::after {content:"";position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);clip-path:inset(0)}
+  .stories[data-in-view] .is-current .story-photo::after {clip-path:inset(0 0 0 100%);transition:clip-path .85s cubic-bezier(.25,.7,.2,1)}
+}
 .home-people {padding-block:clamp(56px,8vw,124px);background:#fbf9f3}
 .people-grid {grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(34px,7vw,120px)}
 .people-photo {margin:0;aspect-ratio:1.22;border-radius:0;box-shadow:9px 9px 0 #c6d4ce}
@@ -419,7 +438,14 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 .opening-more,.opening-more:visited{color:#fff;font-size:14px;font-weight:700;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:.4em}
 .opening-more:hover{color:#c4f2ff}
 .connection-message .opening-note{margin:14px 0 0;color:#c1d9e7;font-size:12.5px;line-height:1.6}
-.opening-facts{display:grid;gap:8px;max-width:46em;margin:20px 0 24px;padding:0;list-style:none}
-.opening-facts li{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:16px;color:#e8f2f7;font-size:clamp(13.5px,1.1vw,17px);font-weight:500;line-height:1.75}
+.opening-facts{display:grid;gap:7px;max-width:46em;margin:20px 0 24px;padding:0;list-style:none}
+.opening-facts li{display:grid;grid-template-columns:7.7em minmax(0,1fr);align-items:baseline;gap:12px;color:#e8f2f7;font-size:clamp(13.5px,1.1vw,17px);font-weight:500;line-height:1.75}
 .opening-facts b{color:#bcefff;font-family:var(--company-serif,serif);font-size:1.06em;font-weight:600;letter-spacing:.03em;white-space:nowrap}
-@media(max-width:700px){.connection-message .opening-for{margin-bottom:8px;font-size:12px}.opening-facts{gap:6px;margin:12px 0 14px}.opening-facts li{grid-template-columns:1fr;gap:0;font-size:13px;line-height:1.6}.opening-actions{gap:10px 18px}.connection-message .opening-note{margin-top:8px;font-size:11.5px}}
+@media(max-width:700px){
+  .connection-hero .connection-message h1{font-size:clamp(31px,10.4vw,65px)}
+  .connection-message .opening-for{margin-bottom:8px;font-size:12px}
+  .opening-facts{gap:5px;margin:13px 0 16px}
+  .opening-facts li{grid-template-columns:7.4em minmax(0,1fr);gap:10px;font-size:13px;line-height:1.65}
+  .opening-actions{gap:10px 18px}
+  .connection-message .opening-note{margin-top:8px;font-size:11.5px}
+}

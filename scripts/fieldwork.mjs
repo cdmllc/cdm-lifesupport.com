@@ -44,7 +44,7 @@ function article(guide, field) {
   const enquiry = 'contact.html?' + query.toString().replaceAll('&','&amp;') + '#contact-form';
   return `<article class="work-article"><div class="wrap">
     <div class="work-overview work-context">
-    <div><p class="work-category">${field.name}　／　${guide.name}</p><h2>${guide.title}</h2><p>${guide.situation}</p></div></div>
+    <div><p>${guide.situation}</p></div></div>
     <div class="work-tool" id="work-tool"><h2>${guide.tool}</h2><table><thead><tr>${guide.columns.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
     <tbody>${guide.rows.map(([key,value])=>`<tr><th scope="row">${key}</th><td>${value}</td></tr>`).join('')}</tbody></table>
     <p>${guide.next}</p><a class="text-link" href="${enquiry}">${guide.name}について相談する ${arrow}</a></div>

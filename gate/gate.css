@@ -186,9 +186,10 @@
 .hero h1 em {color: #e9cca0}
 .hero-sub {color:#fff7e9; line-height:1.66; max-width:23em; font-size:clamp(17px,1.45vw,22px)}
 .hero-copy {color:#d3dfd9; font: 500 15px/1.85 var(--sans); max-width:33em}
-.hero .offer-chips {margin:18px 0}
+.hero .offer-chips {display:grid;gap:7px;margin:18px 0}
 .hero .chip-guarantee {padding:0; border:0; background:none; flex-wrap:wrap; gap:5px 12px}
-.hero .offer-chips small, .hero .chip-guarantee strong {color:#ead1a8}
+.hero .offer-chips small {color:#ead1a8}
+.hero .chip-guarantee strong {color:#fff2d8;font-size:clamp(30px,3.3vw,48px);letter-spacing:-.04em;line-height:1.22}
 .hero .chip-guarantee a, .hero .text-link {color:#fff2d8; text-underline-offset:4px}
 .chip-guarantee a {font-size:13px; font-weight:700}
 .hero .actions .accent {background:#f2dfb6; border-color:#f2dfb6; color:#183831}
@@ -196,9 +197,9 @@
 .hero-note {color:#d7dfda; max-width:39em; font:500 12px/1.7 var(--sans)}
 .hero-focus {display:inline-block; margin:0 0 clamp(14px,1.8vw,22px); padding:7px 14px 6px; border-radius:3px; background:#f2dfb6; color:#183831; font:750 clamp(14px,1.25vw,17px)/1.55 var(--sans); letter-spacing:.02em}
 .hero-focus span {display:inline-block}
-.hero .offer-chips {align-items:baseline; gap:10px 26px}
-.hero .chip-average {flex:1 0 100%; flex-wrap:wrap; gap:4px 12px; padding:0; border:0; background:none}
-.hero .chip-average strong {color:#fffaf0; font-size:clamp(30px,3.3vw,48px); letter-spacing:-.03em; line-height:1.25}
+.hero .chip-average {flex-wrap:wrap; gap:4px 12px; padding:0; border:0; background:none}
+.hero .chip-average small {color:#cad9d2}
+.hero .chip-average strong {color:#e6eee8; font-size:clamp(18px,1.6vw,24px); letter-spacing:-.03em; line-height:1.35}
 .guarantee-fine {margin-top:14px; color:#6a6252; font:500 12px/1.7 var(--sans)}
 .calendar {
   align-self:center; margin:0; min-width:0; border:1px solid #ffffffbf; border-radius:8px;

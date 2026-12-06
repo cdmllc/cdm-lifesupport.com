@@ -145,6 +145,8 @@ assert(!/150,000円|買い切り/.test(crm),'old CRM pricing removed');
 for(const [file,html] of documents) assert(html.includes('href="meeting/"'),`${file}: links to the meeting scheduler`);
 assert(home.includes('data-opening') && home.includes('fetchpriority="high"') && !home.includes('data-replay'),'トップで自動演出を開始する');
 assert.equal((home.match(/class="connection-pane"/g)||[]).length,4,'四枚のガラス面で遠近感をつくる');
+const heroLines = [...home.match(/<h1 id="opening-title">([\s\S]*?)<\/h1>/)[1].matchAll(/<span>([^<]+)<\/span>/g)].map(line => line[1]);
+assert.deepEqual(heroLines,['アポは、任せる。','紹介は、仕組みに。'],'本人指定のトップのキャッチコピーを二行で掲載');
 assert.equal((home.match(/class="pillar-panel"/g)||[]).length,2,'事業は二本柱');
 const salesPanel=home.match(/<article class="pillar-panel" id="select-sales">[\s\S]*?<\/article>/)[0];
 assert(salesPanel.includes('href="promotion.html"') && salesPanel.includes('href="gate/"'),'催事とアポ獲得は営業代行に含まれる');

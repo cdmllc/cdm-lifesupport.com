@@ -77,7 +77,7 @@ const demo = () => `<dialog id="crm-demo" aria-labelledby="demo-title"><div clas
 for (const [file, p] of Object.entries(pages)) {
   p.file=file;
   const canonical = `${site}/${file==='index.html'?'':file}`;
-  const title = file==='index.html' ? 'アポ獲得代行と紹介営業の顧客管理｜合同会社CDM' : `${seoTitles[file] || p.title}｜合同会社CDM`;
+  const title = file==='index.html' ? 'アポ獲得代行・紹介営業の顧客管理・Web制作｜合同会社CDM' : `${seoTitles[file] || p.title}｜合同会社CDM`;
   const showcase = file==='index.html' || file==='products.html';
   const systemDetail = ['website.html','lp.html','manual.html'].includes(file);
   const experience = showcase || systemDetail;

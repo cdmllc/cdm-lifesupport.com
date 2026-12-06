@@ -17,13 +17,13 @@ const covers = {
     action:['#capabilities','目的から商品を選ぶ'], related:[['gate/','CDM GATEを見る'],['base/','CDM BASEを見る']]
   },
   'website.html': {
-    mood:'website', label:'CDM FRONT ／ ホームページ制作', lines:['会社の仕事が','伝わるサイトを。'],
-    lead:'初めて訪れた人が、どんな会社で、何を相談できるか分かるように。会社紹介・事業内容・問い合わせ先を整理し、スマホでも使いやすいサイトを制作します。',
+    mood:'website', label:'CDM FRONT ／ ホームページ制作', lines:['紹介された人が、','頼める仕事を知る。'],
+    lead:'取引先から「どんな会社？」と聞かれたら、そのまま渡せるURLを。事業内容と実際の仕事、問い合わせ先を、紹介された人が知りたい順に載せます。',
     action:['#scope','制作範囲を見る'], more:['lp.html','LP制作と比較']
   },
   'lp.html': {
-    mood:'lp', label:'CDM FRONT ／ LP制作', lines:['一つの商品の魅力を、','一枚のページに。'],
-    lead:'商品の特長、料金、申し込み方法を、読み手が知りたい順番に並べます。広告のリンク先や、商談の後に送れる商品紹介ページを制作します。',
+    mood:'lp', label:'CDM FRONT ／ LP制作', lines:['商談の続きを、','社内で読める一枚に。'],
+    lead:'商談にいなかった同僚にも、商品を使う場面、料金、申し込み方法が伝わるページをつくります。広告のリンク先や、提案後のフォローに使えます。',
     action:['#scope','制作範囲を見る'], more:['#lp-example','制作例を見る']
   },
   'manual.html': {
@@ -99,7 +99,7 @@ export function sectionCover(file, page, title) {
   const kind = sectionArt[file];
   if (page.guideData) {
     const {guide, field} = page.guideData;
-    return `<header class="chapter-cover guide-cover guide-${field.key}"><div><p class="opening-label">${field.name}の仕事ガイド</p><h1>${title}</h1><p class="chapter-lead">${page.lead}</p><a class="chapter-jump" href="#work-tool">確認項目を見る <span aria-hidden="true">↓</span></a></div>
+    return `<header class="chapter-cover guide-cover guide-${field.key}"><div><p class="opening-label">${field.name} ／ ${guide.name}</p><h1>${guide.title}</h1><p class="chapter-lead">${page.lead}</p><a class="chapter-jump" href="#work-tool">${guide.tool}を見る <span aria-hidden="true">↓</span></a></div>
       <div class="guide-plate"><p>${guide.tool}</p><ul>${guide.rows.map(([key])=>`<li>${key}</li>`).join('')}</ul></div></header>`;
   }
   if (kind === 'contact') {

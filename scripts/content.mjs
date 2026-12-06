@@ -57,7 +57,7 @@ const serviceDetail = (title, tasks, prep, scenes) => section('売り場でお�
 
 export const pages = {
 ...fieldPages,
-'index.html':page("合同会社CDM","仕組みと現場で営業を支援する、合同会社CDMの公式サイト。システム開発と営業代行（アポ獲得・催事・量販店での販促支援）をご紹介します。アポ獲得のCDM GATE、顧客管理のCDM BASE、ホームページ・LP制作のCDM FRONTをご紹介します。",fragment("opening.html")+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)).replace('<!-- お知らせ -->',homeNews()),null,{noCta:true}),
+'index.html':page("合同会社CDM","個人事業主・小さな会社の営業を支える合同会社CDM。商談相手探しと日程調整はGATE、紹介先と次の連絡の管理はBASE、紹介や商談後に渡すホームページ・LPの制作はFRONT。料金や使い方は代表に30分無料で相談できます。",fragment("opening.html")+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)).replace('<!-- お知らせ -->',homeNews()),null,{noCta:true}),
 
 'about.html':page('CDMについて','個人事業主と小さな会社の営業を支える会社です。顧客や案件を管理する仕組みをつくり、商談のきっかけをつくり、現場で提案します。',
 section('一件の紹介が、次の商談になるまで。',`<div class="prose">${paras(['取引先から「一度話してみませんか」と紹介を受けた。商談の前には、相手が知りたいことを聞き、商品を説明するページを届ける。商談の後には、約束や次の連絡日を記録し、紹介者にも経過を伝える。','CDMが受け持つのは、そうした営業の仕事です。社内の仕組みが必要なら一緒につくり、人手が必要な工程は実際に担当します。'])}</div>`)+

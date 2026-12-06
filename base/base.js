@@ -96,14 +96,17 @@ function setupExperience() {
   const people = Array.from(example.querySelectorAll('.sample-person'));
   const status = document.getElementById('sample-status');
   const copied = document.getElementById('copy-status');
+  let copyAttempt = 0;
   const normalize = text => text.normalize('NFKC').toLocaleLowerCase('ja').trim();
 
   function filterPeople() {
+    copyAttempt++;
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
     for (const person of people) {
       const terms = normalize(person.dataset.terms);
       person.hidden = !words.every(word => terms.includes(word));
+      person.removeAttribute('data-copied');
       if (!person.hidden) count++;
     }
     status.textContent = count ? '紹介できる人　' + count + '人' : '該当する人がいません。別の相談内容で探せます。';
@@ -119,10 +122,15 @@ function setupExperience() {
   for (const person of people) {
     const profile = person.querySelector('.sample-intro');
     person.querySelector('.copy-profile').addEventListener('click', async () => {
+      const attempt = ++copyAttempt;
+      for (const row of people) row.removeAttribute('data-copied');
       try {
         await navigator.clipboard.writeText(profile.textContent);
+        if (attempt !== copyAttempt) return;
+        person.dataset.copied = '';
         copied.textContent = '紹介文をコピーしました。LINEなどに貼り付けられます。';
       } catch {
+        if (attempt !== copyAttempt) return;
         profile.focus();
         const selection = window.getSelection();
         const range = document.createRange();

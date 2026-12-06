@@ -41,12 +41,14 @@
         tabs[next].focus();
       });
     });
-    select(0);
+    select(Math.max(0, tabs.findIndex(tab => tab.hasAttribute('data-initial'))));
+    nav.hidden = false;
     groups.push({panels, select});
   }
 
   makeTabs(document.querySelector('[data-choices]'), 'data-choice');
   document.querySelectorAll('[data-demo-nav]').forEach(nav => makeTabs(nav, 'data-scene'));
+  makeTabs(document.querySelector('[data-copy-nav]'), 'data-copy-edition');
 
   makeTabs(document.querySelector('[data-kit-nav]'), 'data-kit');
 

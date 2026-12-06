@@ -8,7 +8,7 @@
     if(/lin\.ee\//.test(h)) return 'line_click';
     if(/^mailto:/.test(h)) return 'mail_click';
     if(/^tel:/.test(h)) return 'tel_click';
-    if(/contact\.html/.test(h)) return 'contact_click';
+    if(/(^|\/)contact(?:\.html)?(?:[?#]|$)/.test(h)) return 'contact_click';
     if(/cdm-base-demo/.test(h)) return 'demo_open';
     if(/#(booking|apply|consult)$/.test(h)) return 'consult_jump';
     return '';

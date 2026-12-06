@@ -68,7 +68,7 @@ for (const id of ['service','select-sales','select-promotion','select-operations
 assert.equal((home.match(/class="story-slide"/g)||[]).length,3,'TOP includes the three support stories');
 for (const file of ['case-sales.html','case-crm.html#gym-story','case-promotion.html']) assert(home.includes(`href="${file}"`),`TOP links to ${file}`);
 for(const [file,html] of documents) assert(!html.includes('href="products.html'),file+': 商品一覧ページは置かず、LPへ直接つなぐ（2026-12-06 本人指示）');
-assert(ids.get('index.html').has('products-home') && ['gate/','base/','front/'].every(u=>/<a class="nav-entry nav-product" href="/.test(documents.get('index.html')) && documents.get('index.html').includes('class="door-card" href="'+u+'"')),'ヘッダーとトップの商品カードから3つのLPを直接開ける');
+assert(ids.get('index.html').has('products-home') && ['gate/','base/#experience','front/'].every(u=>/<a class="nav-entry nav-product" href="/.test(documents.get('index.html')) && documents.get('index.html').includes('class="door-card" href="'+u+'"')),'ヘッダーとトップの商品カードから3つのLPを直接開ける');
 assert.equal(products.length,5,'five confirmed products');
 const systemHub = documents.get('business-systems.html');
 assert(ids.get('business-systems.html').has('capabilities'),'システム開発には目的を選べる場所がある');
@@ -147,8 +147,8 @@ assert.equal((home.match(/class="connection-pane"/g)||[]).length,4,'四枚のガ
 assert.equal((home.match(/class="pillar-panel"/g)||[]).length,2,'事業は二本柱');
 const salesPanel=home.match(/<article class="pillar-panel" id="select-sales">[\s\S]*?<\/article>/)[0];
 assert(salesPanel.includes('href="promotion.html"') && salesPanel.includes('href="gate/"'),'催事とアポ獲得は営業代行に含まれる');
-const productNav=home.match(/<nav aria-label="商品ページへ">[\s\S]*?<\/nav>/)[0];
-assert.deepEqual([...productNav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['base/','gate/','front/'],'トップから既存LPを直接開く');
+const productNav=home.match(/<nav class="door-grid" aria-label="商品ページへ">[\s\S]*?<\/nav>/)[0];
+assert.deepEqual([...productNav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['base/#experience','gate/','front/'],'トップから既存LPを直接開く');
 assert(!home.match(/(?:神奈川県|平塚市)を拠点/), 'トップの代表紹介に拠点の前置きを入れない');
 assert(!documents.get('message.html').match(/(?:神奈川県|平塚市)を拠点/), '代表メッセージに拠点の前置きを入れない');
 const entryPoints = {
@@ -169,7 +169,7 @@ for(const [key,href] of cycleStages){
 }
 assert(cyclePage.includes('次のアポ獲得へ'),'顧客管理から次の開拓につながる');
 const before = (html,first,second) => html.indexOf(first) >= 0 && html.indexOf(first) < html.indexOf(second);
-assert(before(home,'id="work-heading"','id="field-cases"'),'トップで2事業の仕事内容が実例より先に出る');
+assert(before(home,'id="products-home"','id="field-cases"') && before(home,'id="field-cases"','id="work-heading"'),'トップは課題別の商品選択、事例、事業全体の順に案内する');
 assert(before(documents.get('lp.html'),'id="scope"','id="lp-example"'),'LP制作は範囲の後に制作例を掲載');
 const directory = documents.get('fieldwork.html');
 for (const guide of guides) {

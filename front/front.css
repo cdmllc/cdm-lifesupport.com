@@ -40,7 +40,7 @@ h1>span{display:block;white-space:nowrap}
 .button b,.line-link b,.consult-links b,.example-caption b{font-family:var(--sans);font-weight:400;transition:transform .25s}
 .line-link{border-bottom:1px solid currentColor;min-height:42px}
 .line-link:hover{color:var(--red)}
-.line-link:hover b,.example:hover .example-caption b,.consult-links a:hover b{transform:translate(3px,-2px)}
+.line-link:hover b,.example-link:hover .example-caption b,.consult-links a:hover b{transform:translate(3px,-2px)}
 .hero-art{position:relative;z-index:1;min-width:0;align-self:stretch;display:grid;place-items:center;pointer-events:none}
 .art-float{position:absolute;inset:auto;width:min(51vw,770px,74vh);width:min(51vw,770px,74svh);aspect-ratio:954/960;transform-origin:55% 55%}
 .sheet{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -112,12 +112,22 @@ h1>span{display:block;white-space:nowrap}
 .stage:after{bottom:5px;right:5px;border-width:0 1px 1px 0}
 @media(min-width:721px){.window{transform:rotate(-.7deg)}.lp .window{transform:rotate(.7deg)}}
 /* 自社サイトの校正刷り。パソコンとスマートフォンの実画面を組み合わせる。 */
-.examples{background:#272924;color:#f8f4e9;overflow:clip}
+.examples{padding-block-start:clamp(42px,5vw,86px);background:#272924;color:#f8f4e9;overflow:clip}
 .examples .rubric{color:#ffab87}
 .examples .rubric::before{background:#ff946f}
 .examples .section-intro>p{color:#dad6ca}
 .examples-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.7vw,68px)}
-.example{min-width:0;display:block}
+.example{min-width:0;display:flex;flex-direction:column;border-top:1px solid #77796b}
+.example-kind{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;padding-top:15px;font-size:13px;font-weight:650;color:#ffb293}
+.example-kind span{color:#d1ccbf;font-size:12px}
+.example h3{margin:13px 0 10px;font-size:clamp(23px,2.05vw,35px);line-height:1.5;letter-spacing:-.045em}
+.example-reason{margin-bottom:auto;padding-bottom:20px;max-width:39em;font-size:15px;line-height:1.85;color:#e1ded2}
+.example-decisions{margin:0 0 22px;padding:4px 0 4px 14px;border-left:2px solid #e89c7b}
+.example-decisions div{display:grid;grid-template-columns:7em 1fr;align-items:baseline;gap:6px}
+.example-decisions div+div{margin-top:6px}
+.example-decisions dt{color:#d1ccbf;font-size:12px}
+.example-decisions dd{margin:0;font-size:15px;font-weight:650;line-height:1.5}
+.example-link{display:block}
 .proof{--mat:#b8b7a9;--grid:rgba(43,46,36,.105);position:relative;isolation:isolate;aspect-ratio:1.61;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--mat);overflow:hidden}
 .example:nth-child(2) .proof{--mat:#b88b72;--grid:rgba(79,42,25,.105)}
 .proof:before,.proof:after{content:"";position:absolute;z-index:2;width:12px;height:12px;border:solid #272b24;pointer-events:none}
@@ -130,12 +140,15 @@ h1>span{display:block;white-space:nowrap}
 .proof img{width:100%;height:auto}
 .example:nth-child(2) .proof-desktop{transform:rotate(2deg)}
 .example:nth-child(2) .proof-phone{transform:rotate(-4deg)}
-@media(hover:hover){.example:hover .proof-desktop{transform:translateY(-1.5%) rotate(-1deg)}.example:hover .proof-phone{transform:translateY(-4%) rotate(1deg)}}
+@media(hover:hover){.example-link:hover .proof-desktop{transform:translateY(-1.5%) rotate(-1deg)}.example-link:hover .proof-phone{transform:translateY(-4%) rotate(1deg)}}
 .example-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0 14px;border-bottom:1px solid #747569}
-.example-caption small,.example-caption strong{display:block}
-.example-caption small{font-size:11px;color:#cfc9ba;margin-bottom:4px}
-.example-caption strong{font-size:clamp(16px,1.55vw,25px);line-height:1.5;letter-spacing:-.035em}
+.example-caption strong{font-size:clamp(16px,1.3vw,21px);line-height:1.5;letter-spacing:-.025em}
 .example-caption b{display:grid;place-items:center;flex-shrink:0;border:1px solid #77796b;border-radius:50%;width:38px;height:38px;font-size:20px;line-height:1;color:#ffb293}
+.examples-consult{margin-top:clamp(36px,4.5vw,72px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+.examples-consult h3{font-size:clamp(21px,1.8vw,31px);line-height:1.55}
+.examples-consult p{margin-top:6px;font-size:14px;color:#d1ccbf}
+.examples-consult .line-link{color:#ffb293}
+.examples-consult .line-link:hover,.example-link:hover .example-caption{color:#ffd4bf}
 
 /* 一枚の紙を三つ折りにした工程表。 */
 .process{background:#e7dfcf;overflow:clip}
@@ -274,7 +287,7 @@ summary::-webkit-details-marker{display:none}
   .choice strong{font-size:16px}
   .choice a span{font-size:10px}
   .choice b{display:none}
-  .examples-grid{grid-template-columns:1fr;gap:24px}
+  .example-decisions div{grid-template-columns:6.1em 1fr}
   .screen-nav a{font-size:11px}
 }
 @media(max-width:380px){

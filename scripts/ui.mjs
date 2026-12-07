@@ -22,7 +22,7 @@ export const services = [
 ];
 export const serviceCards = (items = services) => `<div class="service-grid">${items.map(s => `<article class="service-card"><div class="service-meta"><span class="service-number">${s.number}</span><span class="service-label">${s.label}</span></div><h3>${s.title}</h3><p>${s.text}</p><ul class="tags">${s.tags.map(t => `<li>${t}</li>`).join('')}</ul>${link(s.url, '詳しく見る')}${s.url === 'business-systems.html' ? '<button class="text-link demo-open" type="button" data-open-demo>CRMの画面イメージを見る'+arrow+'</button>' : ''}</article>`).join('')}</div>`;
 export const strengths = [
-  ['自社で使っている','顧客管理のCDM&nbsp;BASEは、自分たちの紹介営業で必要になって開発し、2026年9月から自社で運用しています。使いにくいところは、まず自分たちが困ります。'],
+  ['自社で使っている','顧客管理のCDM&nbsp;BASEは、自分たちの紹介営業で必要になって開発し、自社で運用しています。使いにくいところは、まず自分たちが困ります。'],
   ['代表が直接伺う','最初のご相談は、代表の岩男が伺います。個人事業主として5年間営業に携わった経験をもとに、いまのやり方を聞いたうえで、合うものだけをご案内します。'],
   ['件数を約束する','アポ獲得代行のCDM&nbsp;GATEは、標準条件で月5アポを保証しています。届かない月は、追加料金なしで届くまで続けます。'],
   ['売り場にも立つ','オンラインの新規開拓だけでなく、量販店や催事会場での声かけ・商談・クロージングまで担当します。通信関連を含む販売現場の経験があります。'],

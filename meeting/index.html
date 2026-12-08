@@ -664,9 +664,9 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
     emptyEl.style.display="none";
     var diff=Math.round((dobj(k)-today0)/864e5);
     $("#tcount").innerHTML="空き <b>"+list.length+"</b> 枠 ・ "+(diff===1?"明日":diff+"日後");
-    var am=list.filter(function(t){return +t.slice(0,2)<12}),pm=list.filter(function(t){return +t.slice(0,2)>=12}),i=0;
+    var am=list.filter(function(t){return +t.slice(0,2)<12}),pm=list.filter(function(t){var x=+t.slice(0,2);return x>=12&&x<18}),ev=list.filter(function(t){return +t.slice(0,2)>=18}),i=0;
     function grp(name,arr){if(!arr.length)return"";return '<p class="grp">'+name+'</p><div class="sgrid">'+arr.map(function(t){return '<button type="button" class="slot" data-t="'+t+'" style="animation-delay:'+(RM?0:(i++*.04))+'s"><span>'+t+'</span><small>〜'+addMin(t,+st.len)+'</small></button>'}).join("")+"</div>";}
-    slotsEl.innerHTML=grp("AM 午前",am)+grp("PM 午後",pm);
+    slotsEl.innerHTML=grp("AM 午前",am)+grp("PM 午後",pm)+grp("NIGHT 夕方以降",ev);
     slotsEl.scrollTop=0;
   }
   function soonest(){

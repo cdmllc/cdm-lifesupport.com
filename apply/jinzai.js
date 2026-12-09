@@ -197,9 +197,48 @@ function validate(){
   return !first;
 }
 
-// CRMの案件メモに入る文。AI（求人検索）がそのまま読める「項目：値」の形。
+// 面談で最初に見る要点（数行）。2026-12-09 本人「ヒアリングシートの内容が見やすくないと面談進めづらい」を受けて追加。
+// 行頭は「・」。取得.py は「■要点」の段を読み飛ばす（AIは下の「項目：値」だけを使う）。
+function points(){
+  const all = F.sections.flatMap(s=>s.fields);
+  const g = n => { const f = all.find(x=>x.name===n); if (!f) return '';
+    let v = f.type==='checks' ? checked(n).join('、') : val(n); if (v && f.type==='number' && f.unit) v += f.unit; return v.replace(/\r?\n/g,' '); };
+  const j = (...xs) => xs.filter(Boolean).join('／');
+  const cut = (s, n=60) => s.length > n ? s.slice(0, n) + '…' : s;
+  const L = [];
+  const push = (label, v) => { if (v) L.push(`・${label}　${v}`); };
+  const isNew = F.title === '新卒';
+  push('本人', j(g('name') + (g('kana') ? `（${g('kana')}）` : ''), g('age'), g('pref'), g('contactBy') && `連絡：${g('contactBy')}`, g('staff') && `担当：${g('staff')}`));
+  if (isNew) push('学校', j(g('school'), g('faculty'), g('bunri'), g('gradYear') && `卒業：${g('gradYear')}`));
+  else push('今', j(g('working'), g('curIndustry'), g('curJob') && g('curJob') + (g('years') ? ` ${g('years')}` : ''), g('curType'), g('curSalary') && `年収${g('curSalary')}`, g('changes') && `転職${g('changes')}`));
+  push('希望', j(g('industry') && `業界：${g('industry')}`, g('job') && `職種：${g('job')}`, g('newField') && `未経験：${g('newField')}`));
+  push('条件', j(isNew ? (g('salary') && `月給${g('salary')}`) : (g('salary') && `年収${g('salary')}` + (g('salaryIdeal') ? `（理想${g('salaryIdeal')}）` : '')),
+    g('areaList'), g('commute') && `通勤${g('commute')}`, g('transfer'), g('holiday'), g('overtime') && `残業${g('overtime')}`, g('remote')));
+  push('NG', j(g('ngJob') && `職種：${g('ngJob')}`, g('ng') && cut(g('ng'))));
+  push('大事', g('priority'));
+  if (isNew) push('就活', j(g('status'), g('inProcess') && `選考中${g('inProcess')}`, g('offer') && `内定：${g('offer')}`));
+  else push('時期', g('start'));
+  push(isNew ? '相談' : '理由', cut(g(isNew ? 'worry' : 'reason')));
+  // 面談で確かめたいこと（矛盾・抜け）
+  const chk = [];
+  const miss = (isNew ? ['industry','job','salary','areaList'] : ['industry','job','salary','areaList','start','curSalary']).filter(n=>!g(n));
+  if (miss.length) chk.push('未入力：' + miss.map(n=>all.find(x=>x.name===n).label).join('、'));
+  const both = checked('job').filter(x=>checked('ngJob').includes(x));
+  if (both.length) chk.push(`希望とNGの両方に「${both.join('、')}」`);
+  const num = s => parseFloat(String(s).replace(/[^0-9.]/g,'')) || 0;
+  if (!isNew && num(g('salary')) && num(g('curSalary')) && num(g('salary')) >= num(g('curSalary')) * 1.3) chk.push('希望年収が今の年収より3割以上高い');
+  if (isNew && num(g('salary')) >= 28) chk.push('初任給の希望が新卒の相場より高め');
+  if (isNew && g('offer')) chk.push('他社の内定あり（返事の期限を確認）');
+  if (g('transfer') === '転勤NG' && checked('areaList').includes('全国どこでも')) chk.push('転勤NGなのに勤務地が全国どこでも');
+  if (chk.length) L.push(`・要確認　${chk.join('／')}`);
+  return L;
+}
+
+// CRMの案件メモに入る文。先頭に面談用の要点、その下にAI（求人検索）がそのまま読める「項目：値」の形。
 function summary(){
   const out = [`【求職者アンケート（${F.title}）】`, `形式：${FORMAT}`, `区分：${F.title}`];
+  const p = points();
+  if (p.length) out.push('', '■要点（面談用）', ...p, '', '――― 以下、回答の全文 ―――');
   for (const s of F.sections) {
     const lines = [];
     for (const f of s.fields) {

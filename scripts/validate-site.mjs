@@ -58,8 +58,15 @@ for(const file of files) if(file!=='404.html') assert(reached.has(file),`${file}
 const sitemap=await readFile(resolve(root,'sitemap.xml'),'utf8');
 assert.equal((sitemap.match(/<loc>https:\/\/cdm-lifesupport\.com\/(?!base\/|gate\/|front\/)[^<]*<\/loc>/g)||[]).length,files.length-1,'all public pages in sitemap');
 for(const d of ['base/','gate/','front/']) assert(sitemap.includes(`https://cdm-lifesupport.com/${d}</loc>`),`${d} in sitemap`);
-// 商談ファームは会社サイトから外す（2026-12-06 本人決定）。社長の相談室は /soudan/ に戻し、導線をCDMのサービスと相談予約へ付け替えた（2026-12-10 本人指示）
-for(const d of ['shodanfarm']) assert(!sitemap.includes('/'+d+'/') && await access(resolve(root,d)).then(()=>false,()=>true), d+' は会社サイトに置かない');
+// 商談ファームと社長の相談室は、会社トップに入口を設けず個別URLで公開する。
+const standalonePaths = ['/shodanfarm/', '/soudan/'];
+for (const path of standalonePaths) await access(resolve(root, '.' + path, 'index.html'));
+for (const [, href] of documents.get('index.html').matchAll(/<a\b[^>]*?\bhref="([^"]+)"/gi)) {
+  const url = new URL(href, 'https://cdm-lifesupport.com/');
+  if (url.origin === 'https://cdm-lifesupport.com') {
+    assert(!standalonePaths.some(path => (url.pathname + '/').startsWith(path)), '会社トップに独立ページへのリンクがあります ' + href);
+  }
+}
 assert(!sitemap.includes('404.html'),'404 excluded from sitemap');
 assert(documents.get('404.html').includes('<base href="/">'),'404 links and assets resolve from root, even for an unknown nested URL');
 assert(!documents.get('index.html').includes('cdm-operations-hero'),'TOP uses supplied logo, not generated hero');

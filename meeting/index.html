@@ -498,6 +498,8 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
   var via;try{via=sessionStorage.getItem("cdm_via");}catch(e){}
   if(params.get("via")||!via){via=detectVia();try{sessionStorage.setItem("cdm_via",via)}catch(e){}}
   var refBy=(params.get("by")||"").slice(0,30);
+  // 従業員の専用リンク（?to=irie など）。その人の空き時間だけを出し、その人が担当する
+  var toMember=(params.get("to")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
   var SOURCE={via:via,label:SRC[via],by:refBy,referrer:document.referrer||"",landing:location.href.slice(0,300)};
 
   // ---- 紹介でお会いした方向けの文面（営業色を消す） ----
@@ -593,8 +595,13 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
       $("#tk-host").textContent="担当：当社の担当者（確定後にお知らせします）";
       if(/^代表の岩男が/.test($(".lead").textContent))$(".lead").textContent=$(".lead").textContent.replace(/^代表の岩男が/,"担当者が");
     }else if(!h.owner){
+      var sh=h.short||h.name;
+      var ini='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62"><rect width="62" height="62" fill="#1c2a44"/><text x="31" y="40" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#ffffff">'+sh.charAt(0)+'</text></svg>';
+      $(".person img").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ini);$(".person img").alt=h.name;
       $(".person-name").textContent=h.name;$(".person-role").textContent="合同会社CDM "+(h.role||"");
-      $("#tk-host").textContent="担当："+h.name;
+      $("#tk-host").textContent="担当："+h.name;$("#dn-m").textContent="Google Meet ／ "+h.name;
+      $(".lead").textContent=$(".lead").textContent.replace(/代表の岩男/g,sh).replace(/岩男/g,sh);
+      document.title=document.title.replace(/岩男大輝|岩男/g,h.name.replace(/\s/g,""));
     }
   }
 
@@ -613,7 +620,7 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
   }
   function fetchSlots(len){
     if(!API)return mock(len).then(function(slots){return {slots:slots,host:mockHost()}});
-    var url=API+"?action=slots&len="+len+"&s="+encodeURIComponent(service)+"&via="+via+"&m="+mType;
+    var url=API+"?action=slots&len="+len+"&s="+encodeURIComponent(service)+"&via="+via+"&m="+mType+(toMember?"&to="+toMember:"");
     return fetch(url,{cache:"no-store"}).then(function(response){
       if(!response.ok)throw new Error("空き状況を取得できません");
       return response.json();
@@ -749,7 +756,7 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
     e.preventDefault();
     var err=$("#err"),btn=$("#submit");
     var pv=mType||($("#f-purpose")?$("#f-purpose").value:"sales");
-    var data={action:"book",m:pv,mu:mType,m_label:(TYPES[pv]||{}).label||"",date:st.date,time:st.slot,len:+st.len,s:service,via:SOURCE.via,via_label:SOURCE.label,ref_by:SOURCE.by,referrer:SOURCE.referrer,landing:SOURCE.landing,name:form.name.value.trim(),company:form.company.value.trim(),tel:form.tel.value.trim(),email:form.email.value.trim(),note:form.note.value.trim()};
+    var data={action:"book",to:toMember,m:pv,mu:mType,m_label:(TYPES[pv]||{}).label||"",date:st.date,time:st.slot,len:+st.len,s:service,via:SOURCE.via,via_label:SOURCE.label,ref_by:SOURCE.by,referrer:SOURCE.referrer,landing:SOURCE.landing,name:form.name.value.trim(),company:form.company.value.trim(),tel:form.tel.value.trim(),email:form.email.value.trim(),note:form.note.value.trim()};
     function bad(msg,el){err.textContent=msg;err.classList.remove("shake");void err.offsetWidth;err.classList.add("shake");el.focus();}
     if(!data.name)return bad("お名前を入力してください。",form.name);
     if(!emailOk(data.email))return bad("メールアドレスを確認してください。",form.email);
@@ -765,7 +772,7 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
       $("#dn-w").textContent=w;if(j.host)$("#dn-m").textContent="Google Meet ／ 担当 "+j.host.name;$("#dn-mail").textContent=data.email;
       var diff=Math.round((dobj(st.date)-today0)/864e5);countUp($("#cd-n"),diff);$("#cd-u").textContent=diff===1?"日後（明日）":"日後";
       var s=st.date.replace(/-/g,"")+"T"+st.slot.replace(":","")+"00",en=st.date.replace(/-/g,"")+"T"+addMin(st.slot,+st.len).replace(":","")+"00";
-      $("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("合同会社CDM 岩男とのオンライン打ち合わせ")+"&dates="+s+"/"+en+"&ctz=Asia/Tokyo"+(j.meet?"&location="+encodeURIComponent(j.meet):"");
+      $("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("合同会社CDM "+((j.host&&j.host.short)||"岩男")+"とのオンライン打ち合わせ")+"&dates="+s+"/"+en+"&ctz=Asia/Tokyo"+(j.meet?"&location="+encodeURIComponent(j.meet):"");
       showPane("done");setStep(4);
       if(window.gtag)gtag("event","meeting_booked",{service:service||"general",via:SOURCE.via,purpose:pv,len:st.len});
     }).catch(function(){err.textContent="通信できませんでした。時間をおいて再度お試しください。"})

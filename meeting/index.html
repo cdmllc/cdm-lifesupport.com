@@ -598,7 +598,8 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
     }else if(!h.owner){
       var sh=h.short||h.name;
       var ini='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62"><rect width="62" height="62" fill="#1c2a44"/><text x="31" y="40" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#ffffff">'+sh.charAt(0)+'</text></svg>';
-      $(".person img").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ini);$(".person img").alt=h.name;
+      var photo=document.documentElement.getAttribute("data-photo");
+      $(".person img").src=photo||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ini));$(".person img").alt=h.name+(photo?"の写真":"");
       $(".person-name").textContent=h.name;$(".person-role").textContent="合同会社CDM "+(h.role||"");
       $("#tk-host").textContent="担当："+h.name;$("#dn-m").textContent="Google Meet ／ "+h.name;
       $(".lead").textContent=$(".lead").textContent.replace(/代表の岩男/g,sh).replace(/岩男/g,sh);

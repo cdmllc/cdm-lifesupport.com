@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-to="irie" data-name="入江 悠斗" data-short="入江" data-role="営業部">
+<html lang="ja" data-to="irie" data-name="入江 悠斗" data-short="入江" data-role="営業部" data-photo="/assets/staff-irie.jpg">
 <head><script>if(location.pathname==="/meeting/irie/index.html"||location.pathname==="/meeting/irie/index")location.replace("/meeting/irie/"+location.search+location.hash)</script>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
@@ -15,7 +15,7 @@
 <meta property="og:title" content="日程調整｜合同会社CDM 入江悠斗">
 <meta property="og:description" content="オンライン30分・60分。ご都合のよい日時をお選びください。">
 <meta property="og:url" content="https://cdm-lifesupport.com/meeting/irie/">
-<meta property="og:image" content="https://cdm-lifesupport.com/assets/cdm-logo.png">
+<meta property="og:image" content="https://cdm-lifesupport.com/assets/staff-irie.jpg">
 <meta name="theme-color" content="#0a0e15">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
@@ -341,7 +341,7 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
     <div class="soon rv" style="animation-delay:.9s"><div class="soon-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><small>いちばん早い空き</small><b id="soonest">読み込み中…</b></div></div>
 
     <div class="person rv" style="animation-delay:1s"><div class="person-in">
-      <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2062%2062%22%3E%3Crect%20width%3D%2262%22%20height%3D%2262%22%20fill%3D%22%231c2a44%22/%3E%3Ctext%20x%3D%2231%22%20y%3D%2240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3E%E5%85%A5%3C/text%3E%3C/svg%3E" width="62" height="62" alt="入江 悠斗">
+      <img src="/assets/staff-irie.jpg" width="62" height="62" alt="入江 悠斗の写真">
       <div><p class="person-name">入江 悠斗</p><p class="person-role">合同会社CDM 営業部</p></div>
       <span class="person-badge">担当</span>
     </div></div>
@@ -598,7 +598,8 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
     }else if(!h.owner){
       var sh=h.short||h.name;
       var ini='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62"><rect width="62" height="62" fill="#1c2a44"/><text x="31" y="40" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#ffffff">'+sh.charAt(0)+'</text></svg>';
-      $(".person img").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ini);$(".person img").alt=h.name;
+      var photo=document.documentElement.getAttribute("data-photo");
+      $(".person img").src=photo||("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ini));$(".person img").alt=h.name+(photo?"の写真":"");
       $(".person-name").textContent=h.name;$(".person-role").textContent="合同会社CDM "+(h.role||"");
       $("#tk-host").textContent="担当："+h.name;$("#dn-m").textContent="Google Meet ／ "+h.name;
       $(".lead").textContent=$(".lead").textContent.replace(/代表の岩男/g,sh).replace(/岩男/g,sh);

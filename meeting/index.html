@@ -499,7 +499,8 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
   if(params.get("via")||!via){via=detectVia();try{sessionStorage.setItem("cdm_via",via)}catch(e){}}
   var refBy=(params.get("by")||"").slice(0,30);
   // 従業員の専用リンク（?to=irie など）。その人の空き時間だけを出し、その人が担当する
-  var toMember=(params.get("to")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
+  // 従業員の専用ページ（/meeting/irie/ など）は <html data-to="irie"> を持つ
+  var toMember=(params.get("to")||document.documentElement.getAttribute("data-to")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20);
   var SOURCE={via:via,label:SRC[via],by:refBy,referrer:document.referrer||"",landing:location.href.slice(0,300)};
 
   // ---- 紹介でお会いした方向けの文面（営業色を消す） ----
@@ -825,6 +826,8 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
     sb.addEventListener("pointerleave",function(){sb.style.transform=""});
   }
 
+  // 従業員の専用ページは、空き状況を読む前から担当者の名前で表示する
+  (function(d){if(d.getAttribute("data-name"))setHost({name:d.getAttribute("data-name"),short:d.getAttribute("data-short"),role:d.getAttribute("data-role")});})(document.documentElement);
   load();
 })();
 </script>

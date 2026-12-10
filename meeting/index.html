@@ -536,6 +536,8 @@ a{color:inherit}h1,h2,p{margin:0}button{font-family:inherit}
   };
   var mType=(params.get("m")||"").toLowerCase();
   if(!TYPES[mType])mType=isRef?"greet":(p?"sales":"");
+  // 2026-12-10 本人「今どんどん入ってるアポも全部入江に曲げて」：担当の指定がない営業の予約は入江さんへ（社内・紹介・協業は岩男のまま。?to=iwao で岩男に戻せる）
+  if(!toMember&&mType!=="staff"&&mType!=="greet"&&mType!=="partner"){toMember="irie";if(!document.documentElement.getAttribute("data-photo"))document.documentElement.setAttribute("data-photo","/assets/staff-irie.jpg");}
   var T=mType?TYPES[mType]:null;
   if(T&&T.h1){
     $(".eyebrow span").textContent=T.eyebrow;$("#title").innerHTML=T.h1;$(".lead").textContent=T.lead;

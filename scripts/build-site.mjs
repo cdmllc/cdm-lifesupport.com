@@ -5,12 +5,12 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFile, readdir} from 'node:fs/promises';
 import {publicDocument, publicPath} from './public-urls.mjs';
+import {site, identity} from './identity.mjs';
 import {pages} from './content.mjs';
 import {serviceCover, sectionCover} from './service-covers.mjs';
 import {esc, arrow, btn} from './ui.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const site = 'https://cdm-lifesupport.com';
 const stylesheet = await readFile(resolve(root,'assets/site.css'),'utf8');
 const experienceHash = createHash('sha256');
 for (const asset of ['series.css','series.js','media-state.js']) experienceHash.update(await readFile(resolve(root,'assets',asset)));
@@ -33,7 +33,7 @@ const assetVersion = createHash('sha256').update(stylesheet).update(await readFi
 const logoVersion = createHash('sha256').update(await readFile(resolve(root,'assets/brand/cdm-yoko.svg'))).digest('hex').slice(0,10);
 const trackVersion = createHash('sha256').update(await readFile(resolve(root,'assets/track.js'))).digest('hex').slice(0,10);
 // 検索結果に出るタイトル。ページ内の見出しは変えず、何のページかが分かる言葉を足す
-const seoTitles = {'business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・代表対応・アポ保証）'};
+const seoTitles = {'about.html':'CDMとは？営業支援の内容とサービスの選び方','company.html':'会社概要・法人番号（神奈川県平塚市）','message.html':'代表社員 岩男大輝のメッセージ','business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・代表対応・アポ保証）'};
 const analyticsTag = `<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR0EH3ST4D"></script>
 <script>
@@ -78,7 +78,7 @@ const demo = () => `<dialog id="crm-demo" aria-labelledby="demo-title"><div clas
 for (const [file, p] of Object.entries(pages)) {
   p.file=file;
   const canonical = `${site}/${file==='index.html'?'':file}`;
-  const title = file==='index.html' ? 'アポ獲得代行・紹介営業の顧客管理・Web制作｜合同会社CDM' : `${seoTitles[file] || p.title}｜合同会社CDM`;
+  const title = file==='index.html' ? '合同会社CDM（シーディーエム）公式サイト｜営業代行・顧客管理・Web制作' : `${seoTitles[file] || p.title}｜合同会社CDM`;
   const showcase = file==='index.html' || file==='products.html';
   const systemDetail = ['website.html','lp.html','manual.html'].includes(file);
   const experience = showcase || systemDetail;
@@ -93,14 +93,26 @@ for (const [file, p] of Object.entries(pages)) {
   const group = groups.find(([g]) => g===p.group);
   const guideCrumb = p.guide ? [{name:'現場の仕事ガイド',url:`${site}/fieldwork.html`}] : [];
   const breadcrumbs = file==='index.html' ? [] : [{name:'TOP',url:`${site}/`},...(group && group[2]!==file ? [{name:group[1],url:`${site}/${group[2]}`}] : []),...guideCrumb,...(file==='promotion.html'?[{name:'営業代行',url:site+'/sales.html'}]:[]),{name:p.title,url:canonical}];
-  const schema = [{'@context':'https://schema.org','@type':'Organization',name:'合同会社CDM',url:site,logo:`${site}/assets/cdm-logo.png`,email:'ceo@cdm-lifesupport.com',telephone:'050-5586-5281',foundingDate:'2025-02',address:{'@type':'PostalAddress',addressRegion:'神奈川県',addressLocality:'平塚市',streetAddress:'東八幡2-9-29',addressCountry:'JP'}},...(breadcrumbs.length ? [{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:breadcrumbs.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name,item:b.url}))}] : []),...(p.schema||[])];
+  const schema = [...identity(file,plain(title),site+publicPath('/'+file)),...(breadcrumbs.length ? [{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:breadcrumbs.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name,item:b.url}))}] : []),...(p.schema||[])];
   const hero = file==='index.html' ? '' : `<div class="wrap page-top${opening?' has-service-opening':''}${p.serviceHub?' hub-top':file==='products.html'?' catalog-crumb':''}"><nav class="breadcrumbs" aria-label="パンくずリスト"><ol>${breadcrumbs.map((b,i)=>`<li style="--i:${i}">${i===breadcrumbs.length-1 ? `<span aria-current="page">${escT(b.name)}</span>` : `<a href="${b.url.slice(site.length + 1) || 'index.html'}">${escT(b.name)}</a>`}</li>`).join('')}</ol></nav>${file==='products.html'?'':cover || `<div class="page-hero"><h1>${heading}</h1><p>${p.lead}</p></div>`}${returnMenu}${group && file!=='products.html' && !p.workGuide && !p.serviceHub && !opening ? `<nav class="section-nav" aria-label="${group[1]}のページ">${group[3].map(([url,name])=>`<a href="${url}"${url===file?' aria-current="page"':''}>${name}</a>`).join('')}</nav>` : ''}</div>`;
   const document = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">${analyticsTag}<meta name="viewport" content="width=device-width, initial-scale=1"><title>${escT(title)}</title><meta name="description" content="${esc(plain(p.description||p.lead.replace(/<[^>]*>/g,'')))}"><meta name="robots" content="${file==='404.html'?'noindex,follow':'index,follow'}"><link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" sizes="500x500" href="/favicon.png?v=cdm"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta property="og:type" content="${p.article?'article':'website'}"><meta property="og:site_name" content="合同会社CDM"><meta property="og:title" content="${esc(plain(title))}"><meta property="og:description" content="${esc(plain(p.description||p.lead.replace(/<[^>]*>/g,'')))}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${site}/${p.share && p.share.includes('/') ? p.share : `assets/share/${p.share||'cdm'}.png`}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="${themeColor}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Shippori+Mincho+B1:wght@700;800&display=swap"><link rel="stylesheet" href="assets/site.css?v=${assetVersion}"><link rel="stylesheet" href="assets/apple.css?v=12"><script src="assets/site.js?v=${assetVersion}" defer></script><script src="assets/track.js?v=${trackVersion}" defer></script><script type="application/ld+json">${JSON.stringify(schema).replace(/&nbsp;/g," ").replace(/</g,'\\u003c')}</script>${file==='sales.html'?'<link rel="stylesheet" href="assets/sales-method.css">':''}${file==='gate/'?'<link rel="stylesheet" href="assets/gate.css?v='+assetVersion+'">':''}${experienceAssets}${hubAssets}${cover || cycleAssets ? `<link rel="stylesheet" href="assets/editorial.css?v=${coverVersion}">` : ''}${cycleAssets}${casePhotoAssets}${file==='index.html' || p.workGuide ? `<link rel="stylesheet" href="assets/fieldwork.css?v=${workVersion}">${p.workGuide ? `<script defer src="assets/media-state.js?v=${experienceVersion}"></script>` : ''}` : ''}${file === 'index.html' ? '' : `<link rel="stylesheet" href="assets/interior-polish.css?v=${interiorVersion}">`}<link rel="stylesheet" href="assets/endpaper.css?v=${endpaperVersion}"><link rel="stylesheet" href="assets/wordmarks.css?v=1"></head><body${file === 'index.html' ? '' : ` class="interior-page" data-section="${p.group || 'general'}"`}>${header(p)}<main id="main" tabindex="-1">${hero}${p.body}</main>${p.noCta?'':cta(p)}${footer()}${p.demo?demo():''}</body></html>\n`;
   const formatted = document.replace(/(<\/(?:head|header|main|section|article|div|footer|nav|form|aside|details|h[1-6]|figure|fieldset)>)/g, '$1\n').replace(/(<(?:head|header|main|section|article|div|footer|nav|form|aside|details|h[1-6]|figure|fieldset)\b)/g, '\n$1').replace(/^[ \t]+$/gm, '');
   await writeFile(resolve(root,file),publicDocument(file==='404.html' ? formatted.replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="/">') : formatted,file));
 }
-// フォルダ型のページ（base/ など）には、そのページの最終コミット日を lastmod として付ける
-const lastmod=f=>{try{return execFileSync('git',['-C',root,'log','-1','--format=%cs','--',`${f}index.html`],{encoding:'utf8'}).trim()}catch{return ''}};
-await writeFile(resolve(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...new Set([...Object.keys(pages).filter(f=>f!=='404.html'),'base/','gate/','front/'])].map(f=>`<url><loc>${site}${publicPath('/'+f)}</loc>${f.endsWith('/')&&lastmod(f)?`<lastmod>${lastmod(f)}</lastmod>`:''}</url>`).join('')}</urlset>\n`);
+// 実際にHTMLを更新した日を使う。履歴のない環境では更新日を推測しない。
+function sitemapEntry(file) {
+  const source = file.endsWith('/') ? file+'index.html' : file;
+  let date = '';
+  try {
+    date = execFileSync('git',['-C',root,'log','-1','--format=%cs','--',source],{encoding:'utf8'}).trim();
+  } catch {}
+  return `<url><loc>${site}${publicPath('/'+file)}</loc>${date?`<lastmod>${date}</lastmod>`:''}</url>`;
+}
+const indexed = new Set(['index.html','company.html','about.html',...Object.keys(pages),'base/','gate/','front/']);
+indexed.delete('404.html');
+await writeFile(resolve(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...indexed].map(sitemapEntry).join('\n')}
+</urlset>\n`);
 console.log(`Built ${Object.keys(pages).length} static pages (${assetVersion}).`);

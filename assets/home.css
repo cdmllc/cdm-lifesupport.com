@@ -257,7 +257,9 @@ body:has(.connection-hero) .header-brand-name{letter-spacing:.01em}
 }
 .home-label {color:#38636c}
 .home-pillars {background:linear-gradient(125deg,#e9efec,#f4f4ee 65%);padding-block:clamp(50px,7.1vw,108px)}
-.home-pillars h2 {margin-bottom:clamp(22px,3.2vw,50px)}
+.home-pillars h2 {margin-bottom:16px}
+.home-pillars .company-intro {max-width:48em;margin:0 0 clamp(24px,3vw,44px);font-size:clamp(16px,1.3vw,19px);line-height:1.9;color:#29464f}
+.company-intro a {display:table;margin-top:.65em;color:#1b565c;text-decoration:underline;text-underline-offset:.28em;font-weight:700;font-size:.9em}
 .pillar-pair {gap:clamp(12px,2.1vw,32px)}
 .pillar-panel,.pillar-panel:last-child {--pillar:#275d65;border:1px solid #c0ceca;padding:0;background:#fffefa}
 .pillar-panel:last-child {--pillar:#845331}

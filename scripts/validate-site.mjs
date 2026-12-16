@@ -111,6 +111,49 @@ for (const route of ['base/', 'gate/', 'front/']) {
     checkedLinks++;
   }
 }
+// 公式サイトと独立した商品ページの運営会社・正規URLを照合する。
+const siteRoot = 'https://cdm-lifesupport.com/';
+const orgID = siteRoot+'#organization';
+const graphOf = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{
+  const data=JSON.parse(m[1]);
+  return data['@graph'] || data;
+});
+const siteNames = graphOf(home).filter(n=>n['@type']==='WebSite');
+assert.equal(siteNames.length,1);
+const [webSite] = siteNames;
+assert.equal(webSite.url,siteRoot);
+assert.equal(webSite.name,'合同会社CDM');
+assert(webSite.alternateName.includes('CDM'));
+assert.equal(webSite.publisher['@id'],orgID);
+const companyHTML = documents.get('company.html');
+const org = graphOf(home).find(n=>n['@id']===orgID);
+assert.equal(org.identifier.value,'2021003015576');
+assert(companyHTML.includes('>'+org.identifier.value+'</a>'));
+for (const profile of org.sameAs) assert(companyHTML.includes('href="'+profile+'"'));
+const offers = graphOf(home).find(n=>n['@type']==='WebPage').mentions;
+assert.equal(offers.length,3);
+for (const [route,html] of standalone) {
+  const graph = graphOf(html);
+  const entry = offers.find(n=>n.url===siteRoot+route);
+  const service = graph.find(n=>n['@id']===entry['@id']);
+  assert.equal(service.name,entry.name);
+  assert.equal(service.url,entry.url);
+  assert.equal(service.provider['@id'],orgID);
+  const provider = graph.find(n=>n['@id']===orgID) || service.provider;
+  assert.equal(provider.url,siteRoot);
+  assert.equal(provider.name,org.name);
+  assert(companyHTML.includes('>'+entry.name+'</a>'));
+}
+const expectedUrls=new Set();
+for (const [file,html] of [...documents,...standalone]) {
+  if (file==='404.html') continue;
+  const url=siteRoot+(file==='index.html'?'':file.replace(/\.html$/,''));
+  assert(html.includes('<link rel="canonical" href="'+url+'">'),file+' 正規URL');
+  assert(!/<meta[^>]+noindex/i.test(html),file+' 検索登録を許可');
+  expectedUrls.add(url);
+  if (!standalone.has(file)) assert.equal(graphOf(html).find(n=>n['@type']==='Organization')['@id'],orgID);
+}
+assert.deepEqual(new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])),expectedUrls);
 for(const product of products){
   const route = product.url.replace(/\.html$/, '');
   const detail = standalone.get(route) || documents.get(product.url);

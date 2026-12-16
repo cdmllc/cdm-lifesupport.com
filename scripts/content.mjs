@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {contactEndpoint,directContact,ownerNote,page,section,paras,list,split,rows,columns,related,link,btn,arrow,serviceCards,services,strengths,values,caseCards,cases,newsRows,news,faq,faqGroups,faqItems,numbers,messageExcerpt,flow,radar} from './ui.mjs';
+import {corporateNumber, registry, introduction} from './identity.mjs';
 import {salesCycle} from './sales-cycle.mjs';
 import {catalogHero} from './series.mjs';
 import {homeNews} from './company-hero.mjs';
@@ -31,7 +32,7 @@ const jobs = `<div class="job-grid">
 <article id="full-time"><span class="small-label">FULL-TIME</span><h3>正社員</h3><p>クローザーとして継続的に成果を出し、チームや事業の成長に関わりたい方へ。実務経験と意欲を踏まえて役割を相談します。</p><dl><dt>業務</dt><dd>商談・クロージング・案件管理・チーム運営</dd><dt>給与例</dt><dd>月給28万円〜</dd><dt>稼働例</dt><dd>月20日</dd><dt>キャリア</dt><dd>リーダー・プロジェクト責任者など</dd></dl>${link(jobEnquiry('正社員'),'正社員について相談')}</article>
 </div><p class="note">掲載条件は募集・案件の例です。実際の業務、報酬、稼働日、勤務場所、契約・雇用条件は、案件・経験・評価によって異なります。募集状況を確認のうえ、面談時に最終条件を提示します。</p>`;
 const careerSteps = [['営業の基礎を身につける','商材理解、ヒアリング、顧客対応、活動記録。まずは現場で必要な基本を習得します。'],['自分で成果を出す','アポイント、商談、クロージングへと担当範囲を広げ、行動と結果を振り返ります。'],['人を育て、チームを動かす','身につけた方法を共有し、後輩の育成や現場・チームの運営に取り組みます。'],['プロジェクト・事業を担う','成果と意欲に応じて、プロジェクトや事業部の立ち上げへ。子会社代表を任せるキャリアも視野に入れています。']];
-const companyData = `<dl class="company-data"><div><dt>会社名</dt><dd>合同会社CDM</dd></div><div><dt>法人番号</dt><dd><a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=2021003015576">2021003015576</a></dd></div><div><dt>インボイス登録番号</dt><dd><a href="https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=2021003015576">T2021003015576</a></dd></div><div><dt>代表社員</dt><dd>岩男 大輝</dd></div><div><dt>設立</dt><dd>2025年2月</dd></div><div><dt>所在地</dt><dd>神奈川県平塚市東八幡2-9-29</dd></div><div><dt>事業内容</dt><dd>システム開発／営業代行（催事・量販店での販促支援を含む）</dd></div><div><dt>電話番号</dt><dd><a href="tel:05055865281">050-5586-5281</a></dd></div><div><dt>メール</dt><dd><a href="mailto:ceo@cdm-lifesupport.com">ceo@cdm-lifesupport.com</a></dd></div><div><dt>公式LINE</dt><dd><a href="https://lin.ee/sDyfTJl" target="_blank" rel="noopener noreferrer">公式LINEからお問い合わせ</a></dd></div></dl>`;
+const companyData = `<dl class="company-data"><div><dt>会社名</dt><dd>合同会社CDM（シーディーエム）</dd></div><div><dt>法人番号</dt><dd><a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=${corporateNumber}">${corporateNumber}</a>（<a href="${registry}">Gビズインフォで確認</a>）</dd></div><div><dt>インボイス登録番号</dt><dd><a href="https://www.invoice-kohyo.nta.go.jp/regno-search/detail?selRegNo=2021003015576">T2021003015576</a></dd></div><div><dt>代表社員</dt><dd><a href="message.html">岩男 大輝</a></dd></div><div><dt>設立</dt><dd>2025年2月</dd></div><div><dt>所在地</dt><dd>神奈川県平塚市東八幡2-9-29</dd></div><div><dt>事業内容</dt><dd><a href="business-systems.html">システム開発</a>／<a href="sales.html">営業代行</a>（催事・量販店での販促支援を含む）</dd></div><div><dt>主なサービス</dt><dd><a href="gate/">CDM GATE</a>（アポ獲得代行）<br><a href="base/">CDM BASE</a>（紹介営業の顧客管理）<br><a href="front/">CDM FRONT</a>（Web制作）</dd></div><div><dt>電話番号</dt><dd><a href="tel:05055865281">050-5586-5281</a></dd></div><div><dt>メール</dt><dd><a href="mailto:ceo@cdm-lifesupport.com">ceo@cdm-lifesupport.com</a></dd></div><div><dt>公式LINE</dt><dd><a href="https://lin.ee/sDyfTJl" target="_blank" rel="noopener noreferrer">公式LINEからお問い合わせ</a></dd></div></dl>`;
 const lineUrl = 'https://lin.ee/u4CAtoE';
 const partnerFaq = [
   ['費用はかかりますか？','登録料・研修費・商材の購入など、パートナーさんにご負担いただく費用はありません。'],
@@ -57,10 +58,15 @@ const serviceDetail = (title, tasks, prep, scenes) => section('売り場でお�
 
 export const pages = {
 ...fieldPages,
-'index.html':page("合同会社CDM","個人事業主・小さな会社の営業を支える合同会社CDM。商談相手探しと日程調整はGATE、紹介先と次の連絡の管理はBASE、紹介や商談後に渡すホームページ・LPの制作はFRONT。料金や使い方は代表に30分無料で相談できます。",fragment("opening.html")+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)).replace('<!-- お知らせ -->',homeNews()),null,{noCta:true}),
+'index.html':page("合同会社CDM","合同会社CDM（シーディーエム）の公式サイトです。個人事業主や小さな会社向けに、アポ獲得代行のCDM GATE、紹介営業の顧客管理システムCDM BASE、ホームページ・LP制作のCDM FRONTを提供しています。",fragment("opening.html")+fragment("index.html").replace('<!-- 現場の仕事ガイド -->',directory(true)).replace('<!-- お知らせ -->',homeNews()),null,{noCta:true}),
 
-'about.html':page('CDMについて','個人事業主と小さな会社の営業を支える会社です。顧客や案件を管理する仕組みをつくり、商談のきっかけをつくり、現場で提案します。',
+'about.html':page('CDMについて',introduction+'新しい商談をつくる営業代行と、顧客管理やWeb制作を担うシステム開発が二つの事業です。',
 section('一件の紹介が、次の商談になるまで。',`<div class="prose">${paras(['取引先から「一度話してみませんか」と紹介を受けた。商談の前には、相手が知りたいことを聞き、商品を説明するページを届ける。商談の後には、約束や次の連絡日を記録し、紹介者にも経過を伝える。','CDMが受け持つのは、そうした営業の仕事です。社内の仕組みが必要なら一緒につくり、人手が必要な工程は実際に担当します。'])}</div>`)+
+section('どのサービスが合いますか？',rows([
+  ['新しい商談相手を探したい','アポ獲得代行の<a href="gate/">CDM GATE</a>では、会いたい相手の条件を伺い、候補探しから声かけ、日程調整までを担当します。'],
+  ['紹介後の連絡が抜けてしまう','顧客管理システム（CRM）の<a href="base/">CDM BASE</a>では、誰から誰への紹介か、次はいつ連絡するかを商談の記録と一緒に確認できます。'],
+  ['紹介先に渡す資料がほしい','Web制作の<a href="front/">CDM FRONT</a>では、初対面の相手に会社全体を紹介するホームページや、商談後に一つの商品を説明するランディングページ（LP）を制作します。']
+]))+
 section('CDMに依頼できること',`<div class="columns two">
   <article><h3>システム開発</h3><p>顧客や案件を管理する仕組みと、会社や商品を知ってもらうWebサイトをつくります。</p>${link('business-systems.html','開発・制作の相談範囲を見る')}</article>
   <article><h3>営業代行</h3><p>相手探し・声かけ・商談を担い、現場で得た提案の進め方を引き継ぎます。催事や量販店での販売もご相談いただけます。</p>${link('sales.html','営業代行の担当範囲を見る')}</article>
@@ -135,7 +141,7 @@ faqGroups.map(group=>section(group.title,faqItems(group.items)+related({
   'faq-people':[['jobs.html','募集要項'],['partner.html','パートナー募集'],['contact.html','お問い合わせ窓口']]
 }[group.id]),{id:group.id})).join(''),'business',{schema:[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}),
 
-'company.html':page('会社概要','合同会社CDMは、システム開発と営業代行を手がけています。法人番号・所在地・代表者・連絡先をご確認いただけます。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
+'company.html':page('会社概要','合同会社CDM（シーディーエム）は、神奈川県平塚市に本店を置く営業代行・システム開発の会社です。2025年2月設立、代表社員は岩男大輝です。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
 'history.html':page('沿革','営業の現場経験をもとにスタートしたCDM。営業・販売支援から業務システムへ、支援する領域を広げています。',section('CDMの歩み',history)+section('これからも、現場から。',paras(['一つひとつの仕事に真剣に向き合い、実行と改善を積み重ねる。会社の若さをスピードに変え、長くお付き合いいただける会社を目指します。'])+related([['philosophy.html','理念・行動指針'],['business.html','事業内容']]),{tone:'soft'}),'company'),
 
 'news.html':page('お知らせ','CDMの会社情報、サービス、採用に関するお知らせを掲載しています。',section('最新のお知らせ',`<div class="filter-bar" role="group" aria-label="お知らせのカテゴリ">${['ALL','CORPORATE','SERVICE','RECRUIT','PRESS RELEASE'].map((c,i)=>`<button type="button" data-news-filter="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>${newsRows()}<p id="news-empty" class="empty-state" hidden>このカテゴリのお知らせは、現在ありません。</p><p id="news-status" class="note" role="status">3件のお知らせを表示しています。</p>`),'news'),

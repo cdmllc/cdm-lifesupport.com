@@ -51,6 +51,7 @@ export const news = [
 export const newsRows = () => `<div class="news-list">${news.map(n => `<article class="news-row" data-category="${n.category}"><time datetime="${n.date.replaceAll('.','-')}">${n.date}</time><span class="news-category">${n.category}</span>${link(n.url, n.title, 'news-link')}</article>`).join('')}</div>`;
 export const faqGroups = [
   {id:'faq-sales', title:'営業代行・催事', items:[
+    ['CDM GATEとCDM BASEの違いは何ですか？','CDM GATEは、商談相手を探して日程を調整するアポ獲得代行です。CDM BASEは、紹介者や商談の経緯、次の連絡日を自分で管理できる顧客管理システム（CRM）です。どちらも合同会社CDMが提供しています。'],
     ['営業代行はどの工程から依頼できますか？','新規開拓、アポイント獲得、商談、クロージングなどから、必要な工程をご相談いただけます。商材や対象顧客、現在の体制を伺い、支援範囲をご提案します。'],
     ['営業戦略が決まっていなくても相談できますか？','ご相談いただけます。対象顧客、商品の特徴、現在の課題を整理し、実行する業務と確認する指標を一緒に考えます。'],
     ['販促支援はどのような場所に対応しますか？','量販店、商業施設、催事会場などの販売現場を想定しています。会場の所在地、開催日、商材、必要人数を添えてご相談ください。対応可否は案件ごとに確認します。'],

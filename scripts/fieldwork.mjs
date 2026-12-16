@@ -1,5 +1,6 @@
 import {fields, guides} from './fieldwork-data.mjs';
 import {photo} from './service-covers.mjs';
+import {introduction} from './identity.mjs';
 import {page} from './ui.mjs';
 
 const guideUrl = guide => 'work-' + guide.key + '.html';
@@ -22,7 +23,7 @@ function homePillars() {
     const cover = '<header class="pillar-plate"><img src="assets/'+image+'" width="1400" height="788" loading="lazy" decoding="async" alt=""><h3>'+title+'</h3></header>';
     return '<article class="pillar-panel" id="select-'+key+'">'+cover+'<div class="pillar-body"><p>'+intro+'</p><div class="pillar-links">'+links.map(([url,label])=>(url==='promotion.html'?jump(url,label).replace('<a ','<a id="select-promotion" '):jump(url,label))).join('')+'</div></div></article>';
   };
-  return '<section class="home-pillars" id="service" aria-labelledby="work-heading"><div class="wrap"><h2 id="work-heading">CDMの事業</h2><div class="pillar-pair">'+
+  return '<section class="home-pillars" id="service" aria-labelledby="work-heading"><div class="wrap"><h2 id="work-heading">CDMとは</h2><p class="company-intro">'+introduction+'商談相手を探す営業代行と、紹介後の連絡や案件を管理するシステム開発を手がけています。<a href="about.html">CDMのサービスの選び方を読む '+arrow+'</a></p><div class="pillar-pair">'+
     panel('operations','システム開発','紹介のつながり、案件の進捗、次に連絡する日。営業の現場で必要な情報をまとめる仕組みと、商談前に会社や商品を知ってもらうWebサイトをつくります。',[['business-systems.html','開発でできること'],['base/','CDM BASEを見る'],['front/','CDM FRONTを見る']],g=>g.field==='operations')+
     panel('sales','営業代行','会いたい相手を探し、声をかけ、商談の席へ。オンラインの新規開拓から、催事・量販店での接客や販売まで担います。',[['sales.html','営業代行で頼めること'],['gate/','CDM GATEを見る'],['promotion.html','催事・量販店の販促支援']],g=>g.field!=='operations')+
     '</div></div></section>';

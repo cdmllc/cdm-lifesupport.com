@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head><script>if(location.pathname==="/apply/lifeline.html")location.replace("/apply/lifeline"+location.search+location.hash)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ライフライン取次フォーム｜合同会社CDM</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/favicon.png?v=cdm">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="apply.css">
+<style>
+.choices.sm label{padding:7px 12px;font-size:13.5px}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kind label{display:flex;gap:10px;align-items:center;padding:14px 16px;border:1.5px solid var(--line-strong);border-radius:12px;background:#fff;cursor:pointer;font-weight:700}
+.kind label small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.kind input{width:18px;height:18px;accent-color:var(--accent-2)}
+.kind label:has(input:checked){border-color:var(--accent-2);background:var(--accent-soft);color:var(--accent)}
+@media (max-width:560px){.kind{grid-template-columns:1fr}}
+.out{margin-top:14px}
+.out pre{margin:0;white-space:pre-wrap;word-break:break-word;background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:var(--font);font-size:13.5px;line-height:1.7;max-height:520px;overflow:auto}
+.out .bar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.out .bar b{font-size:14px}
+.out .miss{font-size:12px;color:var(--danger)}
+.out .miss.ok{color:var(--ok)}
+.btn-copy{border:0;border-radius:9px;padding:9px 18px;font-weight:700;font-size:14px;background:var(--accent);color:#fff;cursor:pointer}
+.btn-copy.done{background:var(--ok)}
+[data-sec][hidden],.out[hidden]{display:none}
+.calc{font-size:12px;color:var(--accent);font-weight:500;margin-top:5px}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="in">
+    <a class="brand" href="/" aria-label="合同会社CDM トップへ">
+      <svg class="logo" viewBox="0 0 4367 1452" role="img" aria-label="合同会社CDM"><use href="/assets/brand/cdm-yoko.svg#logo"/></svg>
+      <span>ライフライン取次</span>
+    </a>
+    <div class="secure" title="入力内容はこの画面の中だけで使います">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      どこにも保存しません
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="title">
+    <h1>ライフライン取次フォーム</h1>
+    <p>人材・不動産のお客様のライフライン（電気・ガス／光回線）を取り次ぐときに使います。入力すると下に取次先へ送る文面ができるので、コピーしてLINEなどに貼ってください。入力内容はサーバーにも端末にも保存しません。</p>
+  </div>
+
+  <form id="form" novalidate autocomplete="off">
+
+    <section class="card">
+      <h2><span class="no">1</span>取り次ぐもの</h2>
+      <div class="kind">
+        <label><input type="checkbox" name="kind" value="denki" checked><span>電気・ガス<small>新規・再点など</small></span></label>
+        <label><input type="checkbox" name="kind" value="hikari"><span>光回線<small>au光など</small></span></label>
+      </div>
+      <div class="grid">
+        <div class="f"><label for="agent">担当</label>
+          <select id="agent" name="agent"><option>岩男</option><option>入江</option><option>岩男光希</option><option>後藤</option></select></div>
+        <div class="f"><span class="lbl">どこのお客様か</span>
+          <div class="choices sm"><label><input type="radio" name="from" value="人材">人材</label><label><input type="radio" name="from" value="不動産">不動産</label><label><input type="radio" name="from" value="その他">その他</label></div>
+          <p class="hint">「その他共有事項」に入ります（光回線のみ）</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">2</span>お客様の情報</h2>
+      <div class="grid">
+        <div class="f"><label for="name">契約者氏名（漢字）</label>
+          <input type="text" id="name" name="name" placeholder="例）山田 太郎"></div>
+        <div class="f"><label for="kana">フリガナ</label>
+          <input type="text" id="kana" name="kana" data-kana placeholder="例）ヤマダ タロウ"><p class="hint">ひらがなで入れてもカタカナに直ります</p></div>
+        <div class="f"><label for="birth">生年月日</label>
+          <input type="text" id="birth" name="birth" inputmode="numeric" placeholder="例）1998/4/12 または 19980412"><p class="calc" id="age"></p></div>
+        <div class="f"><label for="tel">携帯番号</label>
+          <input type="tel" id="tel" name="tel" inputmode="tel" placeholder="例）090-1234-5678"></div>
+        <div class="f full"><label for="email">メールアドレス</label>
+          <input type="email" id="email" name="email" inputmode="email" placeholder="例）taro@example.com"></div>
+        <div class="f"><label for="zip">郵便番号</label>
+          <div class="zip"><input type="text" id="zip" name="zip" inputmode="numeric" placeholder="1234567"><button type="button" class="btn-sm" id="zipBtn">住所を自動入力</button></div></div>
+        <div class="f full"><label for="addr">住所（建物名・部屋番号まで）</label>
+          <input type="text" id="addr" name="addr" placeholder="例）東京都新宿区西新宿1-2-3 ○○マンション 101号室"></div>
+      </div>
+    </section>
+
+    <section class="card" data-sec="denki">
+      <h2><span class="no">3</span>電気・ガス</h2>
+      <div class="grid">
+        <div class="f full"><label for="company">希望の電力・ガス会社</label>
+          <input type="text" id="company" name="company" placeholder="例）東京電力・東京ガス"></div>
+        <div class="f"><span class="lbl">希望連絡手段</span>
+          <div class="choices sm"><label><input type="radio" name="contact" value="SMS" checked>SMS</label><label><input type="radio" name="contact" value="Eメール">Eメール</label></div></div>
+        <div class="f"><label for="kubun">申込区分</label>
+          <select id="kubun" name="kubun"><option>再点</option><option>切替</option><option>新規</option></select>
+          <p class="hint">引っ越し先で使い始めるときは「再点」</p></div>
+        <div class="f"><label for="spot">供給地点番号</label>
+          <input type="text" id="spot" name="spot" inputmode="numeric" placeholder="22桁。分からなければ空欄"></div>
+        <div class="f"><label for="custNo">お客様番号</label>
+          <input type="text" id="custNo" name="custNo" placeholder="分からなければ空欄"></div>
+        <div class="f"><label for="openDate">開通希望日</label>
+          <input type="text" id="openDate" name="openDate" placeholder="例）2027/1/10"></div>
+      </div>
+    </section>
+
+    <section class="card" data-sec="hikari" hidden>
+      <h2><span class="no">4</span>光回線</h2>
+      <div class="grid">
+        <div class="f"><label for="plan">案件内容</label>
+          <input type="text" id="plan" name="plan" value="AU光（ホーム）"></div>
+        <div class="f"><label for="kakunin">前確希望時間</label>
+          <input type="text" id="kakunin" name="kakunin" value="何時でも"></div>
+        <div class="f"><label for="mobile">携帯種類、台数</label>
+          <input type="text" id="mobile" name="mobile" placeholder="例）docomo 1"></div>
+        <div class="f"><label for="current">現状回線</label>
+          <input type="text" id="current" name="current" placeholder="例）ソフトバンク光、なし"></div>
+        <div class="f"><span class="lbl">光TV</span><div class="choices sm"><label><input type="radio" name="tv" value="無" checked>無</label><label><input type="radio" name="tv" value="有">有</label></div></div>
+        <div class="f"><span class="lbl">プロバイダメール</span><div class="choices sm"><label><input type="radio" name="pmail" value="無" checked>無</label><label><input type="radio" name="pmail" value="有">有</label></div></div>
+        <div class="f"><span class="lbl">固定電話</span><div class="choices sm"><label><input type="radio" name="fixed" value="無" checked>無</label><label><input type="radio" name="fixed" value="有">有</label></div></div>
+        <div class="f"><label for="fixedName">固定電話名義</label>
+          <input type="text" id="fixedName" name="fixedName" placeholder="固定電話が有のとき"></div>
+        <div class="f"><span class="lbl">回線不満</span><div class="choices sm"><label><input type="radio" name="fuman" value="有" checked>有</label><label><input type="radio" name="fuman" value="無">無</label></div></div>
+        <div class="f"><span class="lbl">引っ越し</span><div class="choices sm"><label><input type="radio" name="move" value="無" checked>無</label><label><input type="radio" name="move" value="有">有</label></div></div>
+        <div class="f"><span class="lbl">高齢者</span><div class="choices sm"><label><input type="radio" name="elder" value="65歳以下" checked>65歳以下</label><label><input type="radio" name="elder" value="66歳以上">66歳以上</label></div>
+          <p class="hint">生年月日を入れると自動で選ばれます</p></div>
+        <div class="f full"><label for="other">その他共有事項</label>
+          <textarea id="other" name="other" placeholder="例）平日18時以降の連絡希望、工事は土日希望"></textarea></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">✓</span>取次先へ送る文面</h2>
+      <p class="desc">入力すると自動で変わります。「コピー」を押してLINEなどに貼り付けてください。</p>
+      <div class="out" id="outDenki">
+        <div class="bar"><b>電気・ガス用</b><span class="miss" id="missDenki"></span><button type="button" class="btn-copy" data-copy="preDenki">コピー</button></div>
+        <pre id="preDenki"></pre>
+      </div>
+      <div class="out" id="outHikari" hidden>
+        <div class="bar"><b>光回線用（情報共有FMT）</b><span class="miss" id="missHikari"></span><button type="button" class="btn-copy" data-copy="preHikari">コピー</button></div>
+        <pre id="preHikari"></pre>
+      </div>
+    </section>
+
+    <div class="nav">
+      <span class="save-state"><span class="dot"></span>画面を閉じると入力は消えます</span>
+      <button type="button" class="btn btn-ghost" id="clear">入力を全部消す（次のお客様へ）</button>
+    </div>
+  </form>
+</main>
+
+<footer class="foot"><div class="in"><span>合同会社CDM ライフライン取次（社内用）</span><a href="/privacy">プライバシーポリシー</a></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const form = $('#form');
+const val = n => (form.elements[n]?.value || '').trim();
+const radio = n => form.querySelector(`input[name="${n}"]:checked`)?.value || '';
+const kinds = () => [...form.querySelectorAll('input[name="kind"]:checked')].map(x => x.value);
+const toHalf = s => s.replace(/[０-９Ａ-Ｚａ-ｚ＠．－]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),2200); }
+
+// 生年月日：1998/4/12・1998-04-12・19980412・1998年4月12日 などを読む
+function parseBirth(s){
+  s = toHalf(s).replace(/\s/g,'');
+  let m = s.match(/^(\d{4})(\d{2})(\d{2})$/) || s.match(/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?$/);
+  if (!m) return null;
+  const [y,mo,d] = [+m[1],+m[2],+m[3]];
+  const dt = new Date(y, mo-1, d);
+  if (dt.getMonth() !== mo-1 || y < 1900) return null;
+  return {y,mo,d};
+}
+function ageOf(b){ const now=new Date(); let a=now.getFullYear()-b.y; if (now.getMonth()+1<b.mo || (now.getMonth()+1===b.mo && now.getDate()<b.d)) a--; return a; }
+function birthText(){ const b=parseBirth(val('birth')); return b ? `${b.y}年${b.mo}月${b.d}日` : val('birth'); }
+function zipText(){ const z=toHalf(val('zip')).replace(/\D/g,''); return z.length===7 ? z.slice(0,3)+'-'+z.slice(3) : val('zip'); }
+
+function build(){
+  const k = kinds();
+  form.querySelectorAll('[data-sec]').forEach(s => s.hidden = !k.includes(s.dataset.sec));
+  $('#outDenki').hidden = !k.includes('denki');
+  $('#outHikari').hidden = !k.includes('hikari');
+
+  const b = parseBirth(val('birth'));
+  if (b){ const a=ageOf(b); $('#age').textContent=`${a}歳`; const want = a>=66 ? '66歳以上' : '65歳以下'; const el=form.querySelector(`input[name="elder"][value="${want}"]`); if (el && !el.dataset.touched) el.checked = true; }
+  else $('#age').textContent = val('birth') ? '日付として読めません（例：1998/4/12）' : '';
+
+  // 電気・ガス用フォーマット（新規）
+  const denki = [
+    '電気・ガス用フォーマット（新規）',
+    ['希望の電力・ガス会社', val('company')], ['契約者氏名', val('name')], ['フリガナ', val('kana')],
+    ['希望連絡手段', radio('contact')], ['メールアドレス', val('email')], ['生年月日', birthText()],
+    ['電話番号', val('tel')], ['住所', `〒${zipText()}\n${val('addr')}`.trim()], ['申込区分', val('kubun')],
+    ['供給地点番号', val('spot')], ['お客様番号', val('custNo')], ['開通希望日', val('openDate')],
+  ].map(x => typeof x === 'string' ? x : `【${x[0]}】\n${x[1]}\n`).join('\n');
+  $('#preDenki').textContent = denki.trimEnd();
+  const missD = [['希望の電力・ガス会社','company'],['契約者氏名','name'],['フリガナ','kana'],['生年月日','birth'],['電話番号','tel'],['住所','addr'],['開通希望日','openDate']].filter(x=>!val(x[1])).map(x=>x[0]);
+  if (radio('contact')==='Eメール' && !val('email')) missD.push('メールアドレス');
+  setMiss('#missDenki', missD);
+
+  // 光回線：情報共有FMT
+  const other = [radio('from') ? `紹介元：${radio('from')}` : '', val('other')].filter(Boolean).join('\n');
+  const hikari = [
+    '【情報共有FMT】',
+    `・携帯番号：${val('tel')}`,
+    `・メールアドレス：${val('email')}`,
+    `・前確希望時間：${val('kakunin')}`,
+    `・担当：${val('agent')}`,
+    `・携帯種類、台数：${val('mobile')}`,
+    `・現状回線：${val('current')}`,
+    `・光TV：${radio('tv')}`,
+    `・プロバイダメール：${radio('pmail')}`,
+    `・固定電話：${radio('fixed')}`,
+    `・固定電話名義：${val('fixedName')}`,
+    `・回線不満：${radio('fuman')}`,
+    `・引っ越し：${radio('move')}`,
+    `・住所：〒${zipText()} ${val('addr')}`.trimEnd(),
+    '',
+    `・案件内容：${val('plan')}`,
+    '',
+    `・名前：${val('name')}（${val('kana')}）`,
+    '',
+    `・生年月日：${birthText()}`,
+    '',
+    `・高齢者：${radio('elder')}`,
+    '【その他共有事項】',
+    other,
+  ].join('\n');
+  $('#preHikari').textContent = hikari.trimEnd();
+  const missH = [['携帯番号','tel'],['名前','name'],['フリガナ','kana'],['生年月日','birth'],['住所','addr'],['携帯種類、台数','mobile'],['現状回線','current']].filter(x=>!val(x[1])).map(x=>x[0]);
+  if (radio('fixed')==='有' && !val('fixedName')) missH.push('固定電話名義');
+  setMiss('#missHikari', missH);
+}
+function setMiss(sel, list){ const el=$(sel); el.classList.toggle('ok', !list.length); el.textContent = list.length ? `未入力：${list.join('・')}` : 'すべて入力済み'; }
+
+form.addEventListener('input', build);
+form.addEventListener('change', e => { if (e.target.name==='elder') e.target.dataset.touched='1', form.querySelectorAll('input[name="elder"]').forEach(x=>x.dataset.touched='1'); build(); });
+// 入力の整え：フリガナはカタカナに、電話・郵便番号・生年月日は半角に
+form.addEventListener('blur', e => {
+  const i = e.target; if (!i.name) return;
+  if (i.dataset.kana !== undefined) i.value = i.value.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
+  if (['tel','zip','birth','spot','email','openDate'].includes(i.name)) i.value = toHalf(i.value).replace(/[ー－‐]/g,'-');
+  build();
+}, true);
+
+$('#zipBtn').onclick = async () => {
+  const zip = toHalf(val('zip')).replace(/\D/g,'');
+  if (zip.length !== 7) return toast('郵便番号を7桁で入力してください');
+  try{
+    const r = await fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode='+zip).then(r=>r.json());
+    const a = r.results && r.results[0];
+    if (!a) return toast('住所が見つかりませんでした');
+    const el = form.elements.addr; el.value = a.address1+a.address2+a.address3; el.focus(); el.setSelectionRange(el.value.length, el.value.length); build();
+  }catch{ toast('自動入力できませんでした。手入力してください'); }
+};
+
+document.querySelectorAll('[data-copy]').forEach(btn => btn.onclick = async () => {
+  const text = document.getElementById(btn.dataset.copy).textContent;
+  try{ await navigator.clipboard.writeText(text); }
+  catch{ const t=document.createElement('textarea'); t.value=text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.textContent='コピーしました'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='コピー'; btn.classList.remove('done'); }, 1800);
+});
+
+$('#clear').onclick = () => {
+  if (!confirm('入力を全部消しますか？')) return;
+  const agent = val('agent'); const k = kinds();
+  form.reset(); form.elements.agent.value = agent;
+  form.querySelectorAll('input[name="kind"]').forEach(x => x.checked = k.includes(x.value));
+  form.querySelectorAll('input[name="elder"]').forEach(x => delete x.dataset.touched);
+  build(); window.scrollTo({top:0,behavior:'smooth'});
+};
+// 担当は ?agent=入江 のようにURLで最初から選べる
+{ const p = new URLSearchParams(location.search).get('agent'); if (p){ const o=[...form.elements.agent.options].find(o=>o.value===p); if (o) form.elements.agent.value=p; } }
+build();
+</script>
+</body>
+</html>

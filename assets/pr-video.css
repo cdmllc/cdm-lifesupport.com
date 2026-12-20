@@ -17,3 +17,11 @@
 @keyframes prVideoPulse{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.18);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pr-video__sound::before{animation:none}}
 @media (max-width:640px){.pr-video__inner{width:calc(100% - 28px)}.pr-video__sound{padding:10px 14px 10px 12px;font-size:13px}.pr-video__head{align-items:flex-start}}
+/* 縦長の動画（FRONTの飛び出すホームページ）。PCは文と動画を左右に、スマホは上下に並べる */
+.pr-video--tall .pr-video__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:center;gap:clamp(28px,6vw,96px)}
+.pr-video--tall .pr-video__head{display:grid;justify-content:start;gap:18px;margin:0}
+.pr-video--tall .pr-video__title{font-size:clamp(30px,4.6vw,60px)}
+.pr-video--tall .pr-video__frame{width:100%;aspect-ratio:9/16;background:#e9e2d5}
+.pr-video--tall .pr-video__frame video{background:#e9e2d5}
+.pr-video--tall+.pr-video{padding-top:0}
+@media (max-width:760px){.pr-video--tall .pr-video__inner{grid-template-columns:minmax(0,1fr)}.pr-video--tall .pr-video__frame{max-width:400px;margin-inline:auto}}

@@ -25,3 +25,15 @@
 .pr-video--tall .pr-video__frame video{background:#e9e2d5}
 .pr-video--tall+.pr-video{padding-top:0}
 @media (max-width:760px){.pr-video--tall .pr-video__inner{grid-template-columns:minmax(0,1fr)}.pr-video--tall .pr-video__frame{max-width:400px;margin-inline:auto}}
+/* 動画を見た人の次の一歩：PCは見出しの下、スマホは動画の下に相談ボタンを置く */
+.pr-video--cta .pr-video__inner{grid-template-areas:"head frame" "actions frame";row-gap:clamp(22px,2.6vw,34px)}
+.pr-video--cta .pr-video__head{grid-area:head;align-self:end}
+.pr-video--cta .pr-video__frame{grid-area:frame}
+.pr-video__actions{grid-area:actions;align-self:start;display:grid;justify-items:start;gap:16px}
+.pr-video__cta,.pr-video__cta:visited{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;padding:14px 26px;border-radius:100px;background:#0064c5;color:#fff;font-weight:700;font-size:15px;letter-spacing:.03em;text-decoration:none;transition:background .2s}
+.pr-video__cta:hover{background:#004f9b}
+.pr-video__cta:focus-visible{outline:3px solid #0064c5;outline-offset:3px}
+.pr-video__links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:13px;line-height:1.6}
+.pr-video__links a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.6);text-underline-offset:.35em}
+.pr-video__links a:hover{text-decoration-color:currentColor}
+@media (max-width:760px){.pr-video--cta .pr-video__inner{grid-template-areas:"head" "frame" "actions"}.pr-video--cta .pr-video__head{align-self:auto}.pr-video__actions{justify-items:stretch;max-width:400px;width:100%;margin-inline:auto}.pr-video__links{display:grid;gap:6px}}

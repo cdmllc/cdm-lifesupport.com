@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ja" data-to="iwao">
-<head><script>(function(){var q=new URLSearchParams(location.search),to=(q.get('to')||'').toLowerCase(),p=location.pathname;
+<head><script>if(location.pathname==="/meeting/iwao/index.html"||location.pathname==="/meeting/iwao/index")location.replace("/meeting/iwao/"+location.search+location.hash)</script><script>(function(){var q=new URLSearchParams(location.search),to=(q.get('to')||'').toLowerCase(),p=location.pathname;
 /* 2026-12-21 本人「bookに差し替えて」：旧予約ページは CDM BASE の予約ページ（/book）へ送る。入江さんは BASE の予約用の許可がそろうまで旧ページのまま */
 if(/\/meeting\/iwao\//.test(p))to='iwao';
 if(to==='irie'){if(!/\/meeting\/irie\//.test(p))location.replace('/meeting/irie/'+location.search+location.hash);return;}
 var o=new URLSearchParams();['via','m','utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))o.set(k,q.get(k));});
 var s=q.get('svc')||q.get('s');if(s)o.set('svc',s);
 var path=/^(iwao|mitsuki|souta)$/.test(to)?'/book/'+to:'/book';var qs=o.toString();
-location.replace('https://crm.cdm-lifesupport.com'+path+(qs?'?'+qs:''));})()</script><script>if(location.pathname==="/meeting/iwao/index.html"||location.pathname==="/meeting/iwao/index")location.replace("/meeting/iwao/"+location.search+location.hash)</script>
+location.replace('https://crm.cdm-lifesupport.com'+path+(qs?'?'+qs:''));})()</script>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR0EH3ST4D"></script>

@@ -1,0 +1,59 @@
+/* 図解ループの区画。映像の地は真っ白。乗算（multiply）で背景に重ねるので、白・生成り・薄いグレーのどれでも四角い縁が出ない。
+   濃い色の背景には使わない（物まで暗くなる）。 */
+.connect3d-section{--c3-ground:#f5f5f7;--c3-ink:#142c3d;--c3-copy:#44525e;--c3-serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  padding:clamp(56px,8vw,112px) 0;background:var(--c3-ground);color:var(--c3-ink)}
+.connect3d-section *,.connect3d-steps *{box-sizing:border-box}
+.connect3d-wrap{width:min(100%,1200px);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.connect3d-head{text-align:center}
+.connect3d-kicker{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--c3-copy)}
+.connect3d-title{margin:0;font-family:var(--c3-serif);font-size:clamp(27px,2.75vw,36px);font-weight:800;line-height:1.45;letter-spacing:.01em}
+.connect3d-title span{display:inline-block}
+.connect3d-lead{margin:16px 0 0;font-size:16px;line-height:1.9;color:var(--c3-copy)}
+
+.connect3d-stage{position:relative;margin:clamp(8px,2vw,24px) auto 0;max-width:1040px}
+.connect3d-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;mix-blend-mode:multiply}
+.connect3d-tag{position:absolute;transform:translate(-50%,-50%);font-family:Georgia,"Hiragino Mincho ProN",serif;font-weight:600;font-size:clamp(12px,1.7vw,20px);line-height:1;pointer-events:none}
+.connect3d-tag--gate{left:12%;top:78%;color:#1d5a48}
+.connect3d-tag--front{left:50%;top:58%;color:#c23c21}
+.connect3d-tag--base{left:88%;top:78%;color:#174a9b}
+.connect3d-toggle{position:absolute;right:0;bottom:0;min-height:44px;padding:0 12px;border:0;background:none;color:#5b6670;font:inherit;font-size:12px;cursor:pointer}
+.connect3d-toggle[hidden]{display:none}
+.connect3d-toggle:hover{text-decoration:underline}
+.connect3d-toggle:focus-visible,.connect3d-item a:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+
+.connect3d-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:clamp(12px,2vw,24px) 0 0;padding:0;list-style:none}
+.connect3d-item{margin:0;--c3-c:#1d5a48}
+.connect3d-item--front{--c3-c:#c23c21}
+.connect3d-item--base{--c3-c:#174a9b}
+.connect3d-item a{display:flex;flex-direction:column;height:100%;padding:20px 0 8px;border-top:2px solid var(--c3-c);color:inherit;text-decoration:none}
+.connect3d-kind{font-size:13px;color:var(--c3-copy)}
+.connect3d-name{margin-top:2px;font-family:Georgia,"Hiragino Mincho ProN",serif;font-size:23px;font-weight:600;line-height:1.4;color:var(--c3-c)}
+.connect3d-text{margin-top:8px;font-size:15px;line-height:1.85;color:var(--c3-ink)}
+.connect3d-go{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:var(--c3-c)}
+.connect3d-item a:hover .connect3d-go{text-decoration:underline;text-underline-offset:4px}
+
+/* 採用ページの階段 */
+.connect3d-steps{position:relative;margin:0 auto;max-width:1040px;color:#142c3d;overflow:hidden}
+.connect3d-steps .connect3d-toggle{bottom:6px}
+.connect3d-steps-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:8px clamp(16px,3vw,32px) 0;list-style:none;font-size:15px;font-weight:600;line-height:1.6}
+.connect3d-steps-list li{margin:0;padding:12px 0 0;border-top:2px solid #2f6cc2}
+.connect3d-steps-list b{display:block;font-size:13px;color:#2458a6}
+.connect3d-note{margin:0;padding:12px 116px 20px clamp(16px,3vw,32px);font-size:13px;line-height:1.7;color:#44525e}
+
+@media(max-width:1000px){.connect3d-title span{display:block}}
+@media(max-width:720px){
+  .connect3d-lead{text-align:left;font-size:15px}
+  .connect3d-br{display:none}
+  .connect3d-stage{margin-inline:-14px}
+  .connect3d-toggle{right:14px}
+  .connect3d-stage .connect3d-toggle{bottom:-22px}
+  .connect3d-list{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:32px}
+  .connect3d-item a{padding-top:14px}
+  .connect3d-steps-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+}
+
+/* 商品ごとの小さな図解 */
+.connect3d-mini{display:block;width:min(100%,260px);margin:0 auto 4px;aspect-ratio:1;overflow:hidden}
+.connect3d-mini .connect3d-video{aspect-ratio:1}
+.connect3d-steps{margin-bottom:clamp(28px,4vw,48px)}
+@media(max-width:720px){.connect3d-item a{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;align-content:start}.connect3d-mini{grid-row:1/5;width:112px;margin:0;align-self:center}}

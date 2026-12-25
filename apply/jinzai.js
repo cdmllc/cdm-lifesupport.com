@@ -265,7 +265,7 @@ form.addEventListener('submit', async e => {
   const btn=$('#send'); btn.disabled=true; btn.textContent='送信しています…';
   let message = summary();
   if (message.length > 3000) message = message.slice(0, 2990) + '\n（以下省略）';
-  const body = { category:'人材', service:CONFIG.SERVICE, name:val('name'), email:val('email') || noEmail(), phone:val('tel'), message, consent:true, source:`求職者アンケート（${F.title}）`, website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
+  const body = { category:'人材', service:CONFIG.SERVICE, name:val('name'), email:val('email') || noEmail(), phone:val('tel'), message, consent:true, source:`求職者アンケート（${F.title}）`, staff:val('staff'), website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
   try{
     const r = await fetch(CONFIG.ENDPOINT, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
     const j = await r.json().catch(()=>({}));

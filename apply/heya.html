@@ -66,6 +66,8 @@
           <input type="email" id="email" name="email" autocomplete="email"><p class="err">メールアドレスを正しく入力してください</p></div>
         <div class="f"><span class="lbl">ご連絡の方法<span class="opt">任意</span></span>
           <div class="choices sm"><label><input type="radio" name="contactBy" value="LINE">LINE</label><label><input type="radio" name="contactBy" value="電話">電話</label><label><input type="radio" name="contactBy" value="メール">メール</label></div></div>
+        <div class="f"><label for="agent">担当者名<span class="req">必須</span></label>
+          <select id="agent" name="agent" required><option value="">選んでください</option><option>分からない</option><option>岩男大輝</option><option>入江悠斗</option><option>岩男光希</option><option>後藤颯汰</option></select><p class="hint" style="margin:6px 0 0">弊社の担当者をお選びください。分からない場合は「分からない」で構いません。</p><p class="err">担当者を選んでください</p></div>
         <div class="f full"><label for="referrer">ご紹介者<span class="opt">任意</span></label>
           <input type="text" id="referrer" name="referrer" placeholder="ご紹介でお越しの方は、紹介者のお名前"></div>
       </div>
@@ -164,7 +166,7 @@ const CONFIG = {
 const openedAt = Date.now();
 const $ = s => document.querySelector(s);
 const form = $('#form');
-const MUST = ['オートロック','バス・トイレ別','独立洗面台','室内洗濯機置場','2階以上','エアコン','宅配ボックス','インターネット無料','駐車場','駐輪場','ペット可','角部屋'];
+const MUST = ['オートロック','バス・トイレ別','独立洗面台','室内洗濯機置場','2階以上','エアコン','宅配ボックス','インターネット無料','駐車場','駐輪場','ペット可','角部屋','バイク置き場'];
 $('#must').innerHTML = MUST.map((m,i)=>`<div class="item"><b>${m}</b><select name="must_${i}" data-label="${m}"><option value="">こだわらない</option><option value="必須">必須</option><option value="あれば">あれば</option></select></div>`).join('');
 $('#must').addEventListener('change', e => { if (e.target.tagName==='SELECT') e.target.closest('.item').classList.toggle('on', !!e.target.value); });
 
@@ -176,13 +178,17 @@ $('#moveIn').addEventListener('change', () => { $('[data-when]').hidden = val('m
 function save(){ const d={}; [...form.elements].forEach(el=>{ if(!el.name||el.name==='website') return; if(el.type==='checkbox'||el.type==='radio'){ if(el.checked) (d[el.name]=d[el.name]||[]).push(el.value);} else d[el.name]=el.value; }); localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify({at:Date.now(), d})); }
 function load(){ try{ const raw=JSON.parse(localStorage.getItem(CONFIG.DRAFT_KEY)||'null'); if(!raw) return; if(Date.now()-raw.at>7*864e5){localStorage.removeItem(CONFIG.DRAFT_KEY);return;} for(const [k,v] of Object.entries(raw.d)){ const els=form.querySelectorAll(`[name="${k}"]`); els.forEach(el=>{ if(el.type==='checkbox'||el.type==='radio') el.checked=[].concat(v).includes(el.value); else el.value=v; }); } form.querySelectorAll('#must select').forEach(s=>s.closest('.item').classList.toggle('on',!!s.value)); $('[data-when]').hidden = val('moveIn') !== '時期を指定（下に記入）'; }catch{} }
 load();
+// URLの担当者（?agent=）は、選択肢と一致するか、1人だけに当てはまる時に選ぶ（空白は無視。一時保存で選んだものを優先）
+{ const p = new URLSearchParams(location.search).get('agent'); const sel = form.elements.agent;
+  if (p && !sel.value){ const a = p.replace(/[\s　]/g,''); const opts = [...sel.options].map(o=>o.value).filter(Boolean);
+    const hit = opts.includes(a) ? [a] : (a ? opts.filter(o=>o.includes(a)) : []); if (hit.length===1) sel.value = hit[0]; } }
 form.addEventListener('input', save); form.addEventListener('change', save);
 
 function validate(){
   let first=null;
   form.querySelectorAll('.f').forEach(f=>f.classList.remove('invalid'));
   const bad = (el) => { const f=el.closest('.f'); f.classList.add('invalid'); first=first||el; };
-  ['name'].forEach(n=>{ const el=form.elements[n]; if(!el.value.trim()) bad(el); });
+  ['name','agent'].forEach(n=>{ const el=form.elements[n]; if(!el.value.trim()) bad(el); });
   if (val('tel') && !/^[0-9０-９+＋()（）\-－ー‐\s]{10,20}$/.test(val('tel'))) bad(form.elements.tel);
   if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) bad(form.elements.email);
   if (!$('#consent').checked) bad($('#consent'));
@@ -199,6 +205,7 @@ function summary(){
   return [
     '【お部屋探しの希望条件】',
     line('顧客名', val('name') + '様'),
+    line('担当者', val('agent')),
     line('予算（管理費込みの上限）', val('budget') && val('budget') + '万円以下'),
     line('エリア・通勤先', [val('area'), val('commute')].filter(Boolean).join(' ／ ')),
     line('入居時期', val('moveIn').startsWith('時期を指定') ? (val('moveInDate') || '時期を指定（未記入）') : val('moveIn')),
@@ -229,7 +236,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault(); showAlert('');
   if (!validate()) return;
   const btn=$('#send'); btn.disabled=true; btn.textContent='送信しています…';
-  const body = { category:'不動産', service:CONFIG.SERVICE, name:val('name'), email:val('email') || noEmail(), phone:val('tel'), message:summary().slice(0,3000), consent:true, source:'お部屋探しフォーム', website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
+  const body = { category:'不動産', service:CONFIG.SERVICE, name:val('name'), email:val('email') || noEmail(), phone:val('tel'), message:summary().slice(0,3000), consent:true, source:'お部屋探しフォーム', staff:val('agent'), website:form.elements.website.value, elapsedMs:Date.now()-openedAt };
   try{
     const r = await fetch(CONFIG.ENDPOINT, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body) });
     const j = await r.json().catch(()=>({}));

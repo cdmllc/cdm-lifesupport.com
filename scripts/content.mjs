@@ -130,7 +130,7 @@ section('初回の相談で伺うこと',columns([
   ['営業代行のうち、催事・店頭販売','開催予定の場所・日程・商材を伺います。会場や必要人数が未定の場合は、現在決まっている条件からご相談ください。']
 ]),{intro:'最初は、いちばん困っている場面を一つお聞かせください。資料の準備は任意です。'})+
 section('お問い合わせから支援開始、その後まで',rows(flow),{tone:'soft'})+
-section('相談方法を選ぶ',`<div class="columns two"><article><h3>直接話して整理したい</h3><p>30分または60分のオンライン相談です。空いている日時から選べます。</p>${link('meeting/','オンライン相談の日程を選ぶ')}</article><article><h3>条件や希望を文章で伝えたい</h3><p>希望する業務、現在の状況、開始時期など、分かる範囲でお知らせください。</p>${link(caseEnquiry(),'相談内容をメールで伝える')}</article></div>`), 'business'),
+section('相談方法を選ぶ',`<div class="columns two"><article><h3>直接話して整理したい</h3><p>約30分のオンライン相談です。空いている日時から選べます。</p>${link('meeting/','オンライン相談の日程を選ぶ')}</article><article><h3>条件や希望を文章で伝えたい</h3><p>希望する業務、現在の状況、開始時期など、分かる範囲でお知らせください。</p>${link(caseEnquiry(),'相談内容をメールで伝える')}</article></div>`), 'business'),
 
 'faq.html':page('よくあるご質問','営業代行の担当範囲、システム開発とWeb制作、費用、働き方について。確認したいテーマからお選びください。',
 section('確認したいテーマを選ぶ',`<nav class="type-grid" aria-label="よくある質問のテーマ">${faqGroups.map(group=>`<a href="#${group.id}">${group.title}${arrow}</a>`).join('')}</nav>`)+

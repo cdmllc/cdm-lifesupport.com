@@ -33,7 +33,7 @@ const assetVersion = createHash('sha256').update(stylesheet).update(await readFi
 const logoVersion = createHash('sha256').update(await readFile(resolve(root,'assets/brand/cdm-yoko.svg'))).digest('hex').slice(0,10);
 const trackVersion = createHash('sha256').update(await readFile(resolve(root,'assets/track.js'))).digest('hex').slice(0,10);
 // 検索結果に出るタイトル。ページ内の見出しは変えず、何のページかが分かる言葉を足す
-const seoTitles = {'about.html':'CDMとは？営業支援の内容とサービスの選び方','company.html':'会社概要・法人番号（神奈川県平塚市）','message.html':'代表社員 岩男大輝のメッセージ','business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・代表対応・アポ保証）'};
+const seoTitles = {'about.html':'CDMとは？営業支援の内容とサービスの選び方','company.html':'会社概要・法人番号（神奈川県平塚市）','message.html':'代表社員 岩男大輝のメッセージ','business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・現場経験・アポ保証）'};
 const analyticsTag = `<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR0EH3ST4D"></script>
 <script>
@@ -71,7 +71,7 @@ const cta = p => {
     btn('meeting/','日程を選んで相談する') + btn('contact.html','フォームで問い合わせる',true) +
     '<a class="contact-band-line" href="https://lin.ee/u4CAtoE" target="_blank" rel="noopener noreferrer">公式LINEで相談する'+arrow+'</a>';
   return `<section class="contact-band"><div class="wrap"><div class="contact-band-copy"><h2>${title}</h2><p>${lead}</p>${hiring ? '' :
-    '<p class="contact-time">オンライン相談　約30分　代表の岩男が伺います</p>'}</div><div class="contact-band-actions">${actions}</div></div></section>`;
+    '<p class="contact-time">オンライン相談　約30分　担当者が伺います</p>'}</div><div class="contact-band-actions">${actions}</div></div></section>`;
 };
 const demo = () => `<dialog id="crm-demo" aria-labelledby="demo-title"><div class="demo-head"><h2 id="demo-title">CDM&nbsp;BASEの画面</h2><button type="button" data-close-demo aria-label="画面を閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div><div class="demo-body"><p>画面は架空データのデモです。実在のお客様・金額ではありません。実際に触れる画面は、30分の画面見学でご案内します。</p><figure><figcaption>01　ダッシュボード｜営業の数字・売上と粗利の予定</figcaption><img src="assets/base-dashboard.jpg" width="1600" height="1426" loading="lazy" alt="CDM BASEのダッシュボード。アポ数・成約率・紹介率などの営業KPIと、業種別の売上・粗利予定を表示（架空データのデモ）。"></figure><figure><figcaption>02　紹介ツリー｜誰が誰を紹介してくれたか</figcaption><img src="assets/base-tree.jpg" width="1600" height="1222" loading="lazy" alt="CDM BASEの紹介ツリー。紹介でつながった人数、紹介が多い人のランキングを表示（架空データのデモ）。"></figure><p class="demo-direct">画像を大きく表示：<a href="assets/base-dashboard.jpg" target="_blank" rel="noopener">ダッシュボード</a> / <a href="assets/base-tree.jpg" target="_blank" rel="noopener">紹介ツリー</a> ／ <a href="meeting/">30分の画面見学を予約</a></p></div></dialog>`;
 

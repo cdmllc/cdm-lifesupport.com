@@ -84,7 +84,7 @@ export function productList() {
   return `<div class="product-list">${rows.join('')}</div>`;
 }
 
-const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile).replace('<!-- 運営者 -->', ownerNote('無料相談は代表の岩男が直接伺います。会いたい相手と今の営業の状況を聞いたうえで、どんな相手にどれくらい会えそうかをお伝えします。')) :
+const detailPage = item => page(item.name,item.lead,item.bodyFile ? fragment(item.bodyFile).replace('<!-- 運営者 -->', ownerNote('無料相談は担当者が伺います。会いたい相手と今の営業の状況を聞いたうえで、どんな相手にどれくらい会えそうかをお伝えします。')) :
   section('このサービスで整えること',`<div class="prose">${paras([item.intro])}</div>`)+
   section('基本プランに含む内容',`${list(item.scope)}<p class="note">料金は、作業範囲・素材・公開環境などを伺ったうえでご案内します。範囲外の作業は、着手前に別途お見積もりします。</p>`,{id:'scope',tone:'soft'})+
   (item.key==='lp' ? section('パソコンとスマホで見る制作例',`<figure class="sample-devices" data-media-frame><picture><source media="(max-width:720px)" srcset="assets/company/hero-landing-small.webp?v=2"><img src="assets/company/hero-landing-wide.webp?v=2" width="1500" height="860" alt="CDM BASEの紹介ページをパソコンとスマホで開いた画面。" loading="lazy"></picture><figcaption>CDM BASEの販売ページ。商品説明から料金・申込みまでを1ページにまとめています。 <a href="base/">実際のページを見る →</a></figcaption></figure>`,{id:'lp-example'}) : '')+

@@ -11,7 +11,7 @@
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="../base.css?v=09bd57d36d">
   <link rel="stylesheet" href="../../assets/product-nav.css?v=7bc98e1254">
-  <script defer src="./apply.js?v=20261205-product"></script>
+  <script defer src="./apply.js?v=20261228-renew"></script>
 </head>
 <body class="application-page">
 <a class="skip" href="#main">本文へ移動</a>
@@ -28,17 +28,18 @@
     <div class="form-shell">
       <p id="form-fallback">ライト1名・月払いの場合、初期費用55,000円と初月利用料11,000円で初回66,000円、最低3か月の合計は88,000円です（すべて税込）。ほかのプラン・人数のお支払いも公式フォームで確認できます。<br><a class="quiet" href="https://cdm-base-apply.ceo-dac.workers.dev/">公式申込フォームを開く <span aria-hidden="true">↗</span></a></p>
       <form id="application" action="https://cdm-base-apply.ceo-dac.workers.dev/" method="post" hidden>
-        <input type="hidden" name="id"><input type="hidden" name="version" value="2026-12-01-1"><input type="hidden" name="shown">
+        <input type="hidden" name="id"><input type="hidden" name="version" value="2026-12-28-1"><input type="hidden" name="shown">
         <fieldset><legend>ご利用内容</legend><div class="fields two"><label>契約プラン<select name="plan"><option selected data-monthly="11000" data-setup="55000" data-min="3" data-included="1" data-max="9999" data-annual="true">ライト</option><option data-monthly="5500" data-setup="22000" data-min="3" data-included="1" data-max="3" data-annual="true">ミニ</option><option data-monthly="55000" data-setup="220000" data-min="6" data-included="5" data-max="9999" data-annual="false">紹介営業フルサポート</option></select></label><label>利用人数（名）<input type="number" inputmode="numeric" name="seats" value="1" min="1" max="9999" step="1" required></label></div>
-          <label>支払方法<select name="payment"><option value="月払い・Stripe">月払い・クレジットカード</option><option value="年払い・Stripe">年払い・クレジットカード</option><option value="年払い・銀行振込">年払い・銀行振込</option></select></label>
+          <label>支払方法<select name="payment"><option value="月払い・Stripe">月払い・クレジットカード</option><option value="年払い・Stripe">年払い・クレジットカード</option><option value="2年一括・Stripe">2年一括・カード（6か月分無料）</option><option value="年払い・銀行振込">年払い・銀行振込</option></select></label>
         </fieldset>
+        <div id="line-box" hidden><label class="consent"><input type="checkbox" name="line" value="yes"><span>LINE通知を追加する（税込39,600円／2年、初期設定無料）<br>月額2,200円の18か月分。通知先5名・月300通まで。</span></label></div>
         <div class="quote" aria-live="polite" aria-atomic="true"><p>初回のお支払い（税込）</p><strong id="total"></strong><p id="breakdown"></p><p id="minimum"></p></div>
         <p id="full-note" class="full-note" hidden>フルサポートは同時3社まで、AI利用料はお客様負担です。担当者に受付枠をご確認いただいた方がお申し込みいただけます。<a href="../#booking">受付枠を確認する</a></p>
         <label id="full-check" class="consent" hidden><input type="checkbox" id="availability"><span>担当者にフルサポートの受付枠を確認しました。</span></label>
         <fieldset><legend>請求先</legend><div class="fields two"><label>会社名・屋号<input name="company" autocomplete="organization" maxlength="160" required></label><label>メールアドレス<input type="email" name="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="例）name@example.jp の形式で入力してください" required></label></div></fieldset>
-        <fieldset class="conditions"><legend>契約内容の最終確認</legend><p id="cancel"></p><p id="bank-note" hidden>合同会社CDMから請求書をメールでお送りします。発行から3営業日以内にお振り込みください。振込手数料はお客様負担です。</p>
-          <label class="consent"><input type="checkbox" name="explain" value="yes" required><span>選んだプラン・人数・料金と支払方法について説明を受け、内容を確認しました。</span></label>
-<label class="consent"><input type="checkbox" name="terms" value="yes" required><span>契約期間と上記の途中解約条件を確認し、同意します。</span></label>
+        <fieldset class="conditions"><legend>契約内容の最終確認</legend><p id="cancel"></p><p id="renew-terms" hidden><a href="https://cdm-gate-apply.ceo-dac.workers.dev/terms/base-renew" target="_blank" rel="noopener">CDM BASE 利用規約を開く</a></p><p id="bank-note" hidden>合同会社CDMから請求書をメールでお送りします。発行から3営業日以内にお振り込みください。振込手数料はお客様負担です。</p>
+          <label class="consent"><input type="checkbox" name="explain" value="yes" required><span>選んだプラン・人数・オプション・料金と支払方法について説明を受け、内容を確認しました。</span></label>
+<label class="consent"><input type="checkbox" name="terms" value="yes" required><span id="terms-label">契約期間と上記の途中解約条件を確認し、同意します。</span></label>
 <label class="consent"><input type="checkbox" name="business" value="yes" required><span>法人または個人事業主として、事業のために申し込みます。</span></label>
 <label class="consent"><input type="checkbox" name="confirm" value="yes" required><span>上記の内容で合同会社CDMにCDM BASEの利用を申し込みます。</span></label>
         </fieldset>

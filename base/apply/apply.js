@@ -8,6 +8,7 @@ function setupApplication() {
   const plan = fields.namedItem('plan');
   const seats = fields.namedItem('seats');
   const payment = fields.namedItem('payment');
+  const line = fields.namedItem('line');
   const requestId = fields.namedItem('id');
   const shown = fields.namedItem('shown');
   const total = document.getElementById('total');
@@ -40,10 +41,17 @@ function setupApplication() {
   function render() {
     const tier = plan.selectedOptions[0].dataset;
     const full = tier.annual === 'false';
-    for (const option of payment.options) option.disabled = full && option.value.startsWith('年');
+    for (const option of payment.options) option.disabled = full && !option.value.startsWith('月');
     if (payment.selectedOptions[0].disabled) payment.selectedIndex = 0;
     seats.max = tier.max;
-    const annual = payment.value.startsWith('年');
+    const two = payment.value === '2年一括・Stripe';
+    const annual = two || payment.value.startsWith('年');
+    document.getElementById('line-box').hidden = !two;
+    if (!two) line.checked = false;
+    document.getElementById('renew-terms').hidden = !annual;
+    document.getElementById('terms-label').textContent = annual
+      ? '契約期間・自動更新・更新時の請求額と支払方法・解約条件を確認し、同意します。'
+      : '契約期間と上記の途中解約条件を確認し、同意します。';
     const bank = payment.value.endsWith('銀行振込');
     fullCheck.required = full;
     document.getElementById('full-check').hidden = !full;
@@ -64,20 +72,30 @@ function setupApplication() {
       return;
     }
     const monthly = Number(tier.monthly) + Math.max(0, seats.valueAsNumber - Number(tier.included)) * 1100;
-    const setup = Number(tier.setup);
+    const setup = two ? 0 : Number(tier.setup);
     const months = Number(tier.min);
-    const usage = monthly * (annual ? 10 : 1);
-    const first = setup + usage;
+    const usage = monthly * (two ? 18 : annual ? 10 : 1);
+    const lineUsage = two && line.checked ? 2200 * 18 : 0;
+    const first = setup + usage + lineUsage;
+    if (!bank && first > 99999999) {
+      submit.disabled = true;
+      shown.value = minimum.textContent = cancel.textContent = '';
+      total.textContent = '人数をご確認ください';
+      breakdown.textContent = 'カード決済の上限を超えています。担当者へご相談ください。';
+      return;
+    }
     shown.value = String(first);
     const unit = document.createElement('span');
     unit.textContent = '円';
     total.replaceChildren(first.toLocaleString('ja-JP'), unit);
-    breakdown.textContent = '初期費用 ' + yen(setup) + ' ＋ ' + (annual ? '年間利用料 ' : '初月利用料 ') + yen(usage);
-    minimum.textContent = annual
+    breakdown.textContent = '初期費用 ' + yen(setup) + ' ＋ ' + (two ? '2年利用料 ' : annual ? '年間利用料 ' : '初月利用料 ') + yen(usage) + (lineUsage ? ' ＋ LINE通知 ' + yen(lineUsage) : '');
+    minimum.textContent = two
+      ? '初期費用0円。24か月のうち6か月分無料。追加人数・LINE通知も18か月分です。'
+      : annual
       ? '契約期間12か月の合計 ' + yen(first) + '（利用料は10か月分）。'
       : '2か月目以降は月額' + yen(monthly) + '。最低' + months + 'か月の合計は' + yen(setup + monthly * months) + 'です。';
     cancel.textContent = annual
-      ? '契約は12か月で、1年ごとに自動更新します。満了1か月前にご案内します。更新を希望されない場合は満了日までにお申し出ください。途中解約時に追加費用はかかりません。初期費用とお支払い済みの年間利用料は返金されません。'
+      ? (two?'2年一括は24か月':'年払いは12か月')+'の契約です。満了1か月前にご案内します。満了日までに更新停止のご連絡（ceo@cdm-lifesupport.com）がない場合、同じ条件で'+(two?'24':'12')+'か月ごとに自動更新し、'+yen(usage+lineUsage)+(bank?'を請求書でご請求します。':'を同じカードで一括決済します。')+'途中解約の追加費用はありません。初期費用とお支払い済みの利用料は返金されません。'
       : '月払いの最低契約期間は' + months + 'か月です。決済日を基準に毎月請求します。解約はお申し出の翌月の請求日前日に適用されます。最低契約期間内に解約する場合も' + months + 'か月目までの利用料をお支払いいただきます。別途の解約金はありません。初期費用の返金と月額の日割り返金はありません。';
   }
   function updateTerms() {
@@ -86,7 +104,7 @@ function setupApplication() {
     fullCheck.checked = false;
     render();
   }
-  for (const field of [plan, payment, seats]) field.addEventListener('input', updateTerms);
+  for (const field of [plan, payment, seats, line]) field.addEventListener('input', updateTerms);
   for (const field of [fields.namedItem('company'), fields.namedItem('email')]) {
     field.addEventListener('input', changedAfterSubmit);
   }

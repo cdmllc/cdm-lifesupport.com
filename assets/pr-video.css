@@ -13,7 +13,11 @@
 .pr-video__sound::before{content:"";position:absolute;inset:-5px;border-radius:inherit;box-shadow:0 0 0 1px rgba(255,255,255,.4);animation:prVideoPulse 2.4s ease-out infinite;pointer-events:none}
 .pr-video__sound:hover,.pr-video__sound:focus-visible{transform:scale(1.05);background:rgba(8,10,14,.82)}
 .pr-video__sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pr-video__frame.is-sound .pr-video__sound{display:none}
+.pr-video__stop{position:absolute;right:clamp(10px,1.6vw,20px);top:clamp(10px,1.6vw,20px);display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(8,10,14,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;cursor:pointer}
+.pr-video__stop svg{width:20px;height:20px}
+.pr-video__stop:hover{background:rgba(8,10,14,.82)}
+.pr-video__stop:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pr-video__frame.is-sound :is(.pr-video__sound,.pr-video__stop){display:none}
 @keyframes prVideoPulse{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.18);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pr-video__sound::before{animation:none}}
 @media (max-width:640px){.pr-video__inner{width:calc(100% - 28px)}.pr-video__sound{padding:10px 14px 10px 12px;font-size:13px}.pr-video__head{align-items:flex-start}}
@@ -39,3 +43,5 @@
 /* 横長の動画のとき：ボタンと入口は動画の下に横並び */
 .pr-video:not(.pr-video--tall) .pr-video__actions{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px 28px;margin-top:clamp(18px,2.4vw,28px)}
 @media (max-width:760px){.pr-video--tall.pr-video--cta .pr-video__inner{grid-template-areas:"head" "frame" "actions"}.pr-video--tall.pr-video--cta .pr-video__head{align-self:auto}.pr-video__actions,.pr-video:not(.pr-video--tall) .pr-video__actions{grid-template-columns:minmax(0,1fr);justify-items:stretch}.pr-video--tall .pr-video__actions{max-width:400px;width:100%;margin-inline:auto}.pr-video__links{display:grid;gap:6px}}
+/* スマホ：ボタンが動画の中の字幕に重ならないよう、動画の下に並べる */
+@media (max-width:760px){.pr-video__frame{overflow:visible;margin-bottom:78px}.pr-video__frame video{border-radius:inherit}.pr-video__sound,.pr-video__stop{top:calc(100% + 12px);bottom:auto;height:44px;background:#14181f;backdrop-filter:none;-webkit-backdrop-filter:none}.pr-video__sound{right:0}.pr-video__sound::before{display:none}.pr-video__stop{right:auto;left:0}}

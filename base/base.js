@@ -164,8 +164,18 @@ function setupExperience() {
 document.querySelectorAll('[data-switcher]').forEach(setupSwitcher);
 setupExperience();
 setupZoom();
+// 期限が来たら、開いたままのページや「戻る」で開き直したページからも特典を消す。
 const promotion = document.querySelector('.founder-offer');
-promotion.hidden = Date.now() >= Date.parse(promotion.dataset.until);
+let promotionTimer;
+function updatePromotion() {
+  clearTimeout(promotionTimer);
+  const rest = Date.parse(promotion.dataset.until) - Date.now();
+  promotion.hidden = rest <= 0;
+  if (rest > 0) promotionTimer = setTimeout(updatePromotion, Math.min(rest, 60000));
+}
+updatePromotion();
+document.addEventListener('visibilitychange', updatePromotion);
+window.addEventListener('pageshow', updatePromotion);
 
 function openBookmarkedApplication() {
   if (location.hash === '#apply') location.replace('./apply/');

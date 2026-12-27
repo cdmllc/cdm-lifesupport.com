@@ -33,7 +33,7 @@ const assetVersion = createHash('sha256').update(stylesheet).update(await readFi
 const logoVersion = createHash('sha256').update(await readFile(resolve(root,'assets/brand/cdm-yoko.svg'))).digest('hex').slice(0,10);
 const trackVersion = createHash('sha256').update(await readFile(resolve(root,'assets/track.js'))).digest('hex').slice(0,10);
 // 検索結果に出るタイトル。ページ内の見出しは変えず、何のページかが分かる言葉を足す
-const seoTitles = {'about.html':'CDMとは？営業支援の内容とサービスの選び方','company.html':'会社概要・法人番号（神奈川県平塚市）','message.html':'代表社員 岩男大輝のメッセージ','business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・現場経験・アポ保証）'};
+const seoTitles = {'about.html':'CDMとは？営業支援の内容とサービスの選び方','company.html':'会社概要・法人番号','message.html':'代表社員 岩男大輝のメッセージ','business.html':'事業内容（システム開発・営業代行）','business-systems.html':'システム開発（顧客管理・ホームページ制作）','sales.html':'営業代行（新規開拓・アポ獲得・商談）','cases.html':'支援事例（顧客管理・営業代行・販促支援）','contact.html':'お問い合わせ・無料相談','flow.html':'ご相談から支援開始までの流れ','faq.html':'よくあるご質問（営業代行・顧客管理・Web制作）','strength.html':'CDMの強み（自社運用・現場経験・アポ保証）'};
 const analyticsTag = `<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR0EH3ST4D"></script>
 <script>

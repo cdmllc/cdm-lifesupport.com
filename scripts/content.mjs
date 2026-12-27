@@ -141,7 +141,7 @@ faqGroups.map(group=>section(group.title,faqItems(group.items)+related({
   'faq-people':[['jobs.html','募集要項'],['partner.html','パートナー募集'],['contact.html','お問い合わせ窓口']]
 }[group.id]),{id:group.id})).join(''),'business',{schema:[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}),
 
-'company.html':page('会社概要','合同会社CDM（シーディーエム）は、神奈川県平塚市に本店を置く営業代行・システム開発の会社です。2025年2月設立、代表社員は岩男大輝です。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
+'company.html':page('会社概要','合同会社CDM（シーディーエム）は、営業代行・システム開発の会社です。2025年2月設立、代表社員は岩男大輝です。',section('基本情報',companyData,{id:'company'})+section('CDMを知る',related([['history.html','沿革'],['message.html','代表メッセージ'],['partner.html','パートナー募集']]),{tone:'soft'}),'company'),
 'history.html':page('沿革','営業の現場経験をもとにスタートしたCDM。営業・販売支援から業務システムへ、支援する領域を広げています。',section('CDMの歩み',history)+section('これからも、現場から。',paras(['一つひとつの仕事に真剣に向き合い、実行と改善を積み重ねる。会社の若さをスピードに変え、長くお付き合いいただける会社を目指します。'])+related([['philosophy.html','理念・行動指針'],['business.html','事業内容']]),{tone:'soft'}),'company'),
 
 'news.html':page('お知らせ','CDMの会社情報、サービス、採用に関するお知らせを掲載しています。',section('最新のお知らせ',`<div class="filter-bar" role="group" aria-label="お知らせのカテゴリ">${['ALL','CORPORATE','SERVICE','RECRUIT','PRESS RELEASE'].map((c,i)=>`<button type="button" data-news-filter="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>${newsRows()}<p id="news-empty" class="empty-state" hidden>このカテゴリのお知らせは、現在ありません。</p><p id="news-status" class="note" role="status">3件のお知らせを表示しています。</p>`),'news'),
